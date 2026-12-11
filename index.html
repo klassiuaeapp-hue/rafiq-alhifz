@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق الحفظ</title>
+<meta name="claude:search" content="A Quran memorization and review app for Arabic and non-Arabic speakers. You pick a surah, listen to a reciter verse by verse, test yourself by hiding words step by step, and get a daily spaced-repetition review list. Clean phone-style app with deep teal headers and an Arabic-first layout; also called a hifz tracker or Quran memorizer.">
+<meta name="theme-color" content="#0f4c4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a href="#home" class="brand" data-t="app"></a>
+  <nav>
+    <a href="#home" data-t="navHome"></a>
+    <a href="#surahs" data-t="navSurahs"></a>
+    <a href="#review" data-t="navReview"></a>
+  </nav>
+  <button id="lang" type="button" aria-label="Language">EN</button>
+</header>
+<main id="view"><p class="loading">جارٍ تحميل المصحف…</p></main>
+<footer>
+  <span data-t="credit"></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
