@@ -26,7 +26,10 @@ const T = {
     record: 'سجّل', stopRec: 'أوقف التسجيل', myRecs: 'تسجيلاتي', noMic: 'لا يمكن الوصول للميكروفون. اسمح للتطبيق باستخدامه من إعدادات المتصفح.',
     save: 'تنزيل', del: 'حذف', compare: 'سجّل تلاوتك وقارنها بالقارئ', recsAll: 'كل التسجيلات', noRecs: 'لا توجد تسجيلات بعد.',
     dlSurah: 'تحميل التلاوة للاستماع بدون نت', dlDone: 'تم تحميل {n} آية. الاستماع لهذه السورة يعمل الآن بدون إنترنت.', dlProg: 'جارٍ التحميل {i} من {n}…',
-    practice: 'تدريب: انطق الحرف ساكناً', zone: 'المنطقة', offline: 'أنت غير متصل. الحفظ والمراجعة والدروس والتسجيل تعمل بدون إنترنت.'
+    practice: 'تدريب: انطق الحرف ساكناً',
+    mutun: 'متون التجويد', mutunIntro: 'المنظومتان الأشهر في تعليم التجويد كاملتين، مع شرح مبسّط لكل باب بالعربية والإنجليزية، وإمكانية الحفظ بإخفاء الكلمات والتسجيل.', lines: 'بيتاً',
+    readPoem: 'استمع للأبيات (صوت آلي)', explain: 'الشرح المبسّط', openLesson: 'افتح الدرس التطبيقي',
+    matnSrc: 'نص المتون منقول من ويكي مصدر. نص الجزرية غير مشكول حالياً، ويُستحسن مراجعته مع شيخ أو نسخة مطبوعة محققة.', zone: 'المنطقة', offline: 'أنت غير متصل. الحفظ والمراجعة والدروس والتسجيل تعمل بدون إنترنت.'
   },
   en: {
     app: 'Hifz Companion', navHome: 'Home', navSurahs: 'Surahs', navReview: 'Review',
@@ -53,7 +56,10 @@ const T = {
     record: 'Record', stopRec: 'Stop recording', myRecs: 'My recordings', noMic: 'Cannot access the microphone. Allow it in your browser settings.',
     save: 'Download', del: 'Delete', compare: 'Record yourself and compare with the reciter', recsAll: 'All recordings', noRecs: 'No recordings yet.',
     dlSurah: 'Download recitation for offline listening', dlDone: 'Downloaded {n} verses. This surah now plays without internet.', dlProg: 'Downloading {i} of {n}…',
-    practice: 'Practice: say the letter with sukun', zone: 'Area', offline: 'You are offline. Memorizing, review, lessons and recording all work without internet.'
+    practice: 'Practice: say the letter with sukun',
+    mutun: 'Tajweed poems', mutunIntro: 'The two classic poems used to teach tajweed, in full, with a simple explanation of each chapter in Arabic and English. Memorize them by hiding words and recording yourself.', lines: 'lines',
+    readPoem: 'Listen to the lines (synthetic voice)', explain: 'Simple explanation', openLesson: 'Open the practice lesson',
+    matnSrc: 'Poem text taken from Arabic Wikisource. The Jazariyyah text has no vowel marks yet; check it with a teacher or a printed edition.', zone: 'Area', offline: 'You are offline. Memorizing, review, lessons and recording all work without internet.'
   }
 };
 const RECITERS = [
@@ -438,6 +444,7 @@ async function downloadSurah(s, btn) {
 function learn() {
   view.innerHTML = `<h1>${t('learnTitle')}</h1>
     <a class="card feature" href="#makharij"><b>${t('makharij')}</b><small>${P.lang === 'ar' ? '١٧ مخرجاً في ٥ مناطق، مع رسم توضيحي وتدريب على كل حرف.' : '17 points in 5 areas, with a diagram and practice for every letter.'}</small></a>
+    <a class="card feature" href="#matn"><b>${t('mutun')}</b><small>${P.lang === 'ar' ? 'تحفة الأطفال والمقدمة الجزرية كاملتين مع الشرح.' : 'Tuhfat al-Atfal and al-Jazariyyah in full, with explanations.'}</small></a>
     <h2>${t('tajweed')}</h2>
     ${LESSONS.map(g => `<h3>${esc(g[P.lang])}</h3><div class="cards">${g.items.map(it => `<a class="card" href="#lesson-${it.id}"><b>${esc(it[P.lang])}</b><small>${esc(P.lang === 'ar' ? it.en : it.ar)}</small></a>`).join('')}</div>`).join('')}
     <p class="note">${t('ttsNote')}</p>`;
@@ -502,6 +509,45 @@ function EXTRA() {
   addEventListener('offline', off);
 }
 
+// ---------- classical tajweed poems (mutun) ----------
+const POEMS = { tuhfah: ['تحفة الأطفال', 'Tuhfat al-Atfal', 'سليمان الجمزوري (١١٩٨هـ)', 'Sulayman al-Jamzuri (1198 AH)'], jazariyyah: ['المقدمة الجزرية', 'Al-Muqaddimah al-Jazariyyah', 'ابن الجزري (ت ٨٣٣هـ)', 'Ibn al-Jazari (d. 833 AH)'] };
+function lessonHref(k) { if (k === 'makharij') return '#makharij'; const g = LESSONS.find(x => x.id === k); return g ? '#lesson-' + g.items[0].id : ''; }
+function matnHome() {
+  view.innerHTML = `<h1>${t('mutun')}</h1><p class="note">${t('mutunIntro')}</p>
+    <div class="cards">${Object.entries(POEMS).map(([k, p]) => `<a class="card feature" href="#poem-${k}"><b>${P.lang === 'ar' ? p[0] : p[1]}</b><small>${P.lang === 'ar' ? p[2] : p[3]} · ${num(MATN[k].reduce((n, s) => n + s.l.length, 0))} ${t('lines')}</small></a>`).join('')}</div>`;
+}
+function poem(k, si = 0) {
+  const secs = MATN[k]; if (!secs) return go('matn');
+  si = Math.max(0, Math.min(secs.length - 1, si | 0));
+  const sec = secs[si], p = POEMS[k];
+  let lvl = 0;
+  const draw = () => {
+    const href = lessonHref(sec.k);
+    view.innerHTML = `<a href="#matn" class="note">${P.lang === 'ar' ? '→' : '←'} ${t('mutun')}</a>
+      <h1>${P.lang === 'ar' ? p[0] : p[1]}</h1>
+      <label class="bar"><select id="sec">${secs.map((s, i) => `<option value="${i}" ${i === si ? 'selected' : ''}>${num(i + 1)}. ${esc(P.lang === 'ar' ? s.t : s.en)}</option>`).join('')}</select></label>
+      <div class="stage poem">${sec.l.map(l => `<div class="bayt"><span class="bn">${num(l[0])}</span><span>${wordsHTML(l[1], lvl, 'a' + l[0])}</span><span>${wordsHTML(l[2] || '', lvl, 'b' + l[0])}</span></div>`).join('')}</div>
+      <div class="bar" style="justify-content:center"><button class="deep" id="rd">${t('readPoem')}</button></div>
+      <div class="note" style="text-align:center">${t('hide')}</div>
+      <div class="lvl">${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${t('lv' + l)}</button>`).join('')}</div>
+      <h2>${t('explain')}</h2>
+      <div class="stage expl"><p dir="rtl">${esc(sec.xa)}</p><p dir="ltr" lang="en">${esc(sec.xe)}</p>
+        <div class="bar"><button id="sx">${t('listenExpl')}</button>${href ? `<a class="btn" href="${href}">${t('openLesson')}</a>` : ''}</div></div>
+      <div id="prec"></div>
+      <div class="bar" style="justify-content:space-between;margin-top:16px">
+        ${si > 0 ? `<a class="btn" href="#poem-${k}-${si - 1}">${esc(P.lang === 'ar' ? secs[si - 1].t : secs[si - 1].en)}</a>` : '<span></span>'}
+        ${si < secs.length - 1 ? `<a class="btn pri" href="#poem-${k}-${si + 1}">${esc(P.lang === 'ar' ? secs[si + 1].t : secs[si + 1].en)}</a>` : ''}
+      </div>
+      <p class="note">${t('matnSrc')}</p>`;
+    $('#sec').onchange = e => go(`poem-${k}-${e.target.value}`);
+    view.querySelector('.lvl').onclick = e => { if (e.target.dataset.l) { lvl = +e.target.dataset.l; draw(); } };
+    $('#rd').onclick = e => speak(sec.l.map(l => l[1] + '، ' + l[2]).join('. '), 'ar', e.target);
+    $('#sx').onclick = e => speak(P.lang === 'ar' ? sec.xa : sec.xe, P.lang, e.target);
+    recorder($('#prec'), `p-${k}-${si}`, `${p[0]}: ${sec.t}`);
+  };
+  draw();
+}
+
 // ---------- router ----------
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 function applyLang() {
@@ -515,7 +561,7 @@ function route() {
   stopAudio(); stopSpeak(); stopRec();
   const h = location.hash.slice(1) || 'home';
   const [v, ...a] = h.split('-'); const n = a.map(Number);
-  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' ? 'learn' : v)));
+  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' ? 'learn' : v)));
   if (v === 'surahs') surahs();
   else if (v === 'read') read(n[0]);
   else if (v === 'mem') memorize(n[0], n[1], n[2]);
@@ -525,6 +571,8 @@ function route() {
   else if (v === 'lesson') lesson(a.join('-'));
   else if (v === 'makharij') makharij();
   else if (v === 'recs') recsPage();
+  else if (v === 'matn') matnHome();
+  else if (v === 'poem') poem(a[0], n[1]);
   else home();
   scrollTo(0, 0);
 }

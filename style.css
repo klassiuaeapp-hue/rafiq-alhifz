@@ -93,3 +93,8 @@ button.live{background:#b3261e;animation:pulse 1.2s infinite}
 .mouth .z.on circle{fill:var(--acc);stroke:var(--acc)}.mouth .z.on text{fill:#fff}
 .ex button,.stage button:not(.deep),.tfbox button{background:var(--bg)}
 nav a{padding:6px 10px;font-size:15px}
+.poem{font-family:"Amiri",serif;text-align:center;padding:16px 10px}
+.bayt{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:clamp(19px,4.5vw,24px);line-height:1.9;direction:rtl}
+.bayt:last-child{border:0}
+.bn{font:600 13px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+@media(max-width:520px){.bayt{grid-template-columns:24px minmax(0,1fr)}.bayt span:last-child{grid-column:2}}
