@@ -32,6 +32,8 @@ const T = {
     stOk: 'صحيح', stWrong: 'خطأ في الكلمة', stVowel: 'تنبيه في الحركات', stMissing: 'كلمة ناقصة', stExtra: 'كلمة زائدة',
     mMissing: 'لم تُقرأ كلمة «{w}».', mExtra: 'قرأت كلمة زائدة: «{s}».', mVowel: 'راجع حركات «{w}»، سُمعت: «{s}».', mWrong: 'الكلمة «{w}» سُمعت: «{s}».',
     heard: 'ما سمعه التطبيق', asrNote: 'التصحيح الآلي يكشف الكلمات الناقصة والزائدة والخطأ في الكلمات والحركات. تصحيح أحكام التجويد والمخارج آلياً قيد التطوير. قد يخطئ النموذج أحياناً، فاستمع للقارئ وقارن.',
+    sifatTitle: 'صفات الحروف', sifatIntro: 'لكل حرف صفات تميّزه عن غيره حتى لو اشترك معه في المخرج. اضغط على أي حرف في صفحة المخارج لترى صفاته.',
+    makhraj: 'المخرج', tipTitle: 'كيف تنطقه وما الأخطاء الشائعة', letters: 'الحروف حرفاً حرفاً',
     sendTeacher: 'أرسل للمعلم', sent: 'تم الإرسال ✓',
     mutun: 'متون التجويد', mutunIntro: 'المنظومتان الأشهر في تعليم التجويد كاملتين، مع شرح مبسّط لكل باب بالعربية والإنجليزية، وإمكانية الحفظ بإخفاء الكلمات والتسجيل.', lines: 'بيتاً',
     readPoem: 'استمع للأبيات (صوت آلي)', explain: 'الشرح المبسّط', openLesson: 'افتح الدرس التطبيقي',
@@ -68,6 +70,8 @@ const T = {
     stOk: 'Correct', stWrong: 'Wrong word', stVowel: 'Check vowels', stMissing: 'Missing word', stExtra: 'Extra word',
     mMissing: 'You skipped «{w}».', mExtra: 'You added «{s}».', mVowel: 'Check the vowels of «{w}»; heard «{s}».', mWrong: '«{w}» was heard as «{s}».',
     heard: 'What the app heard', asrNote: 'Automatic checking finds skipped, added and wrong words, and vowel mistakes. Automatic tajweed and makharij checking is in development. The model can make mistakes, so listen to the reciter and compare.',
+    sifatTitle: 'Letter qualities', sifatIntro: 'Each letter has qualities that set it apart, even from letters with the same point. Tap a letter on the makharij page to see its qualities.',
+    makhraj: 'Point of articulation', tipTitle: 'How to say it and common mistakes', letters: 'Letter by letter',
     sendTeacher: 'Send to teacher', sent: 'Sent ✓',
     mutun: 'Tajweed poems', mutunIntro: 'The two classic poems used to teach tajweed, in full, with a simple explanation of each chapter in Arabic and English. Memorize them by hiding words and recording yourself.', lines: 'lines',
     readPoem: 'Listen to the lines (synthetic voice)', explain: 'Simple explanation', openLesson: 'Open the practice lesson',
@@ -464,6 +468,7 @@ async function downloadSurah(s, btn) {
 function learn() {
   view.innerHTML = `<h1>${t('learnTitle')}</h1>
     <a class="card feature" href="#makharij"><b>${t('makharij')}</b><small>${P.lang === 'ar' ? '١٧ مخرجاً في ٥ مناطق، مع رسم توضيحي وتدريب على كل حرف.' : '17 points in 5 areas, with a diagram and practice for every letter.'}</small></a>
+    <a class="card feature" href="#sifat"><b>${t('sifatTitle')}</b><small>${P.lang === 'ar' ? '١٩ صفة: الجهر والهمس والشدة والاستعلاء والإطباق والقلقلة وغيرها.' : '19 qualities: voiced, whispered, strong, raised, closed, echo and more.'}</small></a>
     <a class="card feature" href="#matn"><b>${t('mutun')}</b><small>${P.lang === 'ar' ? 'تحفة الأطفال والمقدمة الجزرية كاملتين مع الشرح.' : 'Tuhfat al-Atfal and al-Jazariyyah in full, with explanations.'}</small></a>
     <h2>${t('tajweed')}</h2>
     ${LESSONS.map(g => `<h3>${esc(g[P.lang])}</h3><div class="cards">${g.items.map(it => `<a class="card" href="#lesson-${it.id}"><b>${esc(it[P.lang])}</b><small>${esc(P.lang === 'ar' ? it.en : it.ar)}</small></a>`).join('')}</div>`).join('')}
@@ -509,6 +514,7 @@ function makharij(sel) {
     <h1>${t('makharij')}</h1>
     <div class="mk"><div>${mouthSVG(zi)}</div>
       <div><div class="lvl">${MAKHARIJ.map((x, i) => `<button data-z="${x.zone}" class="${x.zone === zi ? 'on' : ''}">${num(i + 1)}. ${esc(x[P.lang])}</button>`).join('')}</div></div></div>
+    <h2>${t('letters')}</h2>${lettersGrid()}
     <h2>${esc(m[P.lang])}</h2>
     <div class="list">${m.pts.map((p, i) => `<div class="ex"><div class="q">${esc(p.l)}</div><p>${esc(p[P.lang])}</p>
       <div class="bar"><button data-sp="${i}">${t('listenExpl')}</button>${/^[ء-ي ]+$/.test(p.l) && p.l.length < 8 ? `<button data-pr="${i}">${t('practice')}</button>` : ''}</div>
@@ -685,6 +691,43 @@ function embedView() {
   postOut({ type: 'rafiq-ready', version: 1, assignment, surah: s, from: a, to: b });
 }
 
+// ---------- letters and their qualities ----------
+const SIFA = k => SIFAT.find(x => x.k === k);
+const mkPoint = m => { const z = MAKHARIJ[m[0]]; return [z, z.pts[m[1]]]; };
+function lettersGrid() {
+  return `<div class="letters">${LETTERS.map((x, i) => `<a class="lt" href="#letter-${i}">${esc(x.l)}</a>`).join('')}</div>`;
+}
+function sifatPage() {
+  view.innerHTML = `<a href="#learn" class="note">${P.lang === 'ar' ? '→' : '←'} ${t('learnTitle')}</a>
+    <h1>${t('sifatTitle')}</h1><p class="note">${t('sifatIntro')}</p>
+    <div class="list">${SIFAT.map(s => {
+      const ls = LETTERS.filter(x => x.s.includes(s.k)).map(x => x.l).join(' ');
+      return `<div class="ex" id="s-${s.k}"><b>${esc(s[P.lang])}</b>${P.lang === 'en' ? ` <span class="note">${esc(s.ar)}</span>` : ''}<p>${esc(s.d[P.lang === 'ar' ? 0 : 1])}</p><div class="q small">${esc(ls)}</div></div>`;
+    }).join('')}</div>`;
+}
+function letterPage(i) {
+  const x = LETTERS[i]; if (!x) return go('makharij');
+  const [z, pt] = mkPoint(x.m);
+  view.innerHTML = `<a href="#makharij" class="note">${P.lang === 'ar' ? '→' : '←'} ${t('makharij')}</a>
+    <div class="lhead"><span class="big">${esc(x.l)}</span><div>${mouthSVG(z.zone)}</div></div>
+    <h2>${t('makhraj')}</h2>
+    <div class="ex"><b>${esc(z[P.lang])}</b><p>${esc(pt[P.lang])}</p></div>
+    <h2>${t('sifatTitle')}</h2>
+    <div class="chips">${x.s.map(k => `<a class="chip" href="#sifat">${esc(SIFA(k)[P.lang])}</a>`).join('')}</div>
+    <h2>${t('tipTitle')}</h2>
+    <div class="ex"><p>${esc(x.tip[P.lang === 'ar' ? 0 : 1])}</p>${P.lang === 'en' ? `<p dir="rtl" class="note">${esc(x.tip[0])}</p>` : ''}
+      <div class="bar"><button id="pr">${t('practice')}</button><button id="sp">${t('listenExpl')}</button></div></div>
+    <div id="lrec"></div>
+    <div class="bar" style="justify-content:space-between;margin-top:16px">
+      ${i > 0 ? `<a class="btn" href="#letter-${i - 1}">${esc(LETTERS[i - 1].l)}</a>` : '<span></span>'}
+      ${i < LETTERS.length - 1 ? `<a class="btn pri" href="#letter-${i + 1}">${esc(LETTERS[i + 1].l)}</a>` : ''}
+    </div>
+    <p class="note">${t('ttsNote')}</p>`;
+  $('#pr').onclick = () => speak(['أَ' + x.l + 'ْ', 'إِ' + x.l + 'ْ', 'أُ' + x.l + 'ْ'].join('، '), 'ar', null);
+  $('#sp').onclick = e => speak(x.tip[P.lang === 'ar' ? 0 : 1], P.lang, e.target);
+  recorder($('#lrec'), `l-${i}`, `${t('makharij')}: ${x.l}`);
+}
+
 // ---------- router ----------
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 function applyLang() {
@@ -698,7 +741,7 @@ function route() {
   stopAudio(); stopSpeak(); stopRec();
   const h = location.hash.slice(1) || 'home';
   const [v, ...a] = h.split('-'); const n = a.map(Number);
-  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' ? 'learn' : v)));
+  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' || v === 'sifat' || v === 'letter' ? 'learn' : v)));
   if (EMBED) embedView();
   else if (v === 'surahs') surahs();
   else if (v === 'read') read(n[0]);
@@ -711,6 +754,8 @@ function route() {
   else if (v === 'recs') recsPage();
   else if (v === 'matn') matnHome();
   else if (v === 'poem') poem(a[0], n[1]);
+  else if (v === 'sifat') sifatPage();
+  else if (v === 'letter') letterPage(n[0]);
   else home();
   scrollTo(0, 0);
 }

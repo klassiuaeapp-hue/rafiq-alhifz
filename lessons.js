@@ -39,7 +39,7 @@ window.LESSONS = [
       { id: 'izhar-sh', ar: 'الإظهار الشفوي', en: 'Labial izhar',
         tar: 'إذا جاء بعد الميم الساكنة أي حرف غير الباء والميم، تُنطق الميم واضحة، وخصوصاً قبل الواو والفاء.',
         ten: 'Before any letter other than ب and م, pronounce the meem clearly, especially before و and ف.',
-        ex: [['أَلَمْ تَرَ', 105, 1], ['هُمْ فِيهَا', 2, 25]] }
+        ex: [['أَلَمْ تَرَ', 105, 1], ['وَهُمْ فِيهَا خَالِدُونَ', 2, 25]] }
     ]
   },
   {

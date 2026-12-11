@@ -108,3 +108,10 @@ nav a{padding:6px 10px;font-size:15px}
 .cw.missing{text-decoration:line-through;color:var(--mute);border:1px dashed var(--mute)}.cw.extra{background:#7a4fd0;color:#fff}
 .legend{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 body.embed header,body.embed footer{display:none}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.lt{display:grid;place-items:center;height:52px;border-radius:10px;background:var(--card);font:28px "Amiri Quran",serif;text-decoration:none}
+.lt:hover{background:var(--deep);color:#fff}
+.lhead{display:grid;grid-template-columns:auto minmax(0,220px);gap:16px;align-items:center;justify-content:space-between}
+.lhead .big{font:120px/1.2 "Amiri Quran",serif;color:var(--deep2);padding-inline:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--deep);color:#fff;border-radius:20px;padding:6px 12px;text-decoration:none;font-size:15px}
+.q.small{font-family:"Amiri Quran",serif;font-size:24px;color:var(--deep2)}
