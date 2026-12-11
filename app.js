@@ -18,7 +18,15 @@ const T = {
     reciteNow: 'اقرأ المقطع من حفظك، ثم اكشف وقيّم نفسك.', reveal: 'اكشف الكل', hint: 'تلميح',
     g0: 'نسيت', g1: 'صعب', g2: 'جيد', g3: 'سهل', remove: 'حذف', doneReview: 'انتهت مراجعة اليوم. بارك الله فيك!',
     back: 'رجوع', audioErr: 'تعذّر تشغيل الصوت. تأكد من الاتصال بالإنترنت.', of: 'من', review: 'راجع',
-    soon: 'قريباً في هذا التطبيق: تسجيل صوتك وتصحيح التلاوة والأحكام والمخارج آلياً، ودروس التجويد والمتشابهات.'
+    soon: 'قريباً: التصحيح الآلي للتلاوة والأحكام والمخارج، وتدريب المتشابهات.',
+    navLearn: 'الأحكام والمخارج', learnTitle: 'تعلّم التجويد', tajweed: 'أحكام التجويد', makharij: 'مخارج الحروف',
+    listenExpl: 'استمع للشرح', stopExpl: 'أوقف الشرح', noVoice: 'جهازك لا يحتوي على صوت عربي للقراءة الآلية. الشرح المكتوب متاح دائماً.',
+    examples: 'أمثلة من المصحف', listenVerse: 'استمع للآية', ttsNote: 'الشرح الصوتي بصوت آلي، والأمثلة بصوت القارئ.',
+    tafsir: 'التفسير', tafsirSrc: 'التفسير الميسّر', tafsirErr: 'تعذّر تحميل التفسير. يحتاج اتصالاً بالإنترنت أول مرة.',
+    record: 'سجّل', stopRec: 'أوقف التسجيل', myRecs: 'تسجيلاتي', noMic: 'لا يمكن الوصول للميكروفون. اسمح للتطبيق باستخدامه من إعدادات المتصفح.',
+    save: 'تنزيل', del: 'حذف', compare: 'سجّل تلاوتك وقارنها بالقارئ', recsAll: 'كل التسجيلات', noRecs: 'لا توجد تسجيلات بعد.',
+    dlSurah: 'تحميل التلاوة للاستماع بدون نت', dlDone: 'تم تحميل {n} آية. الاستماع لهذه السورة يعمل الآن بدون إنترنت.', dlProg: 'جارٍ التحميل {i} من {n}…',
+    practice: 'تدريب: انطق الحرف ساكناً', zone: 'المنطقة', offline: 'أنت غير متصل. الحفظ والمراجعة والدروس والتسجيل تعمل بدون إنترنت.'
   },
   en: {
     app: 'Hifz Companion', navHome: 'Home', navSurahs: 'Surahs', navReview: 'Review',
@@ -37,7 +45,15 @@ const T = {
     reciteNow: 'Recite the passage from memory, then reveal and rate yourself.', reveal: 'Reveal all', hint: 'Hint',
     g0: 'Forgot', g1: 'Hard', g2: 'Good', g3: 'Easy', remove: 'Remove', doneReview: 'Today\'s review is done. May Allah bless you!',
     back: 'Back', audioErr: 'Could not play audio. Check your internet connection.', of: 'of', review: 'Review',
-    soon: 'Coming next: record yourself and get automatic correction of recitation, tajweed rules and makharij, plus tajweed and similar-verse lessons.'
+    soon: 'Coming next: automatic correction of recitation, tajweed and makharij, plus similar-verse training.',
+    navLearn: 'Tajweed & makharij', learnTitle: 'Learn tajweed', tajweed: 'Tajweed rules', makharij: 'Articulation points',
+    listenExpl: 'Listen to explanation', stopExpl: 'Stop explanation', noVoice: 'Your device has no voice for this language. The written explanation is always available.',
+    examples: 'Examples from the Quran', listenVerse: 'Listen to verse', ttsNote: 'The explanation is read by a synthetic voice; examples use a real reciter.',
+    tafsir: 'Tafsir', tafsirSrc: 'Tafsir al-Muyassar (Arabic)', tafsirErr: 'Could not load the tafsir. It needs internet the first time.',
+    record: 'Record', stopRec: 'Stop recording', myRecs: 'My recordings', noMic: 'Cannot access the microphone. Allow it in your browser settings.',
+    save: 'Download', del: 'Delete', compare: 'Record yourself and compare with the reciter', recsAll: 'All recordings', noRecs: 'No recordings yet.',
+    dlSurah: 'Download recitation for offline listening', dlDone: 'Downloaded {n} verses. This surah now plays without internet.', dlProg: 'Downloading {i} of {n}…',
+    practice: 'Practice: say the letter with sukun', zone: 'Area', offline: 'You are offline. Memorizing, review, lessons and recording all work without internet.'
   }
 };
 const RECITERS = [
@@ -151,6 +167,7 @@ function home() {
     </div>
   </section>
   ${due.length ? `<h2>${t('reviewTitle')}</h2><div class="list">${due.slice(0, 5).map(unitRow).join('')}</div>` : ''}
+  <div class="cards"><a class="card feature" href="#learn"><b>${t('tajweed')}</b><small>${t('navLearn')}</small></a><a class="card feature" href="#makharij"><b>${t('makharij')}</b><small>${t('listenExpl')}</small></a></div>
   <h2>${t('pickSurah')}</h2>
   <div class="cards">${[1, 67, 78, 36, 18, 2].map(surahCard).join('')}</div>
   <p class="note">${t('soon')}</p>`;
@@ -190,12 +207,13 @@ function read(s) {
   const q = Q[s - 1];
   view.innerHTML = `<h1>${esc(q.n)} <small class="note">${esc(q.t)} · ${esc(q.e)}</small></h1>
     ${toolbar()}
-    <div class="bar"><button class="deep" id="pa">${t('playAll')}</button><button id="st">${t('stop')}</button></div>
+    <div class="bar"><button class="deep" id="pa">${t('playAll')}</button><button id="st">${t('stop')}</button><button id="dl">${t('dlSurah')}</button></div>
     <div id="vs"></div>`;
+  $('#dl').onclick = () => downloadSurah(s, $('#dl'));
   const draw = () => {
     $('#vs').innerHTML = q.v.map((v, i) => `<div class="verse" id="v${i + 1}">
       <div class="q">${esc(v[0])} <span class="mark">﴿${num(i + 1)}﴾</span></div>${verseExtras(v)}
-      <div class="acts"><button data-p="${i + 1}">${t('play')}</button><button data-m="${i + 1}">${t('memFrom')}</button></div></div>`).join('');
+      <div class="acts"><button data-p="${i + 1}">${t('play')}</button><button data-m="${i + 1}">${t('memFrom')}</button><button data-tf="${i + 1}">${t('tafsir')}</button><button data-rc="${i + 1}">${t('record')}</button></div><div class="tf" id="tf${i + 1}"></div><div id="rc${i + 1}"></div></div>`).join('');
   };
   draw(); bindToolbar(draw);
   const mark = cur => { document.querySelectorAll('.verse.playing').forEach(e => e.classList.remove('playing')); if (cur) { const el = $('#v' + cur[1]); el && el.classList.add('playing'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
@@ -205,6 +223,9 @@ function read(s) {
     const p = e.target.dataset.p, m = e.target.dataset.m;
     if (p) playList(repeated(s, +p, +p, P.rep), mark);
     if (m) chooseRange(s, +m);
+    const tf = e.target.dataset.tf, rc = e.target.dataset.rc;
+    if (tf) showTafsir(s, +tf, $('#tf' + tf));
+    if (rc) { const box = $('#rc' + rc); if (!box.innerHTML) recorder(box, `v-${s}-${rc}`, unitLabel(s, +rc)); }
   };
 }
 function chooseRange(s, a) {
@@ -233,6 +254,7 @@ function memorize(s, a, b) {
       <div class="note">${t('step', { i: num(k), n: num(n) })}</div>
       <div class="stage"><div class="q">${html}</div>${linking ? '' : verseExtras(q.v[i - 1])}</div>
       <div class="bar" style="justify-content:center"><button class="deep" id="pl">${t('play')} ${num(P.rep)}×</button><button id="st">${t('stop')}</button></div>
+      <div id="mrec"></div>
       <div class="note" style="text-align:center">${t('hide')}</div>
       <div class="lvl">${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${t('lv' + l)}</button>`).join('')}</div>
       ${lvl ? `<p class="note" style="text-align:center">${t('tapHint')}</p>` : ''}
@@ -243,6 +265,7 @@ function memorize(s, a, b) {
         ${i < b ? `<button class="pri" id="nx">${t('next')}</button>` : `<button class="pri" id="fin">${t('finish')}</button>`}
       </div>`;
     bindToolbar(draw);
+    recorder($('#mrec'), `v-${s}-${i}`, unitLabel(s, i));
     $('#pl').onclick = () => playList(linking ? repeated(s, a, i, 1) : repeated(s, i, i, P.rep), null);
     $('#st').onclick = stopAudio;
     view.querySelector('.lvl').onclick = e => { if (e.target.dataset.l) { lvl = +e.target.dataset.l; draw(); } };
@@ -302,6 +325,183 @@ function reviewSession(id) {
   draw();
 }
 
+// ---------- speech (explanations) ----------
+function speak(text, lang, btn) {
+  const ss = window.speechSynthesis;
+  if (!ss) return toast(t('noVoice'));
+  if (ss.speaking) { stopSpeak(); return; }
+  const code = lang === 'ar' ? 'ar' : 'en';
+  const v = ss.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(code));
+  if (!v && code === 'ar') return toast(t('noVoice'));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = code === 'ar' ? 'ar-SA' : 'en-US'; if (v) u.voice = v; u.rate = 0.9;
+  if (btn) { btn.textContent = t('stopExpl'); u.onend = u.onerror = () => { btn.textContent = t('listenExpl'); }; }
+  ss.speak(u);
+}
+function stopSpeak() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} }
+
+// ---------- recordings (stored on the device, work offline) ----------
+let DB = null;
+function db() {
+  if (DB) return DB;
+  DB = new Promise((ok, no) => {
+    const r = indexedDB.open('rafiq-recs', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('recs', { keyPath: 'id' });
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  return DB;
+}
+async function recOp(mode, fn) { const d = await db(); return new Promise((ok, no) => { const tx = d.transaction('recs', mode); const st = tx.objectStore('recs'); const r = fn(st); tx.oncomplete = () => ok(r && r.result); tx.onerror = () => no(tx.error); }); }
+const recAll = () => recOp('readonly', st => st.getAll());
+const recPut = r => recOp('readwrite', st => st.put(r));
+const recDel = id => recOp('readwrite', st => st.delete(id));
+const unitLabel = (s, a) => `${sname(s)} ${num(a)}`;
+
+let mr = null;
+function stopRec() { if (mr && mr.state === 'recording') mr.stop(); }
+function recorder(box, key, label) {
+  box.innerHTML = `<div class="rec"><div class="bar"><button class="pri" data-r>${t('record')}</button><span class="note">${t('compare')}</span></div><div class="list" data-l></div></div>`;
+  const btn = box.querySelector('[data-r]'), list = box.querySelector('[data-l]');
+  const draw = async () => {
+    let rs = []; try { rs = (await recAll()).filter(r => r.key === key).sort((a, b) => b.at - a.at); } catch (e) {}
+    list.innerHTML = rs.map(r => recRow(r)).join('');
+    bindRecRows(list, draw);
+  };
+  btn.onclick = async () => {
+    if (mr && mr.state === 'recording') { stopRec(); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast(t('noMic')); }
+    stopAudio();
+    const chunks = []; mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    mr.onstop = async () => {
+      stream.getTracks().forEach(x => x.stop());
+      btn.textContent = t('record'); btn.classList.remove('live');
+      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      try { await recPut({ id: Date.now().toString(36), key, label, at: Date.now(), blob }); } catch (e) {}
+      draw();
+    };
+    mr.start(); btn.textContent = t('stopRec'); btn.classList.add('live');
+  };
+  draw();
+}
+const urls = [];
+function recRow(r) {
+  const u = URL.createObjectURL(r.blob); urls.push(u);
+  const ext = (r.blob.type.includes('mp4') ? 'm4a' : r.blob.type.includes('ogg') ? 'ogg' : 'webm');
+  const when = new Date(r.at).toLocaleString(P.lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+  return `<div class="item"><div class="grow"><b>${esc(r.label)}</b><small>${esc(when)}</small><audio controls preload="metadata" src="${u}"></audio></div>
+    <a class="btn" href="${u}" download="rafiq-${esc(r.key)}-${r.id}.${ext}">${t('save')}</a><button data-rd="${r.id}">${t('del')}</button></div>`;
+}
+function bindRecRows(el, redraw) { el.querySelectorAll('[data-rd]').forEach(b => b.onclick = async () => { await recDel(b.dataset.rd); redraw(); }); }
+async function recsPage() {
+  view.innerHTML = `<h1>${t('myRecs')}</h1><div class="list" id="rl"></div>`;
+  const draw = async () => {
+    let rs = []; try { rs = (await recAll()).sort((a, b) => b.at - a.at); } catch (e) {}
+    $('#rl').innerHTML = rs.length ? rs.map(recRow).join('') : `<p class="empty">${t('noRecs')}</p>`;
+    bindRecRows($('#rl'), draw);
+  };
+  draw();
+}
+
+// ---------- tafsir ----------
+async function showTafsir(s, a, box) {
+  if (box.innerHTML) { box.innerHTML = ''; return; }
+  const k = `tf:${s}:${a}`;
+  let txt = null;
+  try { txt = localStorage.getItem(k); } catch (e) {}
+  if (!txt) {
+    try {
+      const r = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/ar.muyassar`);
+      const j = await r.json(); txt = j && j.data && j.data.text;
+      if (txt) try { localStorage.setItem(k, txt); } catch (e) {}
+    } catch (e) {}
+  }
+  box.innerHTML = txt ? `<div class="tfbox"><b>${t('tafsirSrc')}</b><p dir="rtl">${esc(txt)}</p>${P.lang === 'en' ? `<p dir="ltr">${esc(Q[s - 1].v[a - 1][1])}</p>` : ''}</div>` : `<p class="note">${t('tafsirErr')}</p>`;
+}
+
+// ---------- offline audio download ----------
+async function downloadSurah(s, btn) {
+  if (!('caches' in window)) return toast(t('audioErr'));
+  const n = Q[s - 1].v.length; const c = await caches.open('rafiq-audio');
+  let ok = 0; btn.disabled = true;
+  for (let a = 1; a <= n; a++) {
+    btn.textContent = t('dlProg', { i: num(a), n: num(n) });
+    const u = url(s, a);
+    try { if (!(await c.match(u))) { const r = await fetch(u, { mode: 'no-cors' }); await c.put(u, r); } ok++; } catch (e) {}
+  }
+  btn.disabled = false; btn.textContent = t('dlSurah');
+  toast(ok ? t('dlDone', { n: num(ok) }) : t('audioErr'));
+}
+
+// ---------- lessons ----------
+function learn() {
+  view.innerHTML = `<h1>${t('learnTitle')}</h1>
+    <a class="card feature" href="#makharij"><b>${t('makharij')}</b><small>${P.lang === 'ar' ? '١٧ مخرجاً في ٥ مناطق، مع رسم توضيحي وتدريب على كل حرف.' : '17 points in 5 areas, with a diagram and practice for every letter.'}</small></a>
+    <h2>${t('tajweed')}</h2>
+    ${LESSONS.map(g => `<h3>${esc(g[P.lang])}</h3><div class="cards">${g.items.map(it => `<a class="card" href="#lesson-${it.id}"><b>${esc(it[P.lang])}</b><small>${esc(P.lang === 'ar' ? it.en : it.ar)}</small></a>`).join('')}</div>`).join('')}
+    <p class="note">${t('ttsNote')}</p>`;
+}
+function findLesson(id) { for (const g of LESSONS) for (const it of g.items) if (it.id === id) return [g, it]; return []; }
+function lesson(id) {
+  const [g, it] = findLesson(id); if (!it) return go('learn');
+  const flat = LESSONS.flatMap(x => x.items); const k = flat.indexOf(it);
+  const body = P.lang === 'ar' ? it.tar : it.ten;
+  view.innerHTML = `<a href="#learn" class="note">${P.lang === 'ar' ? '→' : '←'} ${esc(g[P.lang])}</a>
+    <h1>${esc(it[P.lang])}</h1>
+    <div class="stage expl"><p>${esc(body)}</p>${P.lang === 'en' ? `<p dir="rtl" class="note">${esc(it.tar)}</p>` : ''}
+    <button class="deep" id="sp">${t('listenExpl')}</button></div>
+    <h2>${t('examples')}</h2>
+    <div class="list">${it.ex.map(([w, s, a], i) => `<div class="ex"><div class="q">${esc(w)}</div>
+      <div class="note">${esc(sname(s))} ${num(a)}</div>
+      <div class="bar"><button data-ep="${i}">${t('listenVerse')}</button></div><div data-er="${i}"></div></div>`).join('')}</div>
+    <div class="bar" style="justify-content:space-between;margin-top:20px">
+      ${k > 0 ? `<a class="btn" href="#lesson-${flat[k - 1].id}">${esc(flat[k - 1][P.lang])}</a>` : '<span></span>'}
+      ${k < flat.length - 1 ? `<a class="btn pri" href="#lesson-${flat[k + 1].id}">${esc(flat[k + 1][P.lang])}</a>` : ''}
+    </div>
+    <p class="note">${t('ttsNote')}</p>`;
+  $('#sp').onclick = e => speak(body, P.lang, e.target);
+  view.querySelectorAll('[data-ep]').forEach(b => { const [, s, a] = it.ex[+b.dataset.ep]; b.onclick = () => playList([[s, a]], null); });
+  view.querySelectorAll('[data-er]').forEach(b => { const [, s, a] = it.ex[+b.dataset.er]; recorder(b, `v-${s}-${a}`, unitLabel(s, a)); });
+}
+const ZONES = { jawf: [150, 130], halq: [205, 175], lisan: [130, 150], shafatan: [42, 150], khayshum: [95, 70] };
+function mouthSVG(on) {
+  const dot = (z, x, y) => `<g class="z ${z === on ? 'on' : ''}" data-z="${z}"><circle cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y + 5}">${num(MAKHARIJ.findIndex(m => m.zone === z) + 1)}</text></g>`;
+  return `<svg viewBox="0 0 260 260" class="mouth" role="img" aria-label="${t('makharij')}">
+    <path class="head" d="M40 60 Q60 20 130 20 Q230 25 235 110 L235 250 L180 250 L180 200 Q120 210 70 195 Q45 190 40 175 Q22 170 28 150 Q22 135 35 125 Q25 100 40 60Z"/>
+    <path class="cav" d="M55 135 Q100 110 170 118 Q205 125 215 160 L215 250 M195 160 L195 250"/>
+    <path class="tng" d="M55 152 Q90 135 150 140 Q190 148 200 185"/>
+    <path class="cav" d="M60 85 Q110 75 160 95"/>
+    ${Object.entries(ZONES).map(([z, [x, y]]) => dot(z, x, y)).join('')}
+  </svg>`;
+}
+function makharij(sel) {
+  const zi = sel || 'halq';
+  const m = MAKHARIJ.find(x => x.zone === zi);
+  view.innerHTML = `<a href="#learn" class="note">${P.lang === 'ar' ? '→' : '←'} ${t('learnTitle')}</a>
+    <h1>${t('makharij')}</h1>
+    <div class="mk"><div>${mouthSVG(zi)}</div>
+      <div><div class="lvl">${MAKHARIJ.map((x, i) => `<button data-z="${x.zone}" class="${x.zone === zi ? 'on' : ''}">${num(i + 1)}. ${esc(x[P.lang])}</button>`).join('')}</div></div></div>
+    <h2>${esc(m[P.lang])}</h2>
+    <div class="list">${m.pts.map((p, i) => `<div class="ex"><div class="q">${esc(p.l)}</div><p>${esc(p[P.lang])}</p>
+      <div class="bar"><button data-sp="${i}">${t('listenExpl')}</button>${/^[ء-ي ]+$/.test(p.l) && p.l.length < 8 ? `<button data-pr="${i}">${t('practice')}</button>` : ''}</div>
+      <div data-rr="${i}"></div></div>`).join('')}</div>
+    <p class="note">${t('ttsNote')}</p>`;
+  view.querySelectorAll('[data-z]').forEach(b => b.onclick = () => makharij(b.dataset.z));
+  view.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const p = m.pts[+b.dataset.sp]; speak(P.lang === 'ar' ? `${p.l}. ${p.ar}` : p.en, P.lang, b); });
+  view.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { const p = m.pts[+b.dataset.pr]; speak(p.l.split(' ').map(l => 'أَ' + l + 'ْ').join('، '), 'ar', null); });
+  view.querySelectorAll('[data-rr]').forEach(b => recorder(b, `m-${zi}-${b.dataset.rr}`, `${t('makharij')}: ${m.pts[+b.dataset.rr].l}`));
+}
+function EXTRA() {
+  const nav = document.querySelector('nav');
+  if (!nav.querySelector('[href="#learn"]')) {
+    nav.insertAdjacentHTML('beforeend', `<a href="#learn" data-t="navLearn">${t('navLearn')}</a><a href="#recs" data-t="myRecs">${t('myRecs')}</a>`);
+  }
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  const off = () => { if (!navigator.onLine) toast(t('offline')); };
+  addEventListener('offline', off);
+}
+
 // ---------- router ----------
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 function applyLang() {
@@ -312,20 +512,25 @@ function applyLang() {
 }
 function route() {
   if (!Q) return;
-  stopAudio();
+  stopAudio(); stopSpeak(); stopRec();
   const h = location.hash.slice(1) || 'home';
   const [v, ...a] = h.split('-'); const n = a.map(Number);
-  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v)));
+  document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' ? 'learn' : v)));
   if (v === 'surahs') surahs();
   else if (v === 'read') read(n[0]);
   else if (v === 'mem') memorize(n[0], n[1], n[2]);
   else if (v === 'review') review();
   else if (v === 'rev') reviewSession(a[0]);
+  else if (v === 'learn') learn();
+  else if (v === 'lesson') lesson(a.join('-'));
+  else if (v === 'makharij') makharij();
+  else if (v === 'recs') recsPage();
   else home();
   scrollTo(0, 0);
 }
 $('#lang').onclick = () => { P.lang = P.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); route(); };
 addEventListener('hashchange', route);
+EXTRA();
 applyLang();
 
 fetch('quran.json').then(r => r.json()).then(d => { Q = d; route(); })

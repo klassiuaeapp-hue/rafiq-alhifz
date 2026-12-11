@@ -1,6 +1,17 @@
-const C='rafiq-v1',CORE=['./','index.html','style.css','app.js','quran.json','manifest.webmanifest','icon.svg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
- if(u.origin===location.origin){e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));return}
- if(u.hostname==='everyayah.com'){e.respondWith(caches.open('rafiq-audio').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok)c.put(e.request,n.clone());return n}))))}});
+const C = 'rafiq-v2', CORE = ['./', 'index.html', 'style.css', 'lessons.js', 'app.js', 'quran.json', 'manifest.webmanifest', 'icon.svg'];
+self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rafiq-v') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+const keep = (name, req, res) => { if (res.ok || res.type === 'opaque') caches.open(name).then(c => c.put(req, res)).catch(() => {}); };
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url);
+  // app files: network first so updates arrive, cache when offline
+  if (u.origin === location.origin) {
+    e.respondWith(fetch(e.request).then(n => { keep(C, e.request, n.clone()); return n; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+    return;
+  }
+  // tafsir and recitations: cache first, so they work offline once fetched
+  const name = u.hostname === 'api.alquran.cloud' ? 'rafiq-data' : u.hostname === 'everyayah.com' ? 'rafiq-audio' : null;
+  if (!name) return;
+  e.respondWith(caches.open(name).then(c => c.match(u.href).then(r => r || fetch(e.request).then(n => { if (n.status !== 206) keep(name, u.href, n.clone()); return n; }))));
+});
