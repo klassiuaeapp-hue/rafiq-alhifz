@@ -434,7 +434,7 @@ async function downloadSurah(s, btn) {
   for (let a = 1; a <= n; a++) {
     btn.textContent = t('dlProg', { i: num(a), n: num(n) });
     const u = url(s, a);
-    try { if (!(await c.match(u))) { const r = await fetch(u, { mode: 'no-cors' }); await c.put(u, r); } ok++; } catch (e) {}
+    try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); else continue; } ok++; } catch (e) {}
   }
   btn.disabled = false; btn.textContent = t('dlSurah');
   toast(ok ? t('dlDone', { n: num(ok) }) : t('audioErr'));
