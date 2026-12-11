@@ -98,3 +98,13 @@ nav a{padding:6px 10px;font-size:15px}
 .bayt:last-child{border:0}
 .bn{font:600 13px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
 @media(max-width:520px){.bayt{grid-template-columns:24px minmax(0,1fr)}.bayt span:last-child{grid-column:2}}
+.cbox{flex-basis:100%}
+.cmp{background:var(--bg);border-radius:12px;padding:12px;margin-top:6px}
+.cmp .q{font-family:"Amiri Quran",serif;font-size:26px;line-height:2.1;direction:rtl}
+.cmp ul{margin:6px 0;padding-inline-start:20px}
+.score{display:flex;align-items:baseline;gap:8px}.score b{font-size:32px;color:var(--deep2)}
+.cw{border-radius:6px;padding:0 3px}
+.cw.ok{color:var(--ok)}.cw.wrong{background:#b3261e;color:#fff}.cw.vowel{background:#f3c969;color:#14201e}
+.cw.missing{text-decoration:line-through;color:var(--mute);border:1px dashed var(--mute)}.cw.extra{background:#7a4fd0;color:#fff}
+.legend{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+body.embed header,body.embed footer{display:none}
