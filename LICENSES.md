@@ -4,8 +4,9 @@
 
 | المصدر | فين في التطبيق | الترخيص / الشروط | الرابط | الحكم |
 |---|---|---|---|---|
-| ترتيب صفحات المصحف وسطوره + نص الأحكام الملوّن + معاني الكلمات بالإنجليزي والنطق اللاتيني (Quran.com API v4) | `data/pages/` (7.4 MB) | شروط Quran Foundation: ممنوع وضع محتواها أو بيانات الـAPI في ريبو عام (يُعتبر إعادة توزيع)، وممنوع تخزينها أكتر من أسبوع إلا عن طريق Content Sync بحساب مطوّر، وحتى ده ما يسمحش بحزمة جاهزة وقت البناء | https://api-docs.quran.foundation/legal/developer-terms/ | ❌ |
-| شرح السعدي (Quran.com API) | `data/tafsir/` حقل `x` | نفس شروط Quran Foundation | نفس الرابط | ❌ |
+| نص صفحات المصحف وحدود الصفحات الـ604 والأجزاء (Tanzil عبر alquran.cloud) | `data/pages/`، `data/meta.json` (تُبنى بـ`tools/build_open_data.py`) | Tanzil: النسخ الحرفي مسموح مع ذكر tanzil.net، والتعديل ممنوع. بيانات الصفحات: Tanzil metadata | https://tanzil.net/download/ · https://api.alquran.cloud/v1/meta | ✅ مع ذكر المصدر |
+| تلوين أحكام التجويد (cpfair/quran-tajweed) | داخل `data/pages/` | CC BY 4.0، والتجاري مسموح مع ذكر المصدر | https://github.com/cpfair/quran-tajweed | ✅ مع ذكر المصدر |
+| شرح السعدي | اتشال من التطبيق ومن `data/tafsir/` | — | — | ✅ (مش مستخدم) |
 | صوت الكلمة بكلمة audio.qurancdn.com | يُحمّل وقت التشغيل (مش في الريبو) | شروط Quran Foundation: ممنوع إعادة استضافة الروابط، والاستخدام يفترض حساب مطوّر | نفس الرابط | ⚠️ |
 | التفسير الميسّر (مجمع الملك فهد) عبر alquran.cloud | `data/tafsir/` حقل `m` + وقت التشغيل | شروط alquran.cloud ما بتتكلمش عن التفاسير؛ النص ملك مجمع الملك فهد. البديل الموثّق: نسخة الميسّر على quranenc بشروطها (تحت) | https://alquran.cloud/terms-and-conditions | ⚠️ |
 | معاني الكلمات «السراج في بيان غريب القرآن» (quranenc) | `data/tafsir/` حقل `g` | مسموح إعادة النشر بشرط: بدون أي تعديل، ذكر الناشر والمصدر QuranEnc.com، ذكر رقم الإصدار، والتحديث لآخر إصدار، ومنع الإعلانات غير اللائقة | https://quranenc.com/es/home/about/conditions | ⚠️ (مسموح لو أضفنا رقم الإصدار والمصدر) |
@@ -18,11 +19,10 @@
 | Transformers.js / ONNX Runtime Web | `vendor/` | Apache-2.0 / MIT | https://github.com/huggingface/transformers.js | ✅ |
 | MediaPipe Face Landmarker | `vendor/mediapipe/` | Apache-2.0 | https://github.com/google-ai-edge/mediapipe | ✅ |
 | خطوط Amiri Quran وAmiri وCairo | `fonts/` | SIL OFL 1.1 (الملفات `fonts/OFL-*.txt`) | https://github.com/aliftype/amiri · https://github.com/Gue3bara/Cairo | ✅ |
-| cpfair/quran-tajweed | مرجع للمقارنة بس، مش موجود في الريبو | CC BY 4.0 | https://github.com/cpfair/quran-tajweed | ✅ |
 | HisnLabs/tajweed-v2 | لسه ما اتستخدمش | Apache-2.0 | https://huggingface.co/HisnLabs | ✅ |
 
 ## اللي لازم يتحل قبل النشر
-1. **`data/pages/` وشرح السعدي (❌):** ما ينفعش يترفعوا في ريبو عام. البدائل:
+1. **اتحل (2026-12-13):** `data/pages/` اتبنت من Tanzil وcpfair، والسعدي اتشال. الكلام اللي تحت كان الخطة:
    - (أ) نبني الصفحات من مصادر مفتوحة: نص Tanzil العثماني + ترقيم سطور مصحف المدينة من مصدر مفتوح + تلوين الأحكام بقواعد cpfair (CC BY 4.0)، والسعدي نشيله أو نجيبه من quranenc لو متاح بشروطها.
    - (ب) نسجّل حساب مطوّر في Quran Foundation ونجيب البيانات وقت التشغيل وتتخزن عند الطالب أسبوع بالكتير، من غير ما تكون في الريبو.
 2. **الترجمة الإنجليزية:** لو المنصة تجارية، نطلب إذن أو نستبدلها بترجمة من quranenc بشروطها.

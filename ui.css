@@ -46,7 +46,7 @@ dialog form .rg{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}dialog form .
 /* mushaf page */
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;color:var(--mute)}.mtop b{color:var(--ink);font-size:18px}
 .mpage{background:light-dark(#fffaf0,#1b211c);border:1px solid light-dark(#eadfc4,#2f3a30);border-radius:12px;padding:10px 10px 12px;font-family:"Amiri Quran",serif;font-size:clamp(17px,5.1vw,30px);line-height:2.05;color:var(--ink);direction:rtl;max-width:640px;margin:0 auto;touch-action:pan-y}
-.mflow{text-align:justify;text-align-last:center;line-height:2.15;word-spacing:.08em}
+.mflow{font-size:.86em;text-align:justify;text-align-last:center;line-height:2.15;word-spacing:.08em}
 .mflow .wq{font-size:.8em;opacity:.85}
 .ml{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;min-height:1.6em}
 .opening .ml{justify-content:center;gap:.35em}

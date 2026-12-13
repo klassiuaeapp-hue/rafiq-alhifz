@@ -54,7 +54,7 @@
       surahs: 'Surahs', juzs: 'Juz', search: 'Search by surah name or number', goPage: 'Go to page', prevP: 'Previous', nextP: 'Next',
       playPage: 'Play page', stop: 'Stop', legend: 'Tajweed colors', tapWord: 'Tap any word to hear it, and the ayah number for tafsir and memorizing.',
       ayah: 'Ayah', listen: 'Listen', times: 'times', memHere: 'Memorize from here', checkHere: 'Check my recitation of this ayah', tafsir: 'Tafsir al-Muyassar (Arabic)',
-      sharh: "Explanation (as-Sa'di, Arabic)", meanings: 'Word meanings', meaningsSrc: 'Quran.com word by word', noMeanings: 'No word meanings for this ayah.',
+      sharh: "Explanation (as-Sa'di, Arabic)", meanings: 'Word meanings', meaningsSrc: 'As-Siraj fi Bayan Gharib al-Quran (Arabic)', noMeanings: 'No word meanings for this ayah.',
       seeAyah: 'Explained with ayah {a}', loading: 'Loading…', netErr: 'Could not load. It needs internet the first time.', noData: 'The Mushaf pages are not available in this version yet. You can memorize and recite from «Memorize» and «Check your recitation».', noDataT: 'Tafsir and meanings are not available in this version yet.', optional: 'You can turn tafsir, explanation and meanings on or off in Settings.',
       pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
@@ -298,7 +298,7 @@
   // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
   async function ayahSheet(s, a) {
     const d = document.createElement('dialog'); d.className = 'sheet';
-    const tabs = [P.tafsir && ['tf', x('tafsir')], P.sharh && ['sh', x('sharh')], P.meanings && ['mn', x('meanings')]].filter(Boolean);
+    const tabs = [P.tafsir && ['tf', x('tafsir')], P.meanings && ['mn', x('meanings')]].filter(Boolean);
     d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
       <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
       ${P.lang === 'en' ? `<p class="sh-en">${esc(Q()[s - 1].v[a - 1][1])}</p>` : ''}
@@ -317,12 +317,6 @@
       d.querySelectorAll('#sht button').forEach(b => b.classList.toggle('on', b.dataset.t === k));
       body.innerHTML = `<p class="note">${x('loading')}</p>`;
       try {
-        if (k === 'mn' && P.lang === 'en') {
-          const ws = await ayahWords(s, a);
-          body.innerHTML = `<div class="wbw">${ws.map(w => `<button class="wb" data-k="${w[3]}"><span class="q">${w[4]}</span><small>${esc(w[6])}</small><small>${esc(w[5])}</small></button>`).join('')}</div><p class="note">${x('meaningsSrc')}</p>`;
-          body.querySelector('.wbw').onclick = e => { const b = e.target.closest('.wb'); if (b) playWord(s, a, +b.dataset.k, b); };
-          return;
-        }
         const T = await tafsir(s);
         if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>`;
         if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
@@ -483,7 +477,7 @@
         <label class="tgl"><span>${x('reciter')}</span><select id="srec">${C.RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
         ${tg('kid', '🧒 ' + x('kid'), x('kidSub'))}
         ${tg('colors', '🎨 ' + x('colors'))}
-        ${tg('tafsir', '📘 ' + x('showTafsir'))}${tg('sharh', '📗 ' + x('showSharh'))}${tg('meanings', '📙 ' + x('showMeanings'))}
+        ${tg('tafsir', '📘 ' + x('showTafsir'))}${tg('meanings', '📙 ' + x('showMeanings'))}
       </div>
       <h2>⏰ ${x('remind')}</h2>
       <div class="set">
@@ -495,7 +489,7 @@
       </div>
       <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
-      <p class="note">${x('sources')}: Quran.com (layout, tajweed, word audio and meanings) · quranenc.com (السراج في بيان غريب القرآن) · alquran.cloud (التفسير الميسر) · everyayah.com</p>`;
+      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن) · alquran.cloud (التفسير الميسر) · everyayah.com (التلاوات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
