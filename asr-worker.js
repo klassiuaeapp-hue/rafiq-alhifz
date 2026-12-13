@@ -1,27 +1,30 @@
-// Speech recognition for Quran recitation, run inside the browser.
-// Model: tarteel-ai/whisper-base-ar-quran, quantized for the web (Apache-2.0).
+// Speech recognition for Quran recitation, run inside the browser. The audio never leaves the device.
+// Default model: tarteel-ai/whisper-base-ar-quran converted for the web (Apache-2.0). Set MODEL_ID in config.js.
 import { pipeline, env } from './vendor/transformers.min.js';
 env.allowLocalModels = false;
+env.useBrowserCache = true; // the model is kept in the Cache API after the first download
 // the speech engine is served with the app, so it works offline and on school networks
 env.backends.onnx.wasm.wasmPaths = new URL('./vendor/', self.location.href).href;
-const MODEL = 'nael239/tasme3-whisper-base-ar-quran-web';
-let asr = null;
-async function load() {
-  if (asr) return asr;
-  asr = await pipeline('automatic-speech-recognition', MODEL, {
-    dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' },
+
+let asr = null, loaded = '';
+async function load(model, dtype) {
+  if (asr && loaded === model) return asr;
+  asr = await pipeline('automatic-speech-recognition', model, {
+    dtype: { encoder_model: dtype || 'q8', decoder_model_merged: dtype || 'q8' },
     progress_callback: p => { if (p.status === 'progress') self.postMessage({ type: 'progress', file: p.file, loaded: p.loaded, total: p.total }); }
   });
+  loaded = model;
   return asr;
 }
 self.onmessage = async e => {
-  const { id, audio } = e.data;
+  const { id, audio, model, dtype } = e.data;
   try {
-    const run = await load();
+    const run = await load(model || 'nael239/tasme3-whisper-base-ar-quran-web', dtype);
     self.postMessage({ type: 'ready' });
-    const r = await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5 });
-    self.postMessage({ type: 'result', id, text: r.text });
+    // long recitations are cut into 30-second windows that overlap by 5 seconds
+    const r = await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
+    self.postMessage({ type: 'result', id, text: r.text, chunks: (r.chunks || []).map(c => ({ text: c.text, start: c.timestamp ? c.timestamp[0] : null, end: c.timestamp ? c.timestamp[1] : null })) });
   } catch (err) {
-    self.postMessage({ type: 'error', id, message: String(err && err.message || err) });
+    self.postMessage({ type: 'error', id, message: String((err && err.message) || err) });
   }
 };

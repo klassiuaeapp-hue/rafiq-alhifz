@@ -1,0 +1,558 @@
+// The new simple screens: home, mushaf pages with tajweed colors, memorizing ayah by ayah or word by word,
+// "correct my recitation", tafsir / explanation / word meanings (optional), and the children's features
+// (stars and badges, journey map, kid mode, daily portion and reminder, parent page).
+(() => {
+  if (/[?&]embed=1\b/.test(location.search)) return;
+  const C = window.RafiqCore; if (!C) return;
+  const { S, P, save, esc, $ } = C;
+  const view = C.view;
+
+  // ---------- settings and saved progress ----------
+  const def = (k, v) => { if (P[k] === undefined) P[k] = v; };
+  def('tafsir', true); def('sharh', true); def('meanings', true); def('colors', true); def('kid', false);
+  def('goal', 3); def('remindAt', '17:00'); def('memMode', 'ayah'); def('rep', 3);
+  S.stars ||= {};   // "s:a" -> day memorized
+  S.badges ||= {};  // s -> day the whole surah was memorized
+  S.slips ||= {};   // "s:a:w" -> { n, text } words the automatic check marked wrong
+  S.checks ||= [];  // last results of "correct my recitation"
+  S.pg ||= 1;       // last mushaf page
+
+  const X = {
+    ar: {
+      hello: 'السلام عليكم', read: 'اقرأ المصحف', readSub: 'صفحات المصحف ملوّنة بالأحكام', mem: 'احفظ', memSub: 'آية آية أو كلمة كلمة',
+      check: 'صحّح تلاوتك', checkSub: 'سمّع والمصحح الآلي يطلعلك أخطاءك', cont: 'كمّل من حيث وقفت', page: 'صفحة', juz: 'الجزء',
+      due: 'مراجعة النهارده', dueN: '{n} مقطع', streak: 'يوم متتالي', stars: 'نجمة', goal: 'ورد النهارده', goalTxt: '{d} من {g} آيات',
+      goalDone: 'خلصت ورد النهارده، بارك الله فيك! 🎉', journey: 'رحلتي مع القرآن', journeySub: 'كل سورة تحفظها تقرّبك خطوة',
+      parent: 'صفحة ولي الأمر', settings: 'الإعدادات', tabs: ['الرئيسية', 'المصحف', 'الحفظ', 'التصحيح', 'تعلّم'],
+      surahs: 'السور', juzs: 'الأجزاء', search: 'ابحث باسم السورة أو رقمها', goPage: 'روح لصفحة', prevP: 'السابقة', nextP: 'التالية',
+      playPage: 'استمع للصفحة', stop: 'إيقاف', legend: 'ألوان الأحكام', tapWord: 'اضغط على أي كلمة تسمعها، وعلى رقم الآية للتفسير والحفظ.',
+      ayah: 'آية', listen: 'استمع', times: 'مرات', memHere: 'احفظ من هنا', checkHere: 'صحّح تلاوتي للآية دي', tafsir: 'التفسير الميسّر',
+      sharh: 'شرح الآية (السعدي)', meanings: 'معاني الكلمات', meaningsSrc: 'السراج في بيان غريب القرآن', noMeanings: 'مفيش كلمات غريبة في الآية دي.',
+      seeAyah: 'الشرح مع الآية {a}', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل. يحتاج إنترنت أول مرة.', noData: 'صفحات المصحف غير متاحة في هذه النسخة حاليًا. يمكنك الحفظ والتسميع من «احفظ» و«صحّح تلاوتك».', noDataT: 'التفسير والمعاني غير متاحة في هذه النسخة حاليًا.', optional: 'تقدر تقفل أو تفتح التفسير والشرح والمعاني من الإعدادات.',
+      pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
+      byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها',
+      levels: ['ظاهرة', 'نصها', 'أوائل الكلمات', 'مخفية'], hideLvl: 'إخفاء', recite: 'سمّع الآية', gotIt: 'حفظتها ⭐', prevA: 'السابقة', link: 'اربط من الأول',
+      ayahOf: '{i} من {n}', star: 'أخدت نجمة ⭐', badge: 'مبروك! حفظت سورة {s} كاملة 🏅', finish: 'خلصت! ضفتها للمراجعة',
+      checkTitle: 'صحّح تلاوتك', checkPick: 'اختار اللي هتسمّعه', checkGo: 'ابدأ التسميع',
+      kid: 'وضع الأطفال', kidSub: 'خط كبير وألوان هادية وزراير أقل', colors: 'ألوان الأحكام في المصحف', showTafsir: 'زرار التفسير الميسّر',
+      showSharh: 'زرار شرح الآية', showMeanings: 'زرار معاني الكلمات', lang: 'اللغة', reciter: 'القارئ', goalSet: 'ورد كل يوم (آيات)',
+      remind: 'تذكير يومي', remindAt: 'الساعة', addCal: 'أضف التذكير لتقويم الموبايل', notif: 'فعّل التنبيه وإنت فاتح التطبيق', notifOn: 'التنبيه مفعّل ✓',
+      remindNote: 'التقويم بيفكّرك كل يوم حتى لو التطبيق مقفول. تنبيه التطبيق بيشتغل بس لو مفتوح.', offline: 'استخدام بدون نت',
+      dlAll: 'نزّل المصحف كله والتفاسير (حوالي ٢٠ ميجا)', dlProg: 'جارٍ التنزيل {i} من {n}…', dlDone: 'تم. المصحف والتفاسير شغالين بدون نت.',
+      remindTitle: 'ورد رفيق الحفظ', remindBody: 'يلا نحفظ {g} آيات النهارده 🌟',
+      pTitle: 'صفحة ولي الأمر', pMem: 'آية محفوظة', pSurahs: 'سورة كاملة', pStreak: 'يوم متتالي', pDays: 'آخر ١٤ يوم',
+      pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
+      pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
+      sources: 'المصادر'
+    },
+    en: {
+      hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
+      check: 'Check my recitation', checkSub: 'Recite and the auto-checker shows your mistakes', cont: 'Continue where you stopped', page: 'Page', juz: 'Juz',
+      due: 'Review today', dueN: '{n} passages', streak: 'day streak', stars: 'stars', goal: "Today's portion", goalTxt: '{d} of {g} ayahs',
+      goalDone: "Today's portion is done. Well done! 🎉", journey: 'My Quran journey', journeySub: 'Every surah you memorize moves you forward',
+      parent: 'Parent page', settings: 'Settings', tabs: ['Home', 'Mushaf', 'Memorize', 'Check', 'Learn'],
+      surahs: 'Surahs', juzs: 'Juz', search: 'Search by surah name or number', goPage: 'Go to page', prevP: 'Previous', nextP: 'Next',
+      playPage: 'Play page', stop: 'Stop', legend: 'Tajweed colors', tapWord: 'Tap any word to hear it, and the ayah number for tafsir and memorizing.',
+      ayah: 'Ayah', listen: 'Listen', times: 'times', memHere: 'Memorize from here', checkHere: 'Check my recitation of this ayah', tafsir: 'Tafsir al-Muyassar (Arabic)',
+      sharh: "Explanation (as-Sa'di, Arabic)", meanings: 'Word meanings', meaningsSrc: 'Quran.com word by word', noMeanings: 'No word meanings for this ayah.',
+      seeAyah: 'Explained with ayah {a}', loading: 'Loading…', netErr: 'Could not load. It needs internet the first time.', noData: 'The Mushaf pages are not available in this version yet. You can memorize and recite from «Memorize» and «Check your recitation».', noDataT: 'Tafsir and meanings are not available in this version yet.', optional: 'You can turn tafsir, explanation and meanings on or off in Settings.',
+      pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
+      byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
+      levels: ['Shown', 'Half', 'First letters', 'Hidden'], hideLvl: 'Hide', recite: 'Recite the ayah', gotIt: 'I know it ⭐', prevA: 'Previous', link: 'Link from start',
+      ayahOf: '{i} of {n}', star: 'You earned a star ⭐', badge: 'Congratulations! You memorized Surah {s} 🏅', finish: 'Done! Added to your review',
+      checkTitle: 'Check my recitation', checkPick: 'Choose what to recite', checkGo: 'Start reciting',
+      kid: 'Kid mode', kidSub: 'Big text, calm colors, fewer buttons', colors: 'Tajweed colors in the Mushaf', showTafsir: 'Tafsir button',
+      showSharh: 'Explanation button', showMeanings: 'Word meanings button', lang: 'Language', reciter: 'Reciter', goalSet: 'Daily portion (ayahs)',
+      remind: 'Daily reminder', remindAt: 'Time', addCal: 'Add the reminder to your phone calendar', notif: 'Turn on alerts while the app is open', notifOn: 'Alerts on ✓',
+      remindNote: 'The calendar reminds you every day even when the app is closed. App alerts only work while it is open.', offline: 'Offline use',
+      dlAll: 'Download the whole Mushaf and tafsir (about 20 MB)', dlProg: 'Downloading {i} of {n}…', dlDone: 'Done. The Mushaf and tafsir work offline.',
+      remindTitle: 'Rafiq al-Hifz portion', remindBody: "Let's memorize {g} ayahs today 🌟",
+      pTitle: 'Parent page', pMem: 'ayahs memorized', pSurahs: 'full surahs', pStreak: 'day streak', pDays: 'Last 14 days',
+      pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
+      pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
+      sources: 'Sources'
+    }
+  };
+  const x = (k, o = {}) => String((X[P.lang] || X.ar)[k] ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
+  const num = C.num, Q = () => C.Q, sname = C.sname;
+  const pad = n => String(n).padStart(3, '0');
+  const today = C.dayStr;
+
+  // ---------- data ----------
+  let META = null; const PAGES = {}, TAFSIR = {};
+  const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const meta = () => META ? Promise.resolve(META) : getJSON('data/meta.json').then(d => (META = d));
+  const page = p => PAGES[p] ||= getJSON(`data/pages/${pad(p)}.json`).catch(e => { delete PAGES[p]; throw e; });
+  // a missing data/ folder answers 404: say so kindly instead of blaming the internet
+  const errMsg = (e, k = 'noData') => `<div class="empty"><p>${x(e && e.message === '404' ? k : 'netErr')}</p>${e && e.message === '404' && k === 'noData' ? `<p><a class="btn pri" href="#mem">🧠 ${x('mem')}</a> <a class="btn" href="#check">🎙️ ${x('check')}</a></p>` : ''}</div>`;
+  const tafsir = s => TAFSIR[s] ||= getJSON(`data/tafsir/${pad(s)}.json`).catch(e => { delete TAFSIR[s]; throw e; });
+  // page that holds ayah s:a
+  async function pageOf(s, a) {
+    const m = await meta(); const key = s * 1000 + a;
+    let lo = 1, hi = 604;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (m.pf[mid] <= key) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+  async function ayahWordsPaged(s, a) {
+    let p = await pageOf(s, a); const out = [];
+    for (let k = 0; k < 2 && p <= 604; k++, p++) {
+      const d = await page(p); const ws = d.w.filter(w => w[1] === s && w[2] === a);
+      out.push(...ws); if (ws.some(w => w[3] === 0)) break;
+    }
+    return out.filter(w => w[3] > 0);
+  }
+  // without data/pages, split the ayah from quran.json (no tajweed colors, no word meanings)
+  const ayahWords = (s, a) => ayahWordsPaged(s, a).catch(e => { if (!e || e.message !== '404') throw e; return Q()[s - 1].v[a - 1][0].split(/\s+/).filter(Boolean).map((t, k) => [0, s, a, k + 1, C.esc(t), '', '']); });
+
+  // ---------- word audio ----------
+  const wa = new Audio();
+  function playWord(s, a, w, el) {
+    if (!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO)) return; // off until there is permission
+    C.stopAudio();
+    wa.src = `https://audio.qurancdn.com/wbw/${pad(s)}_${pad(a)}_${pad(w)}.mp3`;
+    wa.play().catch(e => { if (e && e.name !== 'AbortError') C.toast(C.t('audioErr')); });
+    if (el) { document.querySelectorAll('.wplay').forEach(e => e.classList.remove('wplay')); el.classList.add('wplay'); wa.onended = () => el.classList.remove('wplay'); }
+  }
+  const stopAll = () => { C.stopAudio(); wa.pause(); };
+
+  // ---------- small helpers ----------
+  const starsCount = () => Object.keys(S.stars).length;
+  const todayStars = () => Object.values(S.stars).filter(d => d === today()).length;
+  const surahStars = s => { let n = 0; const v = Q()[s - 1].v.length; for (let a = 1; a <= v; a++) if (S.stars[`${s}:${a}`]) n++; return n; };
+  function giveStar(s, a) {
+    if (S.stars[`${s}:${a}`]) return false;
+    S.stars[`${s}:${a}`] = today(); C.logToday(1);
+    if (surahStars(s) === Q()[s - 1].v.length && !S.badges[s]) { S.badges[s] = today(); save(); celebrate(x('badge', { s: sname(s) }), '🏅'); return true; }
+    save(); return true;
+  }
+  function celebrate(msg, icon) {
+    let d = document.createElement('dialog'); d.className = 'celebrate';
+    d.innerHTML = `<div class="cb-icon">${icon}</div><p>${esc(msg)}</p><button class="pri" type="button">👍</button>`;
+    document.body.append(d); d.querySelector('button').onclick = () => { d.close(); d.remove(); }; d.showModal();
+  }
+  function setTab(i) { document.querySelectorAll('nav.tabs a').forEach((a, k) => a.classList.toggle('on', k === i)); }
+  const juzAmma = () => { const l = [1]; for (let s = 114; s >= 78; s--) l.push(s); return l; };
+  function surahPicker(onPick, title) {
+    const kids = juzAmma(), rest = []; for (let s = 2; s <= 77; s++) rest.push(s);
+    view.innerHTML = `<h1>${esc(title)}</h1><input type="search" id="uq" placeholder="${x('search')}">
+      <h2>${x('kidsFirst')}</h2><div class="sgrid" id="sg1"></div><h2>${x('allSurahs')}</h2><div class="sgrid" id="sg2"></div>`;
+    const card = s => { const st = surahStars(s), n = Q()[s - 1].v.length;
+      return `<button class="scard ${S.badges[s] ? 'done' : ''}" data-s="${s}"><span class="sn">${num(s)}</span><b>${esc(sname(s))}</b><small>${num(n)} ${C.t('verses')}${st ? ` · ⭐ ${num(st)}` : ''}</small>${st ? `<i style="width:${100 * st / n}%"></i>` : ''}</button>`; };
+    const draw = () => {
+      const q = $('#uq').value.trim().toLowerCase(), norm = v => v.replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا');
+      const f = s => !q || String(s) === q || norm(Q()[s - 1].n).includes(norm(q)) || Q()[s - 1].t.toLowerCase().includes(q) || Q()[s - 1].e.toLowerCase().includes(q);
+      $('#sg1').innerHTML = kids.filter(f).map(card).join(''); $('#sg2').innerHTML = rest.filter(f).map(card).join('');
+    };
+    $('#uq').oninput = draw; draw();
+    view.onclick = e => { const b = e.target.closest('[data-s]'); if (b) { view.onclick = null; onPick(+b.dataset.s); } };
+  }
+  function rangeDialog(s, a0, onOk) {
+    const n = Q()[s - 1].v.length, opts = (sel, from) => { let o = ''; for (let k = from; k <= n; k++) o += `<option value="${k}" ${k === sel ? 'selected' : ''}>${num(k)}</option>`; return o; };
+    const d = document.createElement('dialog');
+    d.innerHTML = `<form><h3>${esc(sname(s))}</h3><div class="rg"><label>${x('from')} <select id="ra">${opts(a0, 1)}</select></label>
+      <label>${x('to')} <select id="rb">${opts(Math.min(n, a0 + (P.kid ? 2 : 4)), 1)}</select></label></div>
+      <div class="bar"><button class="pri" value="ok">${x('start')}</button><button type="button" id="rx">${C.t('cancel')}</button></div></form>`;
+    document.body.append(d);
+    d.querySelector('#ra').onchange = e => { const rb = d.querySelector('#rb'); if (+rb.value < +e.target.value) rb.value = e.target.value; };
+    d.querySelector('form').onsubmit = e => { e.preventDefault(); let a = +d.querySelector('#ra').value, b = +d.querySelector('#rb').value; if (b < a) [a, b] = [b, a]; d.close(); d.remove(); onOk(a, b); };
+    d.querySelector('#rx').onclick = () => { d.close(); d.remove(); };
+    d.showModal();
+  }
+
+  // ---------- home ----------
+  function home() {
+    setTab(0);
+    const due = C.dueUnits(), dToday = todayStars(), g = P.goal;
+    const last = S.pg || 1;
+    view.innerHTML = `<div id="klassiHome"></div>
+      <section class="u-hero"><div class="u-hi">${x('hello')} 👋</div>
+        <div class="u-stats"><span>⭐ <b>${num(starsCount())}</b> ${x('stars')}</span><span>🔥 <b>${num(C.streak())}</b> ${x('streak')}</span><span>🏅 <b>${num(Object.keys(S.badges).length)}</b></span></div>
+        <div class="u-goal"><span>${x('goal')}: ${dToday >= g ? x('goalDone') : x('goalTxt', { d: num(dToday), g: num(g) })}</span><div class="prog"><i style="width:${Math.min(100, 100 * dToday / g)}%"></i></div></div>
+      </section>
+      <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
+      <a class="big" href="#mem"><span>🧠</span><div>${x('mem')}<small>${x('memSub')}</small></div></a>
+      <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a>
+      ${S.memLast ? `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>` : ''}
+      ${due.length ? `<a class="u-cont" href="#rev">${x('due')}<b>${x('dueN', { n: num(due.length) })}</b></a>` : ''}
+      <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>`;
+    if (window.RafiqKlassi) window.RafiqKlassi.home($('#klassiHome'));
+  }
+
+  // ---------- mushaf ----------
+  const TJ = [['madda_necessary', 'مد لازم ٦ حركات', 'Necessary madd (6)'], ['madda_obligatory_mottasel', 'مد واجب متصل ٤–٥', 'Connected madd (4–5)'],
+    ['madda_obligatory_monfasel', 'مد جائز منفصل ٢–٥', 'Separated madd (2–5)'], ['madda_permissible', 'مد عارض ٢–٦', 'Madd before a stop (2–6)'], ['madda_normal', 'مد طبيعي ٢', 'Natural madd (2)'],
+    ['ghunnah', 'غنة', 'Ghunnah'], ['ikhafa', 'إخفاء', 'Ikhfa'], ['iqlab', 'إقلاب', 'Iqlab'], ['idgham_ghunnah', 'إدغام بغنة', 'Idgham with ghunnah'],
+    ['idgham_wo_ghunnah', 'إدغام بغير غنة', 'Idgham without ghunnah'], ['qalaqah', 'قلقلة', 'Qalqalah'], ['ham_wasl', 'لا يُنطق (همزة وصل، لام شمسية)', 'Not pronounced']];
+
+  function mushafIndex() {
+    setTab(1);
+    meta().then(m => {
+      view.innerHTML = `<h1>${x('read')}</h1>
+        <div class="bar"><a class="btn pri" href="#page-${S.pg || 1}">${x('cont')}: ${x('page')} ${num(S.pg || 1)}</a>
+          <label>${x('goPage')} <input type="number" id="gp" min="1" max="604" inputmode="numeric" style="width:90px"></label></div>
+        <h2>${x('juzs')}</h2><div class="jgrid">${Array.from({ length: 30 }, (_, i) => { const p = m.pj.indexOf(i + 1); return `<a class="btn" href="#page-${p}">${num(i + 1)}</a>`; }).join('')}</div>
+        <h2>${x('surahs')}</h2><input type="search" id="uq" placeholder="${x('search')}"><div class="slist" id="sl"></div>`;
+      $('#gp').onchange = e => { const p = +e.target.value; if (p >= 1 && p <= 604) C.go('page-' + p); };
+      const draw = () => {
+        const q = $('#uq').value.trim().toLowerCase(), norm = v => v.replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا');
+        $('#sl').innerHTML = Q().map((s, i) => i + 1).filter(s => !q || String(s) === q || norm(Q()[s - 1].n).includes(norm(q)) || Q()[s - 1].t.toLowerCase().includes(q))
+          .map(s => `<a class="srow" href="#page-${m.sp[s]}"><span class="sn">${num(s)}</span><b>${esc(Q()[s - 1].n)}</b><small>${esc(Q()[s - 1].t)} · ${num(Q()[s - 1].v.length)} ${C.t('verses')}</small><span class="pg">${num(m.sp[s])}</span></a>`).join('');
+      };
+      $('#uq').oninput = draw; draw();
+    }).catch(e => { view.innerHTML = errMsg(e); });
+  }
+
+  function headerHTML(s) { return `<div class="msh"><span>${esc(Q()[s - 1].n)}</span></div>`; }
+  const BASMALA = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+  // Lines with no words are surah headers and the basmala (Madani 15-line layout):
+  // two free lines before ayah 1 = header + basmala; one free line before ayah 1 = basmala (header was on the previous page),
+  // or the header alone for at-Tawbah; one free line at the end of a page = header of the next surah.
+  function pageLines(d) {
+    // open-source pages have no line layout (line 0): the words flow, with a surah header and basmala where a surah starts
+    if (d.w.every(w => !w[0])) {
+      const out = []; let cur = null;
+      d.w.forEach(w => {
+        if (w[2] === 1 && w[3] === 1) { out.push({ head: w[1] }); if (w[1] !== 1 && w[1] !== 9) out.push({ bas: true }); cur = null; }
+        if (!cur) { cur = { flow: true, words: [] }; out.push(cur); }
+        cur.words.push(w);
+      });
+      return out;
+    }
+    const by = {}; d.w.forEach(w => (by[w[0]] ||= []).push(w));
+    const present = Object.keys(by).map(Number).sort((a, b) => a - b);
+    const maxL = d.p <= 2 ? present[present.length - 1] : 15;
+    const lines = [];
+    for (let L = 1; L <= maxL; L++) {
+      if (by[L]) { lines.push({ L, words: by[L] }); continue; }
+      let k = L; while (k <= maxL && !by[k]) k++;
+      const nextW = by[k] && by[k][0], gap = k - L;
+      if (!nextW) { const s = d.w[d.w.length - 1][1] + 1; if (s <= 114) lines.push({ head: s }); for (let j = 1; j < gap; j++) lines.push(s !== 9 && s <= 114 && j === 1 ? { bas: true } : { blank: true }); }
+      else if (gap >= 2) { lines.push({ head: nextW[1] }); lines.push(nextW[1] === 9 ? { blank: true } : { bas: true }); for (let j = 2; j < gap; j++) lines.push({ blank: true }); }
+      else lines.push(nextW[1] === 9 || nextW[1] === 1 ? { head: nextW[1] } : { bas: true });
+      L = k - 1;
+    }
+    return lines;
+  }
+  async function mushafPage(p) {
+    setTab(1);
+    p = Math.max(1, Math.min(604, p | 0 || 1)); S.pg = p; save();
+    view.innerHTML = `<p class="loading">${x('loading')}</p>`;
+    let d, m;
+    try { [d, m] = await Promise.all([page(p), meta()]); } catch (e) { view.innerHTML = errMsg(e); return; }
+    const first = d.w[0], s0 = first[1];
+    const lines = pageLines(d);
+    const lang = P.lang;
+    const html = lines.map(l => {
+      if (l.head) return headerHTML(l.head);
+      if (l.bas) return `<div class="mbas">${BASMALA}</div>`;
+      if (l.blank) return '<div class="ml"></div>';
+      if (l.flow) return `<div class="mflow">${l.words.map(w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>`
+        : `<span class="ae" data-a="${w[1]}:${w[2]}">${num(w[2])}</span>`).join(' ')}</div>`;
+      return `<div class="ml">${l.words.map(w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>`
+        : `<span class="ae" data-a="${w[1]}:${w[2]}">${num(w[2])}</span>`).join('')}</div>`;
+    }).join('');
+    view.innerHTML = `<div class="mtop"><b>${esc(sname(s0))}</b><span>${x('juz')} ${num(m.pj[p])} · ${x('page')} ${num(p)}</span></div>
+      <div class="mpage ${P.colors ? '' : 'nocolor'} ${p <= 2 ? 'opening' : ''}" id="mp">${html}</div>
+      <div id="tip" class="wtip" hidden></div>
+      ${P.colors ? `<details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>` : ''}
+      <p class="note center">${x('tapWord')}</p>
+      <div class="mnav"><a class="btn" href="#page-${Math.min(604, p + 1)}">${P.lang === 'ar' ? '→' : '←'} ${x('nextP')}</a>
+        <button class="play" id="pp" aria-label="${x('playPage')}">▶</button>
+        <a class="btn" href="#page-${Math.max(1, p - 1)}">${x('prevP')} ${P.lang === 'ar' ? '←' : '→'}</a></div>`;
+    const mp = $('#mp');
+    fitPage(mp); if (document.fonts) document.fonts.ready.then(() => fitPage(mp));
+    const ayahs = []; d.w.forEach(w => { if (!w[3]) ayahs.push([w[1], w[2]]); });
+    const mark = cur => { mp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); if (cur) mp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`).forEach(e => e.classList.add('cur')); if (!cur) $('#pp').textContent = '▶'; };
+    $('#pp').onclick = () => { if ($('#pp').textContent === '■') { stopAll(); return; } $('#pp').textContent = '■'; C.playList(ayahs, mark); };
+    mp.onclick = e => {
+      const w = e.target.closest('.mw'), ae = e.target.closest('.ae');
+      if (w) {
+        const [s, a, k] = w.dataset.k.split(':').map(Number);
+        playWord(s, a, k, w);
+        const ww = d.w.find(z => z[1] === s && z[2] === a && z[3] === k);
+        const tip = $('#tip');
+        if (P.meanings && P.lang === 'en' && ww && (ww[5] || ww[6])) { tip.innerHTML = `<b>${esc(ww[6])}</b> — ${esc(ww[5])}`; tip.hidden = false; } else tip.hidden = true;
+      }
+      if (ae) { const [s, a] = ae.dataset.a.split(':').map(Number); ayahSheet(s, a); }
+    };
+    // swipe: in an Arabic mushaf the next page is on the left, so swiping right shows it
+    let x0 = null;
+    mp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    mp.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) C.go('page-' + Math.max(1, Math.min(604, p + (dx > 0 ? 1 : -1)))); });
+    if (p < 604) page(p + 1).catch(() => {});
+  }
+
+  // shrink the font until the longest line fits the screen width (every line keeps the mushaf's own words)
+  function fitPage(mp) {
+    mp.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(mp).fontSize);
+    for (let k = 0; k < 4; k++) {
+      let worst = 1;
+      mp.querySelectorAll('.ml').forEach(l => { const r = l.scrollWidth / Math.max(1, l.clientWidth); if (r > worst) worst = r; });
+      if (worst <= 1.005) break;
+      size = Math.max(11, size / worst * 0.985); mp.style.fontSize = size + 'px';
+    }
+  }
+  addEventListener('resize', () => { const mp = document.getElementById('mp'); if (mp) fitPage(mp); });
+
+  // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
+  async function ayahSheet(s, a) {
+    const d = document.createElement('dialog'); d.className = 'sheet';
+    const tabs = [P.tafsir && ['tf', x('tafsir')], P.sharh && ['sh', x('sharh')], P.meanings && ['mn', x('meanings')]].filter(Boolean);
+    d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
+      <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
+      ${P.lang === 'en' ? `<p class="sh-en">${esc(Q()[s - 1].v[a - 1][1])}</p>` : ''}
+      <div class="bar"><button class="deep" id="shp">▶ ${x('listen')}</button><select id="shr">${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === P.rep ? 'selected' : ''}>${num(n)} ${x('times')}</option>`).join('')}</select>
+        <button id="shm">🧠 ${x('memHere')}</button><button id="shc">🎙️ ${x('checkHere')}</button></div>
+      ${tabs.length ? `<div class="seg" id="sht">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div id="shb" class="sh-body"></div>` : ''}
+      <p class="note">${x('optional')}</p>`;
+    document.body.append(d);
+    const close = () => { d.close(); d.remove(); };
+    d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); });
+    d.querySelector('#shp').onclick = () => { const n = +d.querySelector('#shr').value; P.rep = n; save(); C.playList(C.repeated(s, a, a, n), null); };
+    d.querySelector('#shm').onclick = () => { close(); rangeDialog(s, a, (a2, b2) => C.go(`mem-${s}-${a2}-${b2}`)); };
+    d.querySelector('#shc').onclick = () => { close(); C.go(`check-${s}-${a}-${a}`); };
+    const body = d.querySelector('#shb');
+    const show = async k => {
+      d.querySelectorAll('#sht button').forEach(b => b.classList.toggle('on', b.dataset.t === k));
+      body.innerHTML = `<p class="note">${x('loading')}</p>`;
+      try {
+        if (k === 'mn' && P.lang === 'en') {
+          const ws = await ayahWords(s, a);
+          body.innerHTML = `<div class="wbw">${ws.map(w => `<button class="wb" data-k="${w[3]}"><span class="q">${w[4]}</span><small>${esc(w[6])}</small><small>${esc(w[5])}</small></button>`).join('')}</div><p class="note">${x('meaningsSrc')}</p>`;
+          body.querySelector('.wbw').onclick = e => { const b = e.target.closest('.wb'); if (b) playWord(s, a, +b.dataset.k, b); };
+          return;
+        }
+        const T = await tafsir(s);
+        if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>`;
+        if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
+        if (k === 'mn') {
+          const g = (T.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
+          body.innerHTML = g.length ? `<dl class="mean">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl><p class="note">${x('meaningsSrc')}</p>` : `<p class="note">${x('noMeanings')}</p>`;
+        }
+      } catch (e) { body.innerHTML = `<p class="note">${x(e && e.message === '404' ? 'noDataT' : 'netErr')}</p>`; }
+    };
+    if (tabs.length) { d.querySelector('#sht').onclick = e => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); }; show(tabs[0][0]); }
+    d.showModal();
+  }
+
+  // ---------- memorize ----------
+  function memPick() {
+    setTab(2);
+    surahPicker(s => rangeDialog(s, 1, (a, b) => C.go(`mem-${s}-${a}-${b}`)), x('mem'));
+    if (S.memLast) view.insertAdjacentHTML('afterbegin', `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>`);
+  }
+  async function memorize(s, a, b) {
+    setTab(2);
+    const q = Q()[s - 1];
+    if (!q || !(a >= 1 && b >= a && b <= q.v.length)) return memPick();
+    S.memLast = [s, a, b]; save();
+    let i = a, lvl = 0, wi = 0, linking = false;
+    view.innerHTML = `<p class="loading">${x('loading')}</p>`;
+    const W = {};
+    try { for (let k = a; k <= b; k++) W[k] = await ayahWords(s, k); } catch (e) { view.innerHTML = errMsg(e); return; }
+    const draw = () => {
+      const n = b - a + 1, k = i - a + 1, word = P.memMode === 'word' && !linking;
+      const ws = W[i];
+      let text;
+      if (word) {
+        text = ws.map((w, j) => j < wi ? `<span class="mw2" data-w="${w[3]}">${w[4]}</span>` : j === wi ? `<span class="mw2 nextw" data-w="${w[3]}">${'＿'.repeat(3)}</span>` : `<span class="mw2 hid">${'＿'.repeat(2)}</span>`).join(' ');
+        if (wi >= ws.length) text = ws.map(w => `<span class="mw2" data-w="${w[3]}">${w[4]}</span>`).join(' ');
+      } else {
+        const from = linking ? a : i; text = '';
+        for (let y = from; y <= i; y++) text += W[y].map((w, j) => {
+          const h = lvl === 3 || (lvl === 1 && j % 2 === 1), f = lvl === 2;
+          return `<span class="mw2 ${h ? 'hid' : ''} ${f ? 'first' : ''}" data-a="${y}" data-w="${w[3]}">${h ? '＿＿' : f ? esc(firstLetter(w[4])) + '…' : w[4]}</span>`;
+        }).join(' ') + ` <span class="mark">﴿${num(y)}﴾</span> `;
+      }
+      const done = word ? wi >= ws.length : true;
+      view.innerHTML = `<div class="mtop"><b>${x('mem')}: ${esc(sname(s))}</b><span>${x('ayah')} ${num(i)} · ${x('ayahOf', { i: num(k), n: num(n) })}</span></div>
+        <div class="seg"><button data-m="ayah" class="${P.memMode !== 'word' ? 'on' : ''}">${x('byAyah')}</button><button data-m="word" class="${P.memMode === 'word' ? 'on' : ''}">${x('byWord')}</button></div>
+        <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
+        <div class="prog"><i style="width:${100 * (done ? k : k - 1 + wi / Math.max(1, ws.length)) / n}%"></i></div>
+        ${word && !done ? `<p class="note center">${x('hidden')}</p>` : ''}
+        <div class="btns">
+          ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
+          <button class="${word && !done ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
+          <select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
+          <button id="rc">🎙️ ${x('recite')}</button>
+          ${!word ? `<button id="ln">🔗 ${x('link')}</button>` : ''}
+        </div>
+        ${!word ? `<div class="lvl"><span class="note">${x('hideLvl')}:</span>${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${(X[P.lang] || X.ar).levels[l]}</button>`).join('')}</div>` : ''}
+        <div class="bar mfoot">
+          <button id="pv" ${i === a && !linking ? 'disabled' : ''}>${x('prevA')}</button>
+          ${done ? `<button class="pri big2" id="ok">${i < b ? x('gotIt') : x('finish') + ' ⭐'}</button>` : ''}
+        </div>`;
+      if (document.body.classList.contains('practice')) view.insertAdjacentHTML('afterbegin', `<div class="bar"><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>`);
+      view.querySelector('.seg').onclick = e => { const m = e.target.dataset.m; if (m) { P.memMode = m; save(); wi = 0; linking = false; draw(); } };
+      $('#mc').onclick = e => { const el = e.target.closest('.mw2'); if (!el || el.classList.contains('hid') || el.classList.contains('nextw')) { if (el && !word) { el.classList.remove('hid', 'first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; } return; }
+        if (el.classList.contains('first')) { el.classList.remove('first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; return; }
+        playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
+      $('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); };
+      $('#rp').onclick = () => C.playList(linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep), null);
+      $('#rc').onclick = () => { stopAll(); C.go(`check-${s}-${linking ? a : i}-${i}`); };
+      $('#hw') && ($('#hw').onclick = () => playWord(s, i, ws[wi][3], $('#mc .nextw')));
+      $('#rw') && ($('#rw').onclick = () => { wi++; draw(); if (wi < ws.length) {} const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });
+      $('#ln') && ($('#ln').onclick = () => { linking = !linking; lvl = linking ? 2 : 0; draw(); });
+      view.querySelector('.lvl') && (view.querySelector('.lvl').onclick = e => { if (e.target.dataset.l) { lvl = +e.target.dataset.l; draw(); } });
+      $('#pv').onclick = () => { stopAll(); if (linking) linking = false; else if (i > a) i--; wi = 0; lvl = 0; draw(); };
+      $('#ok') && ($('#ok').onclick = () => {
+        stopAll();
+        const got = giveStar(s, i);
+        if (i < b) { i++; wi = 0; lvl = 0; linking = false; draw(); if (got) flash(x('star')); return; }
+        // whole passage done: add it to spaced review
+        S.units = S.units.filter(u => !(u.s === s && u.a === a && u.b === b));
+        S.units.push({ id: Date.now().toString(36), s, a, b, ease: 2.5, int: 1, due: C.addDays(1), reps: 0, added: today() });
+        S.memLast = b < q.v.length ? [s, b + 1, Math.min(q.v.length, b + 1 + (b - a))] : null; save();
+        if (!S.badges[s] || S.badges[s] !== today()) celebrate(x('finish'), '🌟');
+        C.go('home');
+      });
+    };
+    draw();
+  }
+  function firstLetter(h) { const tmp = document.createElement('span'); tmp.innerHTML = h; const t = tmp.textContent; const m = t.match(/^[\s\S][ً-ٰٟۖ-ۭ]*/); return m ? m[0] : t[0]; }
+  function flash(msg) { const f = document.createElement('div'); f.className = 'flash'; f.textContent = msg; document.body.append(f); setTimeout(() => f.remove(), 1600); }
+
+  // ---------- correct my recitation ----------
+  function checkPick() {
+    setTab(3);
+    surahPicker(s => rangeDialog(s, 1, (a, b) => C.go(`check-${s}-${a}-${b}`)), x('checkPick'));
+  }
+  async function check(s, a, b) {
+    setTab(3);
+    const q = Q()[s - 1];
+    if (!q || !(a >= 1 && b >= a && b <= q.v.length && b - a < 40)) return checkPick();
+    view.innerHTML = `${document.body.classList.contains('practice') ? `<div class="bar"><a class="btn" href="#mem-${s}-${a}-${b}">🧠 ${x('mem')}</a><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>` : ''}<p class="note">🎙️ ${x('checkTitle')}</p><div id="rcw"></div>`;
+    await C.loadRecite();
+    const rubric = window.RafiqTajweed.parseRubric({ out_of: 10 });
+    await window.RafiqRecite.mount($('#rcw'), {
+      R: window.RafiqAPI || C, s, a, b, rubric, lang: P.lang === 'en' ? 'en' : 'ar', assignment: '',
+      lessonLink: id => `#lesson-${id}`,
+      onResult: res => {
+        S.checks.unshift({ s, a, b, score: res.score, out_of: res.out_of, pct: res.hifz_pct, at: today() }); S.checks = S.checks.slice(0, 40);
+        res.errors.forEach(e => { if (e.ayah && e.word && e.kind !== 'word_added') { const k = `${s}:${e.ayah}:${e.word}`; const o = S.slips[k] || { n: 0, text: e.text }; o.n++; S.slips[k] = o; } });
+        if (res.hifz_pct === 100 && res.confidence >= 0.6) { let got = 0; for (let y = a; y <= b; y++) got += giveStar(s, y) ? 1 : 0; if (got) flash(x('star')); }
+        save();
+        setTimeout(() => { const sc = document.querySelector('.rc-score'); sc && sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+      }
+    });
+  }
+
+  // ---------- journey map ----------
+  function journey() {
+    setTab(0);
+    const order = juzAmma(); for (let s = 77; s >= 2; s--) order.push(s);
+    const cur = order.find(s => !S.badges[s]) || order[order.length - 1];
+    const pos = ['10%', '38%', '62%', '38%'];
+    view.innerHTML = `<h1>🗺️ ${x('journey')}</h1><p class="note">${x('journeySub')}</p>
+      <div class="jmap">${order.map((s, k) => {
+        const n = Q()[s - 1].v.length, st = surahStars(s), done = !!S.badges[s], here = s === cur;
+        return `<a class="jnode ${done ? 'done' : st ? 'some' : ''} ${here ? 'here' : ''}" href="#mem-${s}-1-${Math.min(n, P.kid ? 3 : 5)}" style="margin-inline-start:${pos[k % 4]}">
+          <span class="jc" style="--p:${100 * st / n}%">${done ? '🏅' : here ? '🚶' : num(s)}</span><small>${esc(sname(s))}${st && !done ? ` · ${num(st)}/${num(n)}` : ''}</small></a>`;
+      }).join('')}</div>`;
+    const h = view.querySelector('.jnode.here'); h && h.scrollIntoView({ block: 'center' });
+  }
+
+  // ---------- parent page ----------
+  function parent() {
+    setTab(0);
+    const days = []; for (let k = 13; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); const ds = today(d); days.push([ds, S.log[ds] || 0]); }
+    const mx = Math.max(1, ...days.map(d => d[1]));
+    const surahs = Object.keys(S.stars).reduce((m, k) => { const s = +k.split(':')[0]; m[s] = (m[s] || 0) + 1; return m; }, {});
+    const slips = Object.entries(S.slips).sort((p, q) => q[1].n - p[1].n).slice(0, 15);
+    const lapses = S.units.filter(u => u.lapses).sort((p, q) => q.lapses - p.lapses).slice(0, 10);
+    const empty = !starsCount() && !S.checks.length && !S.units.length;
+    view.innerHTML = `<h1>👨‍👩‍👧 ${x('pTitle')}</h1>
+      ${empty ? `<p class="empty">${x('pNone')}</p>` : ''}
+      <div class="pcards"><div><b>${num(starsCount())}</b><small>${x('pMem')}</small></div><div><b>${num(Object.keys(S.badges).length)}</b><small>${x('pSurahs')}</small></div><div><b>${num(C.streak())}</b><small>${x('pStreak')}</small></div></div>
+      <h2>${x('pDays')}</h2><div class="pbars">${days.map(d => `<div title="${d[0]}"><i style="height:${100 * d[1] / mx}%"></i><small>${num(+d[0].slice(8))}</small></div>`).join('')}</div>
+      ${Object.keys(surahs).length ? `<h2>${x('pProgress')}</h2><div class="list">${Object.entries(surahs).sort((p, q) => p[0] - q[0]).map(([s, n]) => `<div class="prow"><b>${esc(sname(+s))}</b><div class="prog"><i style="width:${100 * n / Q()[s - 1].v.length}%"></i></div><small>${num(n)}/${num(Q()[s - 1].v.length)} ${S.badges[s] ? '🏅' : ''}</small></div>`).join('')}</div>` : ''}
+      ${slips.length ? `<h2>${x('pSlips')}</h2><div class="list">${slips.map(([k, o]) => { const [s, a] = k.split(':'); return `<div class="prow"><b class="q">${esc(o.text)}</b><small>${esc(sname(+s))} ${num(a)} · ${num(o.n)} ${x('times2')}</small><button data-pa="${s}:${a}">▶</button></div>`; }).join('')}</div>` : ''}
+      ${lapses.length ? `<h2>${x('pLapses')}</h2><div class="list">${lapses.map(u => `<div class="prow"><b>${esc(C.unitName(u))}</b><small>${num(u.lapses)} ${x('times2')}</small></div>`).join('')}</div>` : ''}
+      ${S.checks.length ? `<h2>${x('pChecks')}</h2><div class="list">${S.checks.slice(0, 10).map(c => `<div class="prow"><b>${esc(sname(c.s))} ${num(c.a)}–${num(c.b)}</b><small>${x('score')} ${num(c.score)}/${num(c.out_of)} · ${esc(c.at)}</small></div>`).join('')}</div>` : ''}`;
+    view.onclick = e => { const b = e.target.closest('[data-pa]'); if (b) { const [s, a] = b.dataset.pa.split(':').map(Number); C.playList([[s, a]], null); } };
+  }
+
+  // ---------- settings ----------
+  function settings() {
+    setTab(-1);
+    const tg = (k, label, sub) => `<label class="tgl"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-p="${k}" ${P[k] ? 'checked' : ''}></label>`;
+    view.innerHTML = `<h1>⚙️ ${x('settings')}</h1>
+      <div class="set">
+        <label class="tgl"><span>${x('lang')}</span><select id="slang"><option value="ar" ${P.lang === 'ar' ? 'selected' : ''}>العربية</option><option value="en" ${P.lang === 'en' ? 'selected' : ''}>English</option></select></label>
+        <label class="tgl"><span>${x('reciter')}</span><select id="srec">${C.RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
+        ${tg('kid', '🧒 ' + x('kid'), x('kidSub'))}
+        ${tg('colors', '🎨 ' + x('colors'))}
+        ${tg('tafsir', '📘 ' + x('showTafsir'))}${tg('sharh', '📗 ' + x('showSharh'))}${tg('meanings', '📙 ' + x('showMeanings'))}
+      </div>
+      <h2>⏰ ${x('remind')}</h2>
+      <div class="set">
+        <label class="tgl"><span>${x('goalSet')}</span><select id="sgoal">${[1, 2, 3, 5, 10].map(n => `<option ${n === P.goal ? 'selected' : ''} value="${n}">${num(n)}</option>`).join('')}</select></label>
+        <label class="tgl"><span>${x('remindAt')}</span><input type="time" id="stime" value="${esc(P.remindAt)}"></label>
+        <button class="pri" id="ics">📅 ${x('addCal')}</button>
+        <button id="ntf">${P.notify && 'Notification' in window && Notification.permission === 'granted' ? x('notifOn') : '🔔 ' + x('notif')}</button>
+        <p class="note">${x('remindNote')}</p>
+      </div>
+      <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
+      <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
+      <p class="note">${x('sources')}: Quran.com (layout, tajweed, word audio and meanings) · quranenc.com (السراج في بيان غريب القرآن) · alquran.cloud (التفسير الميسر) · everyayah.com</p>`;
+    view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
+    $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
+    $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
+    $('#sgoal').onchange = e => { P.goal = +e.target.value; save(); };
+    $('#stime').onchange = e => { P.remindAt = e.target.value || '17:00'; save(); scheduleNotify(); };
+    $('#ics').onclick = downloadICS;
+    $('#ntf').onclick = async () => { if (!('Notification' in window)) return C.toast('—'); const r = await Notification.requestPermission(); P.notify = r === 'granted'; save(); scheduleNotify(); settings(); };
+    $('#dla').onclick = () => downloadAll($('#dla'));
+  }
+  function downloadICS() {
+    const [h, m] = (P.remindAt || '17:00').split(':'), d = today().replace(/-/g, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rafiq al-Hifz//EN', 'BEGIN:VEVENT', `UID:rafiq-daily-${Date.now()}@rafiq`, `DTSTAMP:${d}T000000Z`,
+      `DTSTART:${d}T${h}${m}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY', `SUMMARY:${x('remindTitle')}`, `DESCRIPTION:${x('remindBody', { g: P.goal })}`,
+      `URL:${location.origin + location.pathname}`, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', `DESCRIPTION:${x('remindTitle')}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'rafiq-reminder.ics'; a.click();
+  }
+  let ntTimer = null;
+  function scheduleNotify() {
+    clearTimeout(ntTimer);
+    if (!P.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+    const [h, m] = (P.remindAt || '17:00').split(':').map(Number), at = new Date(); at.setHours(h, m, 0, 0);
+    if (at <= new Date()) at.setDate(at.getDate() + 1);
+    ntTimer = setTimeout(() => { if (todayStars() < P.goal) { try { new Notification(x('remindTitle'), { body: x('remindBody', { g: P.goal }), icon: 'icon.svg' }); } catch (e) {} } scheduleNotify(); }, at - new Date());
+  }
+  async function downloadAll(btn) {
+    const files = ['data/meta.json']; for (let p = 1; p <= 604; p++) files.push(`data/pages/${pad(p)}.json`); for (let s = 1; s <= 114; s++) files.push(`data/tafsir/${pad(s)}.json`);
+    btn.disabled = true; let ok = 0;
+    for (let k = 0; k < files.length; k += 8) {
+      btn.textContent = x('dlProg', { i: num(k), n: num(files.length) });
+      const r = await Promise.all(files.slice(k, k + 8).map(f => fetch(f).then(r => r.ok).catch(() => false))); ok += r.filter(Boolean).length;
+    }
+    btn.disabled = false; btn.textContent = '⬇️ ' + x('dlAll');
+    C.toast(ok === files.length ? x('dlDone') : x('netErr'));
+  }
+  function applyKid() { document.body.classList.toggle('kid', !!P.kid); }
+
+  // ---------- router hook ----------
+  function route(v, a, n) {
+    if (v === 'home' || v === '') { home(); return true; }
+    if (v === 'mushaf' || v === 'surahs') { mushafIndex(); return true; }
+    if (v === 'page') { mushafPage(n[0]); return true; }
+    if (v === 'read') { meta().then(m => C.go('page-' + (m.sp[n[0]] || 1))).catch(() => C.go('mushaf')); return true; }
+    if (v === 'mem') { if (n.length === 3) memorize(n[0], n[1], n[2]); else memPick(); return true; }
+    if (v === 'check') { if (n.length === 3) check(n[0], n[1], n[2]); else checkPick(); return true; }
+    if (v === 'journey') { journey(); return true; }
+    if (v === 'parent') { parent(); return true; }
+    if (v === 'settings') { settings(); return true; }
+    if (v === 'learn' || v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' || v === 'sifat' || v === 'letter') setTab(4);
+    else setTab(-1);
+    view.onclick = null;
+    return false;
+  }
+  const origRoute = route;
+  window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord };
+
+  // tabs text + kid mode + reminders
+  document.querySelectorAll('nav.tabs a span').forEach((sp, i) => { sp.textContent = (X[P.lang] || X.ar).tabs[i]; });
+  applyKid(); scheduleNotify();
+  meta().catch(() => {});
+})();

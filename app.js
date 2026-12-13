@@ -17,7 +17,7 @@ const T = {
     allUnits: 'كل ما حفظته', dueOn: 'المراجعة {d}', today: 'اليوم', inDays: 'بعد {n} يوم', overdue: 'متأخرة',
     reciteNow: 'اقرأ المقطع من حفظك، ثم اكشف وقيّم نفسك.', reveal: 'اكشف الكل', hint: 'تلميح',
     g0: 'نسيت', g1: 'صعب', g2: 'جيد', g3: 'سهل', remove: 'حذف', doneReview: 'انتهت مراجعة اليوم. بارك الله فيك!',
-    back: 'رجوع', audioErr: 'تعذّر تشغيل الصوت. تأكد من الاتصال بالإنترنت.', of: 'من', review: 'راجع',
+    back: 'رجوع', audioErr: 'تعذّر تشغيل الصوت. تأكد من الاتصال بالإنترنت.', audioTap: 'اضغط زر التشغيل مرة تانية لتشغيل الصوت.', of: 'من', review: 'راجع',
     soon: 'قريباً: التصحيح الآلي للتلاوة والأحكام والمخارج، وتدريب المتشابهات.',
     navLearn: 'الأحكام والمخارج', learnTitle: 'تعلّم التجويد', tajweed: 'أحكام التجويد', makharij: 'مخارج الحروف',
     listenExpl: 'استمع للشرح', stopExpl: 'أوقف الشرح', noVoice: 'جهازك لا يحتوي على صوت عربي للقراءة الآلية. الشرح المكتوب متاح دائماً.',
@@ -34,9 +34,8 @@ const T = {
     heard: 'ما سمعه التطبيق', asrNote: 'التصحيح الآلي يكشف الكلمات الناقصة والزائدة والخطأ في الكلمات والحركات. تصحيح أحكام التجويد والمخارج آلياً قيد التطوير. قد يخطئ النموذج أحياناً، فاستمع للقارئ وقارن.',
     sifatTitle: 'صفات الحروف', sifatIntro: 'لكل حرف صفات تميّزه عن غيره حتى لو اشترك معه في المخرج. اضغط على أي حرف في صفحة المخارج لترى صفاته.',
     makhraj: 'المخرج', tipTitle: 'كيف تنطقه وما الأخطاء الشائعة', letters: 'الحروف حرفاً حرفاً',
-    sendTeacher: 'أرسل للمعلم', sent: 'تم الإرسال ✓',
     mutun: 'متون التجويد', mutunIntro: 'المنظومتان الأشهر في تعليم التجويد كاملتين، مع شرح مبسّط لكل باب بالعربية والإنجليزية، وإمكانية الحفظ بإخفاء الكلمات والتسجيل.', lines: 'بيتاً',
-    readPoem: 'استمع للأبيات (صوت آلي)', explain: 'الشرح المبسّط', openLesson: 'افتح الدرس التطبيقي',
+    readPoem: '▶ استمع للأبيات بصوت الشيخ', tapBayt: 'المس أي بيت لتسمعه وحده.', stopPoem: '■ أوقف', poemAudioSoon: 'تسجيل الأبيات بصوت شيخ سيُضاف قريبًا.', explain: 'الشرح المبسّط', openLesson: 'افتح الدرس التطبيقي',
     matnSrc: 'نص المتون منقول من ويكي مصدر. نص الجزرية غير مشكول حالياً، ويُستحسن مراجعته مع شيخ أو نسخة مطبوعة محققة.', zone: 'المنطقة', offline: 'أنت غير متصل. الحفظ والمراجعة والدروس والتسجيل تعمل بدون إنترنت.'
   },
   en: {
@@ -55,7 +54,7 @@ const T = {
     allUnits: 'Everything you memorized', dueOn: 'Review {d}', today: 'today', inDays: 'in {n} days', overdue: 'overdue',
     reciteNow: 'Recite the passage from memory, then reveal and rate yourself.', reveal: 'Reveal all', hint: 'Hint',
     g0: 'Forgot', g1: 'Hard', g2: 'Good', g3: 'Easy', remove: 'Remove', doneReview: 'Today\'s review is done. May Allah bless you!',
-    back: 'Back', audioErr: 'Could not play audio. Check your internet connection.', of: 'of', review: 'Review',
+    back: 'Back', audioErr: 'Could not play audio. Check your internet connection.', audioTap: 'Tap play again to start the audio.', of: 'of', review: 'Review',
     soon: 'Coming next: automatic correction of recitation, tajweed and makharij, plus similar-verse training.',
     navLearn: 'Tajweed & makharij', learnTitle: 'Learn tajweed', tajweed: 'Tajweed rules', makharij: 'Articulation points',
     listenExpl: 'Listen to explanation', stopExpl: 'Stop explanation', noVoice: 'Your device has no voice for this language. The written explanation is always available.',
@@ -72,19 +71,13 @@ const T = {
     heard: 'What the app heard', asrNote: 'Automatic checking finds skipped, added and wrong words, and vowel mistakes. Automatic tajweed and makharij checking is in development. The model can make mistakes, so listen to the reciter and compare.',
     sifatTitle: 'Letter qualities', sifatIntro: 'Each letter has qualities that set it apart, even from letters with the same point. Tap a letter on the makharij page to see its qualities.',
     makhraj: 'Point of articulation', tipTitle: 'How to say it and common mistakes', letters: 'Letter by letter',
-    sendTeacher: 'Send to teacher', sent: 'Sent ✓',
     mutun: 'Tajweed poems', mutunIntro: 'The two classic poems used to teach tajweed, in full, with a simple explanation of each chapter in Arabic and English. Memorize them by hiding words and recording yourself.', lines: 'lines',
-    readPoem: 'Listen to the lines (synthetic voice)', explain: 'Simple explanation', openLesson: 'Open the practice lesson',
+    readPoem: '▶ Listen to the lines (sheikh)', tapBayt: 'Touch any line to hear it alone.', stopPoem: '■ Stop', poemAudioSoon: 'A sheikh\'s recording of the lines will be added soon.', explain: 'Simple explanation', openLesson: 'Open the practice lesson',
     matnSrc: 'Poem text taken from Arabic Wikisource. The Jazariyyah text has no vowel marks yet; check it with a teacher or a printed edition.', zone: 'Area', offline: 'You are offline. Memorizing, review, lessons and recording all work without internet.'
   }
 };
-const RECITERS = [
-  ['Husary_Muallim_128kbps', 'الحصري (المعلّم)', 'Al-Husary (teaching)'],
-  ['Husary_128kbps', 'الحصري', 'Al-Husary'],
-  ['Minshawy_Murattal_128kbps', 'المنشاوي', 'Al-Minshawi'],
-  ['Alafasy_128kbps', 'العفاسي', 'Alafasy'],
-  ['Abdul_Basit_Murattal_192kbps', 'عبد الباسط', 'Abdul Basit']
-];
+const MATN_AUDIO = (window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.MATN_AUDIO) || null;
+const RECITERS = (window.RAFIQ_RECITERS || [{ key: 'husary_muallim', folder: 'Husary_Muallim_128kbps', ar: 'الحصري (المعلّم)', en: 'Al-Husary (teaching)' }]).map(r => [r.folder, r.ar, r.en, r.key]);
 
 // ---------- state ----------
 const KEY = 'rafiq.v1';
@@ -93,8 +86,13 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.units ||= []; S.prefs ||= {}; S.log ||= {};
 const P = S.prefs;
 P.lang ||= 'ar'; P.reciter ||= RECITERS[0][0]; P.rep ||= 3;
+{ const l = new URLSearchParams(location.search).get('lang'); if (l === 'ar' || l === 'en') P.lang = l; }
+{ // ?reciter=<key> from Klassi chooses the reciter (see reciters.json)
+  const rk = new URLSearchParams(location.search).get('reciter'); const r = rk && RECITERS.find(x => x[3] === rk);
+  if (r) P.reciter = r[0]; else if (!RECITERS.some(x => x[0] === P.reciter)) P.reciter = RECITERS[0][0];
+}
 if (P.en === undefined) P.en = P.lang === 'en'; if (P.tr === undefined) P.tr = P.lang === 'en';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { if (/[?&]embed=1\b/.test(location.search)) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }; // nothing is stored in embed mode
 
 let Q = null;
 const $ = s => document.querySelector(s);
@@ -118,10 +116,15 @@ function nextAudio() {
   const [s, a] = queue.shift();
   onStep && onStep([s, a]);
   audio.src = url(s, a);
-  audio.play().catch(() => { toast(t('audioErr')); stopAudio(); });
+  audio.play().catch(e => { if (e && e.name === 'AbortError') return; toast(t(e && e.name === 'NotAllowedError' ? 'audioTap' : 'audioErr')); stopAudio(); });
 }
 audio.onended = nextAudio;
-audio.onerror = () => { if (audio.src) { toast(t('audioErr')); stopAudio(); } };
+// If a file fails (a bad cached copy or a dropped connection), try it once more straight from the server.
+audio.onerror = () => {
+  if (!audio.src) return;
+  if (!/[?&]r=1$/.test(audio.src)) { audio.src = audio.src.split('?')[0] + '?r=1'; audio.play().catch(() => {}); return; }
+  toast(t('audioErr')); stopAudio();
+};
 function stopAudio() { queue = []; audio.pause(); audio.removeAttribute('src'); const f = onStep; onStep = null; f && f(null); }
 const repeated = (s, from, to, n) => { const l = []; for (let a = from; a <= to; a++) for (let i = 0; i < n; i++) l.push([s, a]); return l; };
 
@@ -176,6 +179,7 @@ function home() {
   const memV = S.units.reduce((n, u) => n + u.b - u.a + 1, 0);
   const last = P.last;
   view.innerHTML = `
+  <div id="klassiHome"></div>
   <section class="hero">
     <div class="row">
       <div><span class="big">${num(dueV)}</span><small>${t('dueToday')}</small></div>
@@ -193,6 +197,7 @@ function home() {
   <h2>${t('pickSurah')}</h2>
   <div class="cards">${[1, 67, 78, 36, 18, 2].map(surahCard).join('')}</div>
   <p class="note">${t('soon')}</p>`;
+  if (window.RafiqKlassi) RafiqKlassi.home($('#klassiHome'));
 }
 function surahCard(s) {
   const q = Q[s - 1];
@@ -474,7 +479,7 @@ function learn() {
     ${LESSONS.map(g => `<h3>${esc(g[P.lang])}</h3><div class="cards">${g.items.map(it => `<a class="card" href="#lesson-${it.id}"><b>${esc(it[P.lang])}</b><small>${esc(P.lang === 'ar' ? it.en : it.ar)}</small></a>`).join('')}</div>`).join('')}
     <p class="note">${t('ttsNote')}</p>`;
 }
-function findLesson(id) { for (const g of LESSONS) for (const it of g.items) if (it.id === id) return [g, it]; return []; }
+function findLesson(id) { for (const g of LESSONS) for (const it of g.items) if (it.id === id) return [g, it]; const g = LESSONS.find(x => x.id === id); return g ? [g, g.items[0]] : []; }
 function lesson(id) {
   const [g, it] = findLesson(id); if (!it) return go('learn');
   const flat = LESSONS.flatMap(x => x.items); const k = flat.indexOf(it);
@@ -553,7 +558,7 @@ function poem(k, si = 0) {
       <h1>${P.lang === 'ar' ? p[0] : p[1]}</h1>
       <label class="bar"><select id="sec">${secs.map((s, i) => `<option value="${i}" ${i === si ? 'selected' : ''}>${num(i + 1)}. ${esc(P.lang === 'ar' ? s.t : s.en)}</option>`).join('')}</select></label>
       <div class="stage poem">${sec.l.map(l => `<div class="bayt"><span class="bn">${num(l[0])}</span><span>${wordsHTML(l[1], lvl, 'a' + l[0])}</span><span>${wordsHTML(l[2] || '', lvl, 'b' + l[0])}</span></div>`).join('')}</div>
-      <div class="bar" style="justify-content:center"><button class="deep" id="rd">${t('readPoem')}</button></div>
+      ${MATN_AUDIO ? `<div class="bar" style="justify-content:center"><button class="deep" id="rd">${t('readPoem')}</button></div><p class="note" style="text-align:center">${t('tapBayt')}</p>` : `<p class="note" style="text-align:center">${t('poemAudioSoon')}</p>`}
       <div class="note" style="text-align:center">${t('hide')}</div>
       <div class="lvl">${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${t('lv' + l)}</button>`).join('')}</div>
       <h2>${t('explain')}</h2>
@@ -567,7 +572,19 @@ function poem(k, si = 0) {
       <p class="note">${t('matnSrc')}</p>`;
     $('#sec').onchange = e => go(`poem-${k}-${e.target.value}`);
     view.querySelector('.lvl').onclick = e => { if (e.target.dataset.l) { lvl = +e.target.dataset.l; draw(); } };
-    $('#rd').onclick = e => speak(sec.l.map(l => l[1] + '، ' + l[2]).join('. '), 'ar', e.target);
+    // a sheikh's recording, one file per bayt (config MATN_AUDIO); no synthetic voice for the poems
+    if (MATN_AUDIO) {
+      const fileOf = n => MATN_AUDIO.replace('{poem}', k).replace('{n}', String(n).padStart(3, '0'));
+      const baytEls = [...view.querySelectorAll('.bayt')];
+      const mark = i => baytEls.forEach((b, j) => b.classList.toggle('on', j === i));
+      let pq = [], pa = new Audio();
+      const stopP = () => { pq = []; pa.pause(); mark(-1); const r = $('#rd'); if (r) r.textContent = t('readPoem'); };
+      const nextP = () => { if (!pq.length) return stopP(); const i = pq.shift(); mark(i); pa.src = fileOf(sec.l[i][0]); pa.play().catch(() => { toast(t('audioErr')); stopP(); }); };
+      pa.onended = nextP; pa.onerror = () => { toast(t('audioErr')); stopP(); };
+      $('#rd').onclick = () => { if (pq.length || !pa.paused) return stopP(); pq = sec.l.map((_, i) => i); $('#rd').textContent = t('stopPoem'); nextP(); };
+      baytEls.forEach((b, i) => { b.style.cursor = 'pointer'; b.onclick = () => { pq = []; mark(i); pa.src = fileOf(sec.l[i][0]); pa.onended = () => { mark(-1); pa.onended = nextP; }; pa.play().catch(() => {}); }; });
+      const leave = () => { stopP(); removeEventListener('hashchange', leave); }; addEventListener('hashchange', leave);
+    }
     $('#sx').onclick = e => speak(P.lang === 'ar' ? sec.xa : sec.xe, P.lang, e.target);
     recorder($('#prec'), `p-${k}-${si}`, `${p[0]}: ${sec.t}`);
   };
@@ -615,7 +632,7 @@ async function correct(blob, ref, box) {
         const l = Object.values(files).reduce((a, x) => a + x[0], 0), tt = Object.values(files).reduce((a, x) => a + x[1], 0);
         const pct = tt > l ? Math.round(100 * l / tt) : null;
         box.innerHTML = `<p class="note">${t('modelDl', { p: pct === null ? num(Math.round(l / 1e6)) + ' MB' : num(pct) + '%' })}</p>${pct === null ? '' : `<div class="prog"><i style="width:${pct}%"></i></div>`}`;
-      }).postMessage({ id, audio: pcm }, [pcm.buffer]);
+      }).postMessage({ id, audio: pcm, model: window.RAFIQ_CONFIG.MODEL_ID, dtype: window.RAFIQ_CONFIG.MODEL_DTYPE }, [pcm.buffer]);
     });
     const r = compareRecitation(refText(ref), text);
     showCorrection(r, text, box); box._result = { r, text };
@@ -633,64 +650,29 @@ function showCorrection(r, said, box) {
 }
 
 // ---------- embed mode (for school apps such as Klassi) ----------
-// ?embed=1&surah=N&from=A&to=B&assignment=ID&lang=ar|en
+// The focused recite-and-check screen lives in embed.js and embed.css, loaded only with ?embed=1.
 const QS = new URLSearchParams(location.search);
 const EMBED = QS.get('embed') === '1';
-function postOut(msg) {
-  try { window.parent !== window && window.parent.postMessage(msg, '*'); } catch (e) {}
-  try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify(msg)); } catch (e) {}
-  try { window.RafiqChannel && window.RafiqChannel.postMessage(JSON.stringify(msg)); } catch (e) {}
+function loadScripts(list) {
+  return list.reduce((p, src) => p.then(() => new Promise((ok, no) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.body.append(sc);
+  })), Promise.resolve());
 }
-const blobToDataURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
-function embedView() {
-  const s = +QS.get('surah'), a = +QS.get('from') || 1;
-  const q = Q[s - 1];
-  if (!q) { view.innerHTML = `<p class="empty">surah?</p>`; postOut({ type: 'rafiq-error', message: 'invalid surah' }); return; }
-  const b = Math.min(q.v.length, Math.max(a, +QS.get('to') || a));
-  const assignment = QS.get('assignment') || '';
-  let last = null;
-  view.innerHTML = `<h1>${esc(sname(s))} ${num(a)}${b > a ? '–' + num(b) : ''}</h1>
-    <div class="stage"><div class="q">${q.v.slice(a - 1, b).map((v, i) => `${esc(v[0])} <span class="mark">﴿${num(a + i)}﴾</span>`).join(' ')}</div></div>
-    <div class="bar" style="justify-content:center"><button id="pl">${t('play')}</button><button id="st">${t('stop')}</button><button class="pri" id="rc">${t('record')}</button></div>
-    <audio id="me" controls hidden style="width:100%"></audio>
-    <div id="res"></div>
-    <div class="bar" style="justify-content:center"><button class="deep" id="send" hidden>${t('sendTeacher')}</button></div>`;
-  $('#pl').onclick = () => playList(repeated(s, a, b, 1), null);
-  $('#st').onclick = stopAudio;
-  const btn = $('#rc');
-  btn.onclick = async () => {
-    if (mr && mr.state === 'recording') { stopRec(); return; }
-    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast(t('noMic')); }
-    stopAudio(); $('#send').hidden = true; $('#res').innerHTML = '';
-    const chunks = []; const t0 = Date.now(); mr = new MediaRecorder(stream);
-    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
-    mr.onstop = async () => {
-      stream.getTracks().forEach(x => x.stop()); btn.textContent = t('record'); btn.classList.remove('live');
-      const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
-      $('#me').src = URL.createObjectURL(blob); $('#me').hidden = false;
-      const box = $('#res');
-      await correct(blob, { s, a, b }, box);
-      const r = box._result;
-      last = { blob, dur: (Date.now() - t0) / 1000, r };
-      if (r) $('#send').hidden = false;
-    };
-    mr.start(); btn.textContent = t('stopRec'); btn.classList.add('live');
-  };
-  $('#send').onclick = async () => {
-    if (!last || !last.r) return;
-    const { r, text } = last.r;
-    postOut({
-      type: 'rafiq-result', version: 1, assignment, surah: s, from: a, to: b,
-      score: r.score,
-      errors: r.words.filter(w => w.st !== 'ok').map(w => ({ word: w.w, said: w.said, type: w.st, rule: null })),
-      transcript: text,
-      audio: await blobToDataURL(last.blob), mime: last.blob.type, duration: Math.round(last.dur)
-    });
-    $('#send').textContent = t('sent'); $('#send').disabled = true;
-  };
-  postOut({ type: 'rafiq-ready', version: 1, assignment, surah: s, from: a, to: b });
+function loadRecite() {
+  if (!document.querySelector('link[href="recite.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'recite.css'; document.head.append(l); }
+  return loadScripts(['hifz.js', 'tajweed.js', 'recite.js']);
 }
-
+let embedLoading = null, embedStarted = false;
+function loadEmbed() {
+  embedLoading ||= loadRecite().then(() => loadScripts(['embed.js']));
+  return embedLoading;
+}
+// what embed.js may use from the app
+// what ui.js (the new screens) may use from the core
+window.RafiqCore = { get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
+  loadRecite, loadScripts, dueUnits, streak, logToday, addDays, dayStr, daysUntil, unitName, RECITERS, url, nextInt, grade, chooseRange, downloadSurah, wordsHTML, stopRec, route: () => route(), T };
+const API = { get Q() { return Q; }, P, t, esc, num, sname, playList, repeated, stopAudio, correct, toast, getMr: () => mr, setMr: m => { mr = m; }, stopRec, loadRecite, loadScripts, RECITERS };
 // ---------- letters and their qualities ----------
 const SIFA = k => SIFAT.find(x => x.k === k);
 const mkPoint = m => { const z = MAKHARIJ[m[0]]; return [z, z.pts[m[1]]]; };
@@ -742,7 +724,8 @@ function route() {
   const h = location.hash.slice(1) || 'home';
   const [v, ...a] = h.split('-'); const n = a.map(Number);
   document.querySelectorAll('nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (v === 'read' || v === 'mem' ? 'surahs' : v === 'rev' ? 'review' : v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' || v === 'sifat' || v === 'letter' ? 'learn' : v)));
-  if (EMBED) embedView();
+  if (EMBED) { if (!embedStarted) { embedStarted = true; loadEmbed().then(() => window.RafiqEmbed.start(API)); } return; }
+  if (window.RafiqUI && window.RafiqUI.route(v, a, n)) { scrollTo(0, 0); return; }
   else if (v === 'surahs') surahs();
   else if (v === 'read') read(n[0]);
   else if (v === 'mem') memorize(n[0], n[1], n[2]);
@@ -756,13 +739,26 @@ function route() {
   else if (v === 'poem') poem(a[0], n[1]);
   else if (v === 'sifat') sifatPage();
   else if (v === 'letter') letterPage(n[0]);
+  else if (v === 'task' && window.RafiqKlassi) RafiqKlassi.task(view, decodeURIComponent(a.join('-')));
+  else if (window.RafiqUI) { location.replace('#home'); return; }
   else home();
   scrollTo(0, 0);
 }
-$('#lang').onclick = () => { P.lang = P.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); route(); };
-addEventListener('hashchange', route);
+$('#lang').onclick = () => { P.lang = P.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); route(); updateBack(); };
+// Back button: goes to the previous step. If the app was opened straight on this screen, it goes to the screen above it.
+let navDepth = 0;
+const PARENT = { page: 'mushaf', read: 'mushaf', mem: 'mem', check: 'check', poem: 'matn', lesson: 'learn', makharij: 'learn', matn: 'learn', sifat: 'learn', letter: 'makharij', rev: 'review', recs: 'settings', task: 'home' };
+function parentOf(h) { const [v, ...a] = h.split('-'); if ((v === 'mem' || v === 'check') && !a.length) return 'home'; return PARENT[v] || 'home'; }
+function updateBack() {
+  const h = location.hash.slice(1) || 'home', b = $('#back'); if (!b) return;
+  b.hidden = h === 'home'; b.textContent = P.lang === 'ar' ? '→' : '←'; b.setAttribute('aria-label', t('back'));
+}
+$('#back').onclick = () => { if (navDepth > 0) { navDepth -= 2; history.back(); } else { navDepth--; location.replace('#' + parentOf(location.hash.slice(1) || 'home')); } };
+addEventListener('hashchange', () => { navDepth++; route(); updateBack(); });
+updateBack();
 EXTRA();
-if (EMBED) { const l = QS.get('lang'); if (l === 'ar' || l === 'en') P.lang = l; document.body.classList.add('embed'); }
+if (!EMBED && window.RafiqKlassi) RafiqKlassi.init(API);
+if (EMBED) { const l = QS.get('lang'); P.lang = l === 'en' ? 'en' : 'ar'; document.body.classList.add('embed'); loadEmbed(); }
 applyLang();
 
 fetch('quran.json').then(r => r.json()).then(d => { Q = d; route(); })

@@ -1,0 +1,6 @@
+# Used by Cloudflare Pages / Netlify. GitHub Pages ignores this file.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://klassi.school
+  Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school"), fullscreen=(self "https://klassi.school")
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

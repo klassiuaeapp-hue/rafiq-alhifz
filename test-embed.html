@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة الدمج مع كلاسي</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:12px;padding:12px;background:#f3f5f4}
+@media(max-width:860px){body{grid-template-columns:1fr}}
+iframe{width:100%;height:880px;max-width:none;border:1px solid #ccc;border-radius:12px;background:#fff}
+form,section{background:#fff;border-radius:12px;padding:12px}
+label{display:block;margin:6px 0}input,select,textarea{font:inherit;padding:6px;width:100%;box-sizing:border-box}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:520px;overflow:auto;background:#111;color:#cfe;padding:8px;border-radius:8px;direction:ltr;text-align:left}
+button{font:inherit;padding:8px 14px;margin:4px 0}
+</style>
+</head>
+<body>
+<div style="overflow:auto"><iframe id="f" allow="camera; microphone; autoplay; fullscreen"></iframe></div>
+<div>
+<form id="cfg">
+  <b>إعدادات الواجب (زي ما كلاسي هيبعتها)</b>
+  <label>السورة <input name="surah" value="112"></label>
+  <label>من آية <input name="from" value="1"></label>
+  <label>إلى آية <input name="to" value="4"></label>
+  <label>اللغة <select name="lang"><option>ar</option><option>en</option></select></label>
+  <label>الوضع mode <select name="mode"><option value="task">task (واجب)</option><option value="class">class (عرض الحصة)</option><option value="practice">practice (تمرين)</option></select></label>
+  <label>الشيخ reciter <input name="reciter" placeholder="مثلاً husary_muallim"></label>
+  <label>rubric (JSON، اختياري)
+    <textarea name="rubric" rows="5">{"v":1,"out_of":10,"weights":{"hifz":70,"tajweed":30},"rules":["qalqalah","madd_tabii","madd_lazim","ghunnah_mushaddad"],"pass":6}</textarea></label>
+  <label><input type="checkbox" name="proctor"> تسميع مراقَب بالكاميرا</label>
+  <label><input type="checkbox" name="ack" checked> كلاسي يرد بـ klassi-ack تلقائياً</label>
+  <button>افتح الواجب</button>
+</form>
+<section id="classCtl"><b>وضع الحصة: مقاس المساحة وأوامر klassi-cmd</b><br>
+  <button type="button" data-size="1280x720">شريحة عريضة ١٢٨٠×٧٢٠</button> <button type="button" data-size="800x450">شريحة صغيرة ٨٠٠×٤٥٠</button>
+  <button type="button" data-size="380x700">موبايل ٣٨٠×٧٠٠</button> <button type="button" data-size="hide">اخفي الـ iframe</button> <button type="button" data-size="show">اظهره</button><br>
+  <span id="cmds"></span>
+</section>
+<section><b>الرسائل اللي جاية من رفيق الحفظ</b><pre id="log"></pre></section>
+</div>
+<script>
+// Works on a local server only (python3 -m http.server), because Rafiq sends to klassi.school or to its own localhost origin.
+const f = document.getElementById('f'), log = document.getElementById('log'), cfg = document.getElementById('cfg');
+const b64url = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+let assignment = '';
+cfg.onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(cfg);
+  assignment = 'test-' + Math.random().toString(36).slice(2, 8);
+  let rubric = d.get('rubric').trim();
+  if (d.get('proctor')) { const r = JSON.parse(rubric || '{}'); r.proctor = { on: true, camera: true, away_sec: 3, away_max: 5, leave: 'restart', faces_max: 1 }; rubric = JSON.stringify(r); }
+  const mode = d.get('mode');
+  const q = new URLSearchParams({ embed: 1, mode, surah: d.get('surah'), from: d.get('from'), to: d.get('to'), lang: d.get('lang') });
+  if (mode === 'task') q.set('assignment', assignment);
+  if (d.get('reciter')) q.set('reciter', d.get('reciter'));
+  if (rubric) q.set('rubric', b64url(rubric));
+  f.src = 'index.html?' + q;
+  log.textContent = 'فتح: ' + f.src + '\n';
+};
+const cmdBox = document.getElementById('cmds');
+['play', 'pause', 'next', 'prev', 'repeat', 'hide_words', 'show_words', 'bogus'].forEach(c => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+  b.onclick = () => { f.contentWindow.postMessage({ type: 'klassi-cmd', v: 1, cmd: c }, location.origin); log.textContent += `→ klassi-cmd ${c}\n`; };
+  cmdBox.append(b, ' ');
+});
+document.querySelectorAll('[data-size]').forEach(b => b.onclick = () => {
+  const v = b.dataset.size;
+  if (v === 'hide') { f.style.display = 'none'; return; } if (v === 'show') { f.style.display = ''; return; }
+  const [w, h] = v.split('x'); f.style.width = w + 'px'; f.style.height = h + 'px';
+});
+addEventListener('message', e => {
+  if (e.source !== f.contentWindow) return;
+  const m = { ...e.data };
+  if (m.audio instanceof Blob) { const a = m.audio; m.audio = `<Blob ${a.type} ${a.size} bytes>`; const au = new Audio(URL.createObjectURL(a)); au.controls = true; log.after(au); }
+  log.textContent += `\n[${new Date().toLocaleTimeString()}] من ${e.origin}\n${JSON.stringify(m, null, 2)}\n`;
+  if (m.type === 'rafiq-result' && cfg.ack.checked) {
+    setTimeout(() => f.contentWindow.postMessage({ type: 'klassi-ack', assignment: m.assignment, ok: true }, location.origin), 500);
+    log.textContent += '→ أرسلت klassi-ack\n';
+  }
+});
+cfg.requestSubmit();
+</script>
+</body>
+</html>

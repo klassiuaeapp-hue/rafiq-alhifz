@@ -1,0 +1,49 @@
+.rc [hidden], .rc-btn[hidden] { display: none !important }
+/* Recite-and-check screen (embed mode and linked assignments). Big touch targets for phones. */
+body.embed header, body.embed footer { display: none }
+body.embed main { padding: 12px }
+.rc h1 { font-size: clamp(26px, 7vw, 36px); margin: 4px 0 8px }
+.rc h1 span { color: var(--mute); font-size: .7em }
+.rc h2 { font-size: 18px; margin: 18px 0 8px }
+.rc h3 { font-size: 16px; margin: 14px 0 6px }
+.rc-graded { background: var(--card); border-radius: 12px; padding: 10px 14px; margin: 0 0 10px; font-weight: 600 }
+.rc-graded small { font-weight: 400; color: var(--mute) }
+.rc-text { background: var(--card); border-radius: 16px; padding: 12px 16px; margin: 8px 0 }
+.rc-v { padding: 4px 0 }
+.rc-q { font-family: "Amiri Quran", serif; font-size: clamp(24px, 6.5vw, 32px); line-height: 2.1; direction: rtl; margin: 0 }
+.rc-mask { color: var(--mute); letter-spacing: 4px }
+.rc-tr { direction: ltr; text-align: left; color: var(--mute); font-style: italic; margin: 2px 0 }
+.rc-en { direction: ltr; text-align: left; margin: 2px 0 8px }
+.rc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0 }
+.rc-row select { width: auto; min-height: 56px; font-size: 17px }
+.rc-btn { min-height: 56px; font-size: 18px; padding: 12px 20px; border-radius: 14px; font-weight: 600; flex: 1 1 auto; background: var(--deep); color: #fff }
+.rc-ghost { background: var(--card); color: var(--ink); font-weight: 500 }
+.rc-rec { width: 100%; min-height: 72px; font-size: 21px; background: var(--acc) }
+.rc-rec.live { background: #b3261e }
+.rc-send { background: var(--ok); min-height: 64px }
+.rc-note { color: var(--mute); font-size: 14px; text-align: center }
+.rc-status { text-align: center; font-weight: 700; font-size: 18px; min-height: 1.4em }
+.rc-score { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 10px 0 }
+.rc-score b { font-size: 52px; color: var(--deep2); line-height: 1 }
+.rc-score span { font-size: 22px; color: var(--mute) }
+.rc-score small { flex-basis: 100%; color: var(--mute) }
+.rc-warn { background: #f3c96933; border-radius: 10px; padding: 8px 12px }
+.rc-ok { color: var(--ok); font-weight: 600 }
+.rc-errs, .rc-rules { padding-inline-start: 18px; line-height: 1.9 }
+.rk { border-radius: 6px; padding: 0 4px }
+.rk.ok { color: var(--ok) }
+.rk.word_wrong, .rk.letter { background: #b3261e; color: #fff }
+.rk.word_missing, .rk.skipped_ayah { text-decoration: line-through; color: var(--mute); border: 1px dashed var(--mute) }
+.rk.word_added { background: #7a4fd0; color: #fff }
+.rk.order { background: #f3c969; color: #14201e }
+.rc-err { text-align: center; padding: 40px 12px }
+.rc-proc { position: fixed; inset-block-end: 12px; inset-inline-end: 12px; width: 96px; height: 128px; border-radius: 12px; overflow: hidden; z-index: 20; box-shadow: 0 4px 16px rgba(0,0,0,.3); background: #000 }
+.rc-proc video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1) }
+.rc-proc.away { outline: 4px solid var(--acc) }
+.rc-look { position: fixed; inset-inline: 0; top: 0; background: var(--acc); color: #fff; text-align: center; padding: 10px; font-weight: 700; z-index: 21 }
+.rc-consent { background: var(--card); border-radius: 14px; padding: 14px; margin: 8px 0 }
+.rc-consent p { margin: 4px 0 }
+.no-select { user-select: none; -webkit-user-select: none }
+.rc-prac { width: 100%; min-height: 60px; font-size: 19px; margin-bottom: 10px; background: var(--card); color: var(--deep2); border: 2px solid var(--deep2) }
+.rc-prac:disabled { opacity: .55 }
+.rc-prac.live { background: #b3261e; color: #fff }

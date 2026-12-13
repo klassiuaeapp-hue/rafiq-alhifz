@@ -1,0 +1,32 @@
+/* mode=class: fills whatever box Klassi gives it; text size is set by class.js */
+body.klass{min-height:0;height:100vh;height:100dvh;overflow:hidden}
+body.klass main{max-width:none;padding:0;height:100%}
+body.klass nav.tabs,body.klass header,body.klass footer{display:none}
+.kl{--ui:18px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:light-dark(#fffdf6,#0f1715);font-size:var(--ui)}
+.kl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;padding:.4em .7em;background:var(--deep);color:#fff;transition:transform .3s,opacity .3s}
+.kl.bare .kl-bar{opacity:0;pointer-events:none;position:absolute;inset-inline:0;top:0;transform:translateY(-100%)}
+.kl.bare .kl-foot{opacity:.35}
+.kl-title{font-weight:800;flex:1 1 12em}
+.kl-ctl{display:flex;gap:.35em}
+.kl-ctl button{min-width:2.6em;min-height:2.6em;font-size:1em;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;padding:0}
+.kl-ctl .kl-main{min-width:3.2em;min-height:3.2em;background:#ffd166;color:#3d2c00;font-size:1.15em}
+.kl-opt{display:flex;flex-wrap:wrap;gap:.35em .6em;align-items:center;flex:1 1 100%}
+.kl-opt select,.kl-opt button{font-size:.8em;min-height:2.4em;padding:.2em .6em;border-radius:.6em}
+.kl-opt label{color:#fff;font-size:.85em;display:flex;gap:.3em;align-items:center}
+.kl-seg{display:flex;background:rgba(255,255,255,.15);border-radius:.7em;padding:.15em}
+.kl-seg button{background:none;color:#fff;min-height:2.2em}.kl-seg button.on{background:#fff;color:var(--deep);font-weight:800}
+.kl-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2vh 3vw;overflow:hidden}
+.kl-text{font-family:"Amiri Quran",serif;line-height:2;text-align:center;direction:rtl;max-width:100%;color:light-dark(#14201e,#f2efe6)}
+.kw{display:inline-block;border-radius:.2em;padding:0 .08em;cursor:pointer;transition:background .15s}
+.kw.on{background:#ffe066;box-shadow:0 0 0 .08em #ffe066}
+.kw.past{opacity:.85}
+.kw.hid .kmask{color:light-dark(#c9d3cf,#2c3a35)}
+.kae{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;height:1.4em;border:.06em solid #c7a14a;border-radius:50%;font-family:Cairo,sans-serif;font-size:.45em;color:#8a6a1f;vertical-align:middle}
+.kl-note{font-family:Cairo,sans-serif;font-size:28px;color:var(--mute)}
+.kl-foot{padding:0 3vw .6em}
+.kl-prog{height:.45em;background:light-dark(#e6ecea,#26302d);border-radius:1em}.kl-prog i{display:block;height:100%;background:var(--ok);border-radius:1em}
+dialog.kl-pick{border:0;border-radius:18px;padding:18px 22px;font-size:18px;max-width:min(520px,94vw)}
+dialog.kl-pick select{font-size:18px;min-height:46px;width:100%}
+dialog.kl-pick label{display:block;margin:8px 0}
+.kl-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog.kl-pick .kl-main{width:100%;margin-top:12px;min-height:52px;background:var(--deep);color:#fff;font-size:20px}
