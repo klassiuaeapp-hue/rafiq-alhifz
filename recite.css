@@ -47,3 +47,5 @@ body.embed main { padding: 12px }
 .rc-prac { width: 100%; min-height: 60px; font-size: 19px; margin-bottom: 10px; background: var(--card); color: var(--deep2); border: 2px solid var(--deep2) }
 .rc-prac:disabled { opacity: .55 }
 .rc-prac.live { background: #b3261e; color: #fff }
+
+.rc-check { width: 100%; min-height: 64px; font-size: 20px; background: var(--ok); color: #fff; margin: 6px 0 }

@@ -4,9 +4,9 @@
   const C = window.RAFIQ_CONFIG;
   const TX = {
     ar: {
-      listen: 'استمع للقارئ', stop: 'إيقاف', times: 'مرات', showText: 'إظهار النص', hideText: 'إخفاء النص', help: 'مساعدة في القراءة', hideHelp: 'إخفاء المساعدة',
+      listen: '🔊 استمع للقارئ', stop: '⏹ إيقاف', times: 'مرات', showText: '👁 إظهار النص', hideText: '🙈 إخفاء النص', help: '💡 مساعدة في القراءة', hideHelp: '💡 إخفاء المساعدة',
       step1: '١. استمع', step2: '٢. سمّع من حفظك', step3: '٣. النتيجة',
-      record: 'ابدأ التسجيل', noFormat: 'متصفحك لا يدعم التسجيل، استخدم Chrome أو Safari', practice: '🎯 تمرّن (مش هيتبعت)', final: '✅ التسميع النهائي', finalNote: 'تمرّن براحتك. التسميع النهائي بس هو اللي بيتقيّم ويتبعت للمعلم.', practiceDone: 'ده تمرين ومش هيتبعت. لما تبقى جاهز اضغط «التسميع النهائي».', stopRec: 'أنهِ التسجيل', again: 'سجّل مرة أخرى', send: 'أرسل للمعلم', resend: 'أعد الإرسال', cancel: 'إلغاء',
+      record: '🎙️ ابدأ التسجيل', checkBtn: '✅ صحّح الآيات اللي قرأتها', checkHint: 'تقدر تسمع تسجيلك الأول، وبعدين اضغط «صحّح» عشان تشوف أخطاءك.', noFormat: 'متصفحك لا يدعم التسجيل، استخدم Chrome أو Safari', practice: '🎯 تمرّن (مش هيتبعت)', final: '✅ التسميع النهائي', finalNote: 'تمرّن براحتك. التسميع النهائي بس هو اللي بيتقيّم ويتبعت للمعلم.', practiceDone: 'ده تمرين ومش هيتبعت. لما تبقى جاهز اضغط «التسميع النهائي».', stopRec: '⏹ أنهِ التسجيل', again: '🔁 سجّل مرة أخرى', send: '📤 أرسل للمعلم', resend: '📤 أعد الإرسال', cancel: 'إلغاء',
       graded: 'سيُقيَّم: ', hifz: 'الحفظ', notPresent: 'غير موجود في هذه الآيات: ', maxTime: 'الحد الأقصى {m} دقائق.',
       preparing: 'بيتم تجهيز المصحّح… مرة واحدة بس ({p})', analyzing: 'جارٍ تصحيح تلاوتك على جهازك…',
       asrErr: 'تعذّر تصحيح التسجيل. حاول مرة أخرى، وتأكد من الاتصال بالإنترنت أول مرة.',
@@ -20,9 +20,9 @@
       tooLong: 'وصلت للحد الأقصى، تم إيقاف التسجيل.'
     },
     en: {
-      listen: 'Listen to the reciter', stop: 'Stop', times: 'times', showText: 'Show text', hideText: 'Hide text', help: 'Reading help', hideHelp: 'Hide help',
+      listen: '🔊 Listen to the reciter', stop: '⏹ Stop', times: 'times', showText: '👁 Show text', hideText: '🙈 Hide text', help: '💡 Reading help', hideHelp: '💡 Hide help',
       step1: '1. Listen', step2: '2. Recite from memory', step3: '3. Result',
-      record: 'Start recording', noFormat: 'Your browser cannot record in a supported format. Please use Chrome or Safari.', practice: '🎯 Practice (not sent)', final: '✅ Final recitation', finalNote: 'Practise as much as you like. Only the final recitation is graded and sent to your teacher.', practiceDone: 'This was practice and is not sent. When you are ready, press “Final recitation”.', stopRec: 'Finish recording', again: 'Record again', send: 'Send to teacher', resend: 'Send again', cancel: 'Cancel',
+      record: '🎙️ Start recording', checkBtn: '✅ Check the ayahs I recited', checkHint: 'You can listen to your recording first, then press «Check» to see your mistakes.', noFormat: 'Your browser cannot record in a supported format. Please use Chrome or Safari.', practice: '🎯 Practice (not sent)', final: '✅ Final recitation', finalNote: 'Practise as much as you like. Only the final recitation is graded and sent to your teacher.', practiceDone: 'This was practice and is not sent. When you are ready, press “Final recitation”.', stopRec: '⏹ Finish recording', again: '🔁 Record again', send: '📤 Send to teacher', resend: '📤 Send again', cancel: 'Cancel',
       graded: 'Graded on: ', hifz: 'Memorization', notPresent: 'Not in these verses: ', maxTime: 'Up to {m} minutes.',
       preparing: 'Preparing the checker… first time only ({p})', analyzing: 'Checking your recitation on this device…',
       asrErr: 'Could not check the recording. Try again; the first time needs internet.',
@@ -193,16 +193,20 @@
       mr.ondataavailable = e => e.data.size && chunks.push(e.data);
       mr.onstop = async () => {
         clearInterval(timer); stream.getTracks().forEach(t => t.stop());
-        resetBtns();
         if (proctor && finalRec) proctor.stopRecording();
-        if (mr.discard) { drawText(); return; }
+        if (mr.discard) { resetBtns(); drawText(); return; }
         if (finalRec || !task) attempts++; else practiceCount++;
+        resetBtns();
         // Klassi accepts exactly "audio/webm" or "audio/mp4" (no codecs part)
         const mime = /mp4|m4a|aac/.test(mr.mimeType || '') ? 'audio/mp4' : 'audio/webm';
         const blob = new Blob(chunks, { type: mime });
         const seconds = Math.max(1, Math.min(330, Math.round((Date.now() - t0) / 1000)));
         $('rcAudio').src = URL.createObjectURL(blob); $('rcMeL').textContent = tx('yourRec', { n: finalRec || !task ? attempts : practiceCount }); $('rcMe').hidden = false;
-        await check(blob, seconds, finalRec || !task);
+        if (task) { await check(blob, seconds, finalRec); return; }
+        // self-study: the student decides when to correct, with a clear button (they can listen to themselves first)
+        $('rcRes').innerHTML = `<button class="rc-btn rc-check" id="rcCheck">${T.checkBtn}</button><p class="rc-note">${T.checkHint}</p>`;
+        $('rcCheck').onclick = () => check(blob, seconds, true);
+        $('rcCheck').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       mr.start(1000);
       if (proctor && finalRec) proctor.startRecording();
