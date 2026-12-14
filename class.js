@@ -8,14 +8,14 @@
       ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار',
       wordHl: 'تلوين الكلمات', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
       echoTimes: n => n === 1 ? 'مرة' : 'مرات', tajweed: 'ألوان التجويد', allRules: 'كل الأحكام', lessonRules: 'أحكام الدرس بس', legend: 'مفتاح الألوان',
-      trans: 'الترجمة', words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · السراج: QuranEnc', rules: 'الأحكام', rulesIn: 'أحكام الآية', noRules: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', tuhfah: 'تحفة الأطفال (الجمزوري)', jazariyyah: 'المقدمة الجزرية (ابن الجزري)', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.' },
+      trans: 'الترجمة', words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', mukhtasar: 'المختصر في التفسير', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · المختصر: مركز تفسير، QuranEnc · السراج: QuranEnc', rules: 'الأحكام', rulesIn: 'أحكام الآية', noRules: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', tuhfah: 'تحفة الأطفال (الجمزوري)', jazariyyah: 'المقدمة الجزرية (ابن الجزري)', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.' },
     en: { play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', again: 'Again', times: 'times', speed: 'Speed',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', hide: 'Hide', levels: ['Shown', 'Half the words', 'First letters', 'Hidden'], change: 'Change surah',
       pick: 'Choose the surah and ayahs', surah: 'Surah', from: 'From ayah', to: 'To ayah', show: 'Show', loading: 'Loading…', netErr: 'Could not load. Check the internet.',
       ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons',
       wordHl: 'Highlight words', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
       echoTimes: n => n === 1 ? 'time' : 'times', tajweed: 'Tajweed colors', allRules: 'All rules', lessonRules: 'Lesson rules only', legend: 'Color key',
-      trans: 'Translation', words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · as-Siraj: QuranEnc', rules: 'Rules', rulesIn: 'Rules in this ayah', noRules: 'No colored rules in this ayah.', fromMatn: 'From the poem', tuhfah: 'Tuhfat al-Atfal (al-Jamzuri)', jazariyyah: 'al-Muqaddimah al-Jazariyyah (Ibn al-Jazari)', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.' }
+      trans: 'Translation', words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', mukhtasar: 'Al-Mukhtasar fi at-Tafsir (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · al-Mukhtasar: Markaz Tafsir, QuranEnc · as-Siraj: QuranEnc', rules: 'Rules', rulesIn: 'Rules in this ayah', noRules: 'No colored rules in this ayah.', fromMatn: 'From the poem', tuhfah: 'Tuhfat al-Atfal (al-Jamzuri)', jazariyyah: 'al-Muqaddimah al-Jazariyyah (Ibn al-Jazari)', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.' }
   };
   const pad = n => String(n).padStart(3, '0');
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -49,7 +49,7 @@
       wordHl: qs.get('wordhl') !== '0', panel: qs.get('panel') === '1',
       echo: on('echo'), echoUnit: qs.get('echo_unit') === 'seg' ? 'seg' : 'ayah', echoX: [1, 1.2, 1.5, 2].includes(+qs.get('echo_x')) ? +qs.get('echo_x') : 1.2,
       echoN: Math.max(1, Math.min(5, +qs.get('echo_n') || 1)),
-      tr: on('translation'), tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
+      tr: on('translation') || on('translit'), tl: qs.get('translit') !== '0', tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
       words: on('words'), thenAyah: on('words_then_ayah') };
     const W = {}, TJW = {}, TIM = {};
     let TIDX = {}, META = null, hasPages = false, hasTafsir = false, lessonCls = null;
@@ -217,7 +217,7 @@
       // English under the ayah: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
       const v = R.Q[st.s - 1].v[st.i - 1] || []; $('kTr').classList.toggle('on', st.tr);
       $('klTr').hidden = !(st.tr && v[1]);
-      if (st.tr && v[1]) $('klTr').innerHTML = `<p>${esc(v[1])}</p>${v[3] ? `<small>${esc(v[3])}</small>` : ''}<i>Rowwad Translation Center · QuranEnc.com v1.0.22</i>`;
+      if (st.tr && v[1]) $('klTr').innerHTML = `${st.tl && v[2] ? `<p class="kl-tl">${esc(v[2])}</p>` : ''}<p>${esc(v[1])}</p>${v[3] ? `<small>${esc(v[3])}</small>` : ''}<i>Rowwad Translation Center · QuranEnc.com v1.0.22${st.tl ? ' · Transliteration: tanzil.net' : ''}</i>`;
       if (side.mode === 'rules' && $('ksT').dataset.at !== 'r' + st.s + ':' + st.i) { $('ksT').dataset.at = 'r' + st.s + ':' + st.i; drawSide(); }
       $('klPanel').hidden = !st.panel; $('kSet').classList.toggle('on', st.panel); $('kSet').setAttribute('aria-expanded', String(st.panel));
       drawLegend();
@@ -345,7 +345,7 @@
         try {
           const t = await tafsirOf(s);
           const g = (t.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
-          b.innerHTML = `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p><h4>${T.meanings}</h4>
+          b.innerHTML = `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p>${t.k ? `<h4>${T.mukhtasar}</h4><p class="ks-tf">${esc(t.k[a - 1] || '')}</p>` : ''}<h4>${T.meanings}</h4>
             ${g.length ? `<dl class="ks-mn">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl>` : `<p class="kl-small">${T.noMeanings}</p>`}
             <p class="kl-small">${T.tafSrc}</p>`;
         } catch (e) { b.innerHTML = `<p class="kl-note">${T.netErr}</p>`; }
@@ -499,6 +499,7 @@
       echo_on: () => { st.echo = true; replan(); }, echo_off: () => { st.echo = false; replan(); },
       tajweed_on: () => { if (!hasPages) return; st.tj = true; draw(); }, tajweed_off: () => { st.tj = false; draw(); },
       tafsir_on: () => { if (hasTafsir) { openSide('tafsir'); draw(); } }, tafsir_off: () => { if (side.mode === 'tafsir') closeSide(); draw(); },
+      translit_on: () => { st.tl = true; st.tr = true; draw(); }, translit_off: () => { st.tl = false; draw(); },
       translation_on: () => { st.tr = true; draw(); }, translation_off: () => { st.tr = false; draw(); },
       rules_on: () => { if (!hasPages) return; st.tj = true; side.rule = null; openSide('rules'); draw(); }, rules_off: () => { if (side.mode === 'rules') closeSide(); draw(); },
       search_open: m => { if (m && typeof m.q === 'string') side.q = m.q; openSide('search'); draw(); }, search_close: () => { if (side.mode === 'search') closeSide(); draw(); },

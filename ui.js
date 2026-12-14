@@ -45,7 +45,7 @@
       pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
       sources: 'المصادر',
-      echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
+      mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
     },
     en: {
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
@@ -74,7 +74,7 @@
       pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
       sources: 'Sources',
-      echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
+      mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
     }
   };
   const x = (k, o = {}) => String((X[P.lang] || X.ar)[k] ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
@@ -389,10 +389,10 @@
   // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
   async function ayahSheet(s, a) {
     const d = document.createElement('dialog'); d.className = 'sheet';
-    const tabs = [P.tafsir && ['tf', x('tafsir')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
+    const tabs = [P.tafsir && ['tf', x('tafsir')], P.tafsir && ['mk', x('mukhtasar')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
     d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
       <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
-      ${P.lang === 'en' ? `<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>` : ''}
+      ${P.lang === 'en' ? `${Q()[s - 1].v[a - 1][2] ? `<p class="sh-tr" dir="ltr">${esc(Q()[s - 1].v[a - 1][2])}</p>` : ''}<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>` : ''}
       <div class="bar"><button class="deep" id="shp">▶ ${x('listen')}</button><select id="shr">${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === P.rep ? 'selected' : ''}>${num(n)} ${x('times')}</option>`).join('')}</select>
         <button id="shm">🧠 ${x('memHere')}</button><button id="shc">🎙️ ${x('checkHere')}</button></div>
       ${tabs.length ? `<div class="seg" id="sht">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div id="shb" class="sh-body"></div>` : ''}
@@ -411,6 +411,7 @@
         if (k === 'rl') { const ws = await ayahWordsPaged(s, a); body.innerHTML = rulesHTML(ws.map(w => w[4]).join(' ')); return; }
         const T = await tafsir(s);
         if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>`;
+        if (k === 'mk') body.innerHTML = T.k ? `<p dir="rtl">${esc(T.k[a - 1])}</p><p class="note">${x('mukhtasarSrc')}</p>` : `<p class="note">${x('noDataT')}</p>`;
         if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
         if (k === 'mn') {
           const g = (T.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
@@ -583,7 +584,7 @@
       </div>
       <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
-      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) · alquran.cloud (التفسير الميسر) · everyayah.com و mp3quran.net (التلاوات) · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
+      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) · alquran.cloud (التفسير الميسر) · everyayah.com و mp3quran.net (التلاوات) · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };

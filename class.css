@@ -78,3 +78,4 @@ dialog.kl-pick .kl-main{width:100%;margin-top:12px;min-height:52px;background:va
 .kl-tr{padding:0 4vw .6em;text-align:center;font-size:calc(var(--ui) * 1.5);line-height:1.45;color:light-dark(#24423d,#d9e6e2);max-height:30vh;overflow:auto}
 .kl-tr p{margin:0}.kl-tr small{display:block;white-space:pre-line;font-size:.55em;opacity:.7;margin-top:.3em}.kl-tr i{display:block;font-size:.45em;opacity:.5;font-style:normal;margin-top:.2em}
 .kl.side .kl-tr{margin-inline-end:34%}
+.kl-tr .kl-tl{font-style:italic;opacity:.85;margin-bottom:.2em}

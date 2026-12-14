@@ -3,7 +3,7 @@
 const T = {
   ar: {
     app: 'رفيق الحفظ', navHome: 'الرئيسية', navSurahs: 'السور', navReview: 'المراجعة',
-    credit: 'نص المصحف: موسوعة القرآن الكريم (quranenc.com) · الترجمة الإنجليزية: مركز روّاد للترجمة، الإصدار 1.0.22 (QuranEnc.com) · التلاوات: everyayah.com',
+    credit: 'نص المصحف: موسوعة القرآن الكريم (quranenc.com) · الترجمة الإنجليزية: مركز روّاد للترجمة، الإصدار 1.0.22 (QuranEnc.com) · النطق اللاتيني: tanzil.net · التلاوات: everyayah.com',
     dueToday: 'آية للمراجعة اليوم', memorized: 'آية محفوظة', units: 'مقطع', streak: 'أيام متتالية',
     startReview: 'ابدأ المراجعة', continueMem: 'أكمل الحفظ', pickSurah: 'اختر سورة للحفظ',
     search: 'ابحث باسم السورة أو رقمها', verses: 'آية', meccan: 'مكية', medinan: 'مدنية',
@@ -40,7 +40,7 @@ const T = {
   },
   en: {
     app: 'Hifz Companion', navHome: 'Home', navSurahs: 'Surahs', navReview: 'Review',
-    credit: 'Quran text: The Noble Qur\'an Encyclopedia (quranenc.com) · English translation: Rowwad Translation Center, version 1.0.22 (QuranEnc.com) · Recitations: everyayah.com',
+    credit: 'Quran text: The Noble Qur\'an Encyclopedia (quranenc.com) · English translation: Rowwad Translation Center, version 1.0.22 (QuranEnc.com) · Transliteration: tanzil.net · Recitations: everyayah.com',
     dueToday: 'verses due today', memorized: 'verses memorized', units: 'passages', streak: 'day streak',
     startReview: 'Start review', continueMem: 'Continue memorizing', pickSurah: 'Pick a surah to memorize',
     search: 'Search by surah name or number', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan',
@@ -217,17 +217,18 @@ function toolbar() {
     <label>${t('reciter')} <select id="rc">${RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
     <label>${t('repeat')} <select id="rp">${[1, 3, 5, 7, 10].map(n => `<option ${n == P.rep ? 'selected' : ''} value="${n}">${num(n)}×</option>`).join('')}</select></label>
     <label><input type="checkbox" id="ten" ${P.en ? 'checked' : ''}> ${t('showEn')}</label>
+    <label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>
   </div>`;
 }
 function bindToolbar(redraw) {
   $('#rc').onchange = e => { P.reciter = e.target.value; save(); };
   $('#rp').onchange = e => { P.rep = +e.target.value; save(); };
   $('#ten').onchange = e => { P.en = e.target.checked; save(); redraw(); };
-  // transliteration removed: Tanzil's is for non-commercial use only
+  $('#ttr').onchange = e => { P.tr = e.target.checked; save(); redraw(); };
 }
 // English: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
 const enHTML = v => `${esc(v[1])}${v[3] ? `<small class="fn">${esc(v[3])}</small>` : ''}`;
-function verseExtras(v) { return P.en ? `<div class="en">${enHTML(v)}</div>` : ''; }
+function verseExtras(v) { return (P.tr && v[2] ? `<div class="tr">${esc(v[2])}</div>` : '') + (P.en ? `<div class="en">${enHTML(v)}</div>` : ''); }
 
 function read(s) {
   if (!(s >= 1 && s <= 114)) return go('surahs');
