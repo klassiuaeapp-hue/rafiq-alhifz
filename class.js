@@ -5,11 +5,17 @@
     ar: { play: 'تشغيل', pause: 'إيقاف مؤقت', next: 'التالية', prev: 'السابقة', again: 'أعد', times: 'مرات', speed: 'السرعة',
       byAyah: 'آية آية', byWord: 'كلمة كلمة', hide: 'إخفاء', levels: ['ظاهرة', 'نصف الكلمات', 'أوائل الكلمات', 'مخفية'], change: 'غيّر السورة',
       pick: 'اختر السورة والآيات', surah: 'السورة', from: 'من آية', to: 'إلى آية', show: 'اعرض', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل، تأكد من الإنترنت.',
-      ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار' },
+      ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار',
+      wordHl: 'تلوين الكلمات', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
+      echoTimes: n => n === 1 ? 'مرة' : 'مرات', tajweed: 'ألوان التجويد', allRules: 'كل الأحكام', lessonRules: 'أحكام الدرس بس', legend: 'مفتاح الألوان',
+      words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي' },
     en: { play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', again: 'Again', times: 'times', speed: 'Speed',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', hide: 'Hide', levels: ['Shown', 'Half the words', 'First letters', 'Hidden'], change: 'Change surah',
       pick: 'Choose the surah and ayahs', surah: 'Surah', from: 'From ayah', to: 'To ayah', show: 'Show', loading: 'Loading…', netErr: 'Could not load. Check the internet.',
-      ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons' }
+      ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons',
+      wordHl: 'Highlight words', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
+      echoTimes: n => n === 1 ? 'time' : 'times', tajweed: 'Tajweed colors', allRules: 'All rules', lessonRules: 'Lesson rules only', legend: 'Color key',
+      words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing' }
   };
   const pad = n => String(n).padStart(3, '0');
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -19,6 +25,15 @@
   // Word-by-word audio stays off until there is permission to use it (config WORD_AUDIO).
   const WORD_AUDIO = !!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO);
   const plain = h => { const t = document.createElement('span'); t.innerHTML = h; return t.textContent; };
+  // cpfair tajweed classes in data/pages, with the same colors as the mushaf (ui.css), and the rubric rules that each one shows
+  const TJ = [['madda_necessary', 'مد لازم', 'Necessary madd', ['madd_lazim']], ['madda_obligatory_mottasel', 'مد واجب متصل', 'Connected madd', ['madd_muttasil']],
+    ['madda_obligatory_monfasel', 'مد جائز منفصل', 'Separated madd', ['madd_munfasil']], ['madda_permissible', 'مد عارض', 'Madd before a stop', ['madd_aarid']],
+    ['madda_normal', 'مد طبيعي', 'Natural madd', ['madd_tabii']], ['ghunnah', 'غنة', 'Ghunnah', ['ghunnah_mushaddad']], ['ikhafa', 'إخفاء', 'Ikhfa', ['ikhfa_haqiqi']],
+    ['ikhafa_shafawi', 'إخفاء شفوي', 'Labial ikhfa', ['ikhfa_shafawi']], ['iqlab', 'إقلاب', 'Iqlab', ['iqlab']], ['idgham_ghunnah', 'إدغام بغنة', 'Idgham with ghunnah', ['idgham_ghunnah']],
+    ['idgham_shafawi', 'إدغام شفوي', 'Labial idgham', ['idgham_shafawi']], ['idgham_wo_ghunnah', 'إدغام بغير غنة', 'Idgham without ghunnah', ['idgham_no_ghunnah']],
+    ['idgham_mutajanisayn', 'إدغام متجانسين', 'Idgham (similar letters)', []], ['idgham_mutaqaribayn', 'إدغام متقاربين', 'Idgham (close letters)', []],
+    ['qalaqah', 'قلقلة', 'Qalqalah', ['qalqalah']], ['laam_shamsiyah', 'لام شمسية', 'Sun lam', ['lam_shamsiyya']], ['ham_wasl', 'همزة وصل', 'Connecting hamza', []], ['slnt', 'لا يُنطق', 'Not pronounced', []]];
+  const WAQF = /[ۖ-ۛ]/;
   const firstLetter = h => { const t = plain(h); const m = t.match(/^[\s\S][ً-ٰٟۖ-ۭ]*/); return m ? m[0] : t[0]; };
 
   function start(R, qs, io) {
@@ -28,11 +43,28 @@
     if (!document.querySelector('link[href="class.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'class.css'; document.head.append(l); }
     document.title = 'Rafiq · Class';
     const view = document.getElementById('view');
-    const st = { s: 0, a: 0, b: 0, i: 0, wi: -1, mode: 'ayah', rep: 1, done: 0, speed: 1, lvl: 0, playing: false, wasPlaying: false };
-    const W = {};
+    const on = k => qs.get(k) === '1';
+    const st = { s: 0, a: 0, b: 0, i: 0, wi: -1, rep: 1, done: 0, speed: 1, lvl: 0, playing: false, wasPlaying: false,
+      wordHl: qs.get('wordhl') !== '0',
+      echo: on('echo'), echoUnit: qs.get('echo_unit') === 'seg' ? 'seg' : 'ayah', echoX: [1, 1.2, 1.5, 2].includes(+qs.get('echo_x')) ? +qs.get('echo_x') : 1.2,
+      echoN: Math.max(1, Math.min(5, +qs.get('echo_n') || 1)),
+      tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
+      words: on('words'), thenAyah: on('words_then_ayah') };
+    const W = {}, TJW = {}, TIM = {};
+    let TIDX = {}, META = null, hasPages = false, lessonCls = null;
+    // the rules of the lesson (rubric=… as in task mode), as cpfair classes
+    try {
+      const rb = qs.get('rubric') && window.RafiqTajweed ? window.RafiqTajweed.parseRubric(qs.get('rubric')) : null;
+      if (rb && rb.rules && rb.rules.length) lessonCls = new Set(TJ.filter(t => t[3].some(k => rb.rules.includes(k))).map(t => t[0]));
+    } catch (e) {}
     const au = new Audio(); au.preload = 'auto';
+    const recKey = () => (RECS.find(r => r[0] === R.P.reciter) || [])[3];
     const wordAudio = (s, a, w) => `https://audio.qurancdn.com/wbw/${pad(s)}_${pad(a)}_${pad(w)}.mp3`;
     const ayahAudio = (s, a) => `https://everyayah.com/data/${R.P.reciter}/${pad(s)}${pad(a)}.mp3`;
+    // real word timing for this reciter and ayah: [start_ms, end_ms, [word, ms, word, ms, …]] in the reciter's whole-surah recording
+    const timing = (i = st.i) => { const k = recKey(); return TIDX[k] && TIM[k + st.s] && TIM[k + st.s].a[i] || null; };
+    const synced = () => !!TIDX[recKey()];
+    const wordTimes = i => { const t = timing(i); return t && t[2].length ? t[2] : null; };
 
     view.innerHTML = `<div class="kl" id="kl">
       <div class="kl-bar" id="klBar">
@@ -44,25 +76,42 @@
           <button id="kAgain" aria-label="${T.again}">🔁</button>
         </div>
         <div class="kl-opt">
-          ${WORD_AUDIO ? `<div class="kl-seg"><button data-m="ayah">${T.byAyah}</button><button data-m="word">${T.byWord}</button></div>` : ''}
           <label>🔁 <select id="kRep">${[1, 2, 3, 5, 10].map(n => `<option value="${n}">${num(n)} ${T.times}</option>`).join('')}</select></label>
           <label>⏱ <select id="kSpeed">${[0.75, 1, 1.25].map(n => `<option value="${n}" ${n === 1 ? 'selected' : ''}>${num(n)}×</option>`).join('')}</select></label>
           <label>👁 <select id="kHide">${T.levels.map((l, i) => `<option value="${i}">${l}</option>`).join('')}</select></label>
-          <label>🎙️ <select id="kRec">${RECS.map(r => `<option value="${r[0]}" ${r[0] === R.P.reciter ? 'selected' : ''}>${esc(lang === 'ar' ? r[1] : r[2])}</option>`).join('')}</select></label>
+          <label>🎙️ <select id="kRec"></select></label>
           <button id="kPick">📖 ${T.change}</button>
         </div>
+        <div class="kl-opt">
+          <button class="kl-tg" id="kHl" hidden>🖍 ${T.wordHl}</button>
+          <button class="kl-tg" id="kEcho">🗣 ${T.echo}</button>
+          <span class="kl-sub" id="kEchoOpt">
+            <select id="kEchoU"><option value="ayah">${T.afterAyah}</option><option value="seg">${T.afterSeg}</option></select>
+            <select id="kEchoX">${[1, 1.2, 1.5, 2].map(n => `<option value="${n}">⏳ ×${num(n)}</option>`).join('')}</select>
+            <select id="kEchoN">${[1, 2, 3, 5].map(n => `<option value="${n}">${num(n)} ${T.echoTimes(n)}</option>`).join('')}</select>
+          </span>
+          <button class="kl-tg" id="kWords" hidden>🔤 ${T.words}</button>
+          <label class="kl-sub" id="kThenL"><input type="checkbox" id="kThen"> ${T.thenAyah}</label>
+          <button class="kl-tg" id="kTj" hidden>🎨 ${T.tajweed}</button>
+          <span class="kl-sub" id="kTjOpt">${lessonCls ? `<select id="kTjOnly"><option value="all">${T.allRules}</option><option value="lesson">${T.lessonRules}</option></select>` : ''}
+            <button id="kLeg">${T.legend}</button></span>
+        </div>
       </div>
-      <div class="kl-stage" id="klStage"><div class="kl-text" id="klText"></div></div>
+      <div class="kl-stage" id="klStage"><div class="kl-text" id="klText"></div>
+        <div class="kl-echo" id="klEcho" hidden><b>🔁 ${T.echoNow}</b><small id="klEchoN"></small><div class="kl-eb"><i id="klEchoBar"></i></div></div>
+        <div class="kl-leg" id="klLeg" hidden></div></div>
       <div class="kl-foot" id="klFoot"></div>
     </div>`;
     const $ = id => document.getElementById(id);
     const stage = $('klStage'), text = $('klText'), kl = $('kl');
+    const fillRec = () => { $('kRec').innerHTML = RECS.map(r => `<option value="${r[0]}" ${r[0] === R.P.reciter ? 'selected' : ''}>${esc(lang === 'ar' ? r[1] : r[2])}${TIDX[r[3]] ? ' ⏱' : ''}</option>`).join(''); $('kRec').title = '⏱ = ' + T.synced; };
+    fillRec();
 
     // ---------- layout: the text grows or shrinks to fill whatever space Klassi gives ----------
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
-      let lo = 12, hi = Math.min(220, h / 2.2); // never taller than about two lines of the frame
+      let lo = 12, hi = Math.min(220, h / 2.2);
       for (let k = 0; k < 14; k++) {
         const mid = (lo + hi) / 2; text.style.fontSize = mid + 'px';
         if (text.scrollHeight <= h && text.scrollWidth <= w) lo = mid; else hi = mid;
@@ -71,78 +120,178 @@
       kl.style.setProperty('--ui', Math.max(14, Math.min(28, Math.min(kl.clientWidth / 38, kl.clientHeight / 22))) + 'px');
     }
     const ro = new ResizeObserver(() => {
-      // a 0×0 frame means Klassi hid it: pause, then continue from the same place when it comes back
       if (!document.documentElement.clientWidth || !document.documentElement.clientHeight) { hidden(); return; }
       fit();
     });
     ro.observe(document.documentElement); ro.observe(stage);
     document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? hidden() : shown());
-    // when Klassi hides the iframe (back to the slides), the frame stops intersecting the screen
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? shown() : hidden())).observe(kl);
     function hidden() { if (st.playing) { st.wasPlaying = true; pause(); } }
     function shown() { if (st.wasPlaying) { st.wasPlaying = false; play(); } fit(); }
 
-    // ---------- buttons hide after a few seconds and come back with a touch ----------
     let barT = null;
     const showBar = () => { kl.classList.remove('bare'); clearTimeout(barT); barT = setTimeout(() => { if (st.playing) kl.classList.add('bare'); }, 4000); };
     kl.addEventListener('pointerdown', showBar);
+
+    // ---------- tajweed colors: the words of data/pages (open cpfair data), filtered to the lesson's rules when asked ----------
+    const tjHTML = (s, a, pos) => {
+      const h = TJW[`${s}:${a}:${pos}`]; if (!h) return null;
+      if (st.tjOnly !== 'lesson' || !lessonCls) return h;
+      const t = document.createElement('span'); t.innerHTML = h;
+      t.querySelectorAll('[class^="t-"]').forEach(b => { if (!lessonCls.has(b.className.slice(2))) b.replaceWith(b.textContent); });
+      return t.innerHTML;
+    };
+    async function loadTajweed(s, a, b) {
+      if (!META) return;
+      const key = s * 1000, pages = new Set();
+      for (let k = a; k <= b; k++) { let p = 1; for (let q = 1; q <= 604; q++) if (META.pf[q] <= key + k) p = q; pages.add(p); }
+      for (const p of pages) {
+        try { const d = await getJSON(`data/pages/${pad(p)}.json`); d.w.forEach(w => { if (w[3]) TJW[`${w[1]}:${w[2]}:${w[3]}`] = w[4]; }); } catch (e) {}
+      }
+    }
+    function drawLegend() {
+      const used = new Set(); text.querySelectorAll('[class^="t-"]').forEach(b => used.add(b.className.slice(2)));
+      $('klLeg').innerHTML = TJ.filter(t => used.has(t[0])).map(t => `<span><b class="t-${t[0]}">●</b> ${lang === 'ar' ? t[1] : t[2]}</span>`).join('');
+      $('klLeg').hidden = !(st.tj && st.legend && used.size);
+    }
 
     // ---------- drawing ----------
     function draw() {
       if (!st.s) return;
       const ws = W[st.i] || [];
+      const sy = !!wordTimes(st.i);
       $('klTitle').textContent = `${R.sname(st.s)} · ${T.ayah} ${num(st.i)} (${num(st.a)}–${num(st.b)})`;
       text.innerHTML = ws.map((w, j) => {
         const hid = st.lvl === 3 || (st.lvl === 1 && j % 2 === 1);
-        const cls = ['kw', j === st.wi ? 'on' : '', j < st.wi && st.mode === 'word' ? 'past' : '', hid ? 'hid' : ''].join(' ');
-        const inner = hid && j !== st.wi ? '<span class="kmask">ــــ</span>' : st.lvl === 2 && j !== st.wi ? esc(firstLetter(w[4])) + '…' : w[4];
+        const lit = j === st.wi;
+        const cls = ['kw', lit ? 'on' : '', hid ? 'hid' : ''].join(' ');
+        const tj = st.tj ? tjHTML(st.s, st.i, j + 1) : null;
+        const inner = hid && !lit ? '<span class="kmask">ــــ</span>' : st.lvl === 2 && !lit ? esc(firstLetter(w[4])) + '…' : (tj || esc(w[4]));
         return `<span class="${cls}" data-j="${j}">${inner}</span>`;
       }).join(' ') + ` <span class="kae">${num(st.i)}</span>`;
+      // without real word timing, or with word coloring off, the whole ayah is lit while it plays
+      text.classList.toggle('aon', st.playing && st.wi < 0 && st.lit);
       $('klFoot').innerHTML = `<div class="kl-prog"><i style="width:${100 * (st.i - st.a + 1) / (st.b - st.a + 1)}%"></i></div>`;
-      kl.querySelectorAll('.kl-seg button').forEach(b => b.classList.toggle('on', b.dataset.m === st.mode));
       $('kPlay').textContent = st.playing ? '⏸' : '▶'; $('kPlay').setAttribute('aria-label', st.playing ? T.pause : T.play);
       $('kHide').value = st.lvl; $('kRep').value = st.rep;
+      // option buttons: word coloring and word by word only with real timing (or licensed word audio); tajweed only with data/
+      const canWords = synced() || WORD_AUDIO;
+      $('kHl').hidden = !synced(); $('kHl').classList.toggle('on', st.wordHl);
+      $('kEcho').classList.toggle('on', st.echo); $('kEchoOpt').hidden = !st.echo;
+      $('kEchoU').value = st.echoUnit; $('kEchoU').querySelector('[value=seg]').disabled = !sy; $('kEchoX').value = st.echoX; $('kEchoN').value = st.echoN;
+      $('kWords').hidden = !canWords; $('kWords').classList.toggle('on', st.words && canWords); $('kThenL').hidden = !(st.words && canWords); $('kThen').checked = st.thenAyah;
+      $('kTj').hidden = !hasPages; $('kTj').classList.toggle('on', st.tj); $('kTjOpt').hidden = !(st.tj && hasPages);
+      if ($('kTjOnly')) $('kTjOnly').value = st.tjOnly;
+      $('kLeg').classList.toggle('on', st.legend);
+      drawLegend();
       fit();
     }
-    const mark = j => { st.wi = j; text.querySelectorAll('.kw').forEach((e, k) => { e.classList.toggle('on', k === j); if (st.mode === 'word') e.classList.toggle('past', k < j); }); };
+    const mark = j => { st.wi = j; text.classList.toggle('aon', j < 0 && st.playing && st.lit); text.querySelectorAll('.kw').forEach((e, k) => e.classList.toggle('on', k === j)); };
 
     // ---------- playback ----------
-    let raf = null;
-    function stopAudio() { au.onended = null; au.ontimeupdate = null; au.pause(); cancelAnimationFrame(raf); }
-    function pause() { st.playing = false; stopAudio(); draw(); }
+    // An ayah is played as steps: the whole ayah, its phrases (echo after each phrase) or its words (word by word).
+    // Each step is played, then (echo on) the audio waits while the students repeat, echoN times, then the next step.
+    let gen = 0, raf = null, timer = null;
+    function stopAudio() { gen++; au.onended = null; au.pause(); cancelAnimationFrame(raf); clearTimeout(timer); $('klEcho').hidden = true; }
+    function pause() { st.playing = false; stopAudio(); st.wi = -1; draw(); }
+    function steps() {
+      const t = timing(), wt = wordTimes(st.i), n = (W[st.i] || []).length;
+      if (!t) return st.words && WORD_AUDIO ? [...Array(n).keys()].map(j => ({ word: j })).concat(st.thenAyah ? [{ ayah: true }] : []) : [{ ayah: true }];
+      const at = j => { for (let k = 0; k < wt.length; k += 2) if (wt[k] === j + 1) return wt[k + 1]; return null; };
+      const span = (j0, j1) => { const a0 = j0 === 0 ? t[0] : at(j0), a1 = j1 >= n ? t[1] : at(j1); return a0 != null && a1 != null && a1 > a0 ? [a0, a1] : null; };
+      if (st.words && wt) {
+        const out = []; for (let j = 0; j < n; j++) { const sp = span(j, j + 1); if (sp) out.push({ t0: sp[0], t1: sp[1], word: j }); }
+        if (st.thenAyah) out.push({ t0: t[0], t1: t[1] });
+        return out;
+      }
+      if (st.echo && st.echoUnit === 'seg' && wt) {
+        // phrases end at the pause marks of the mushaf; a long ayah without marks is cut every 8 words
+        const ws = W[st.i] || [], cuts = [0];
+        ws.forEach((w, j) => { if (j < n - 1 && (WAQF.test(w[4]) || j + 1 - cuts[cuts.length - 1] >= 8)) cuts.push(j + 1); });
+        const out = []; for (let k = 0; k < cuts.length; k++) { const sp = span(cuts[k], k + 1 < cuts.length ? cuts[k + 1] : n); if (sp) out.push({ t0: sp[0], t1: sp[1] }); }
+        if (out.length) return out;
+      }
+      return [{ t0: t[0], t1: t[1] }];
+    }
     function play() {
       if (!st.s) return;
-      st.playing = true; draw(); showBar();
-      if (st.mode === 'word') playWord(); else playAyah();
+      st.playing = true; showBar();
+      const g = ++gen; st.plan = steps(); st.k = st.k && st.k < st.plan.length ? st.k : 0; st.cycle = 0;
+      draw(); runStep(g);
     }
-    function playAyah() {
-      const ws = W[st.i] || [];
-      au.src = ayahAudio(st.s, st.i); au.playbackRate = st.speed; au.preservesPitch = true;
-      // highlight follows the audio: each word gets a share of the time by its length (approximate)
-      const weights = ws.map(w => Math.max(2, plain(w[4]).replace(/[ً-ٰٟۖ-ۭ]/g, '').length)), tot = weights.reduce((x, y) => x + y, 0) || 1;
-      const tick = () => { if (!st.playing) return; if (au.duration) { let f = au.currentTime / au.duration * tot, j = 0; while (j < weights.length - 1 && f > weights[j]) { f -= weights[j]; j++; } if (j !== st.wi) mark(j); } raf = requestAnimationFrame(tick); };
-      au.onended = () => { cancelAnimationFrame(raf); afterAyah(); };
-      au.play().then(() => { raf = requestAnimationFrame(tick); }).catch(() => { st.playing = false; draw(); });
+    function runStep(g) {
+      if (g !== gen || !st.playing) return;
+      const step = st.plan[st.k]; if (!step) return afterAyah();
+      const t0real = performance.now();
+      const done = () => { if (g !== gen) return; cancelAnimationFrame(raf); au.pause(); afterStep(g, step, (performance.now() - t0real) / 1000); };
+      st.lit = !step.word && (!st.wordHl || !wordTimes(st.i));
+      if (step.word != null) mark(step.word); else mark(-1);
+      if (step.t0 != null) {
+        // a stretch of the reciter's whole-surah recording, with the words lit from the real timing
+        const k = recKey(), src = TIDX[k] + pad(st.s) + '.mp3';
+        if (!au.src.endsWith(src)) au.src = src;
+        au.playbackRate = st.speed; au.preservesPitch = true;
+        const wt = wordTimes(st.i), go = () => {
+          au.currentTime = step.t0 / 1000;
+          au.play().then(() => {
+            const tick = () => {
+              if (g !== gen) return;
+              const ms = au.currentTime * 1000;
+              if (ms >= step.t1 - 15 || au.ended) return done();
+              if (step.word == null && st.wordHl && wt) { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== st.wi) mark(j); }
+              raf = requestAnimationFrame(tick);
+            };
+            raf = requestAnimationFrame(tick);
+          }).catch(() => { if (g === gen) { st.playing = false; draw(); } });
+        };
+        if (au.readyState >= 1) go(); else { au.onloadedmetadata = () => { au.onloadedmetadata = null; if (g === gen) go(); }; au.load(); }
+        return;
+      }
+      // no timing: the ayah file of everyayah (whole ayah lit) or a licensed word file
+      au.onended = done;
+      au.src = step.word != null ? wordAudio(st.s, st.i, step.word + 1) : ayahAudio(st.s, st.i);
+      au.playbackRate = st.speed; au.preservesPitch = true;
+      draw();
+      au.play().catch(() => { if (g === gen) { st.playing = false; draw(); } });
     }
-    function playWord() {
-      const ws = W[st.i] || [];
-      if (st.wi < 0 || st.wi >= ws.length) st.wi = 0;
-      mark(st.wi);
-      au.src = wordAudio(st.s, st.i, ws[st.wi][3]); au.playbackRate = st.speed;
-      au.onended = () => { if (!st.playing) return; setTimeout(() => { if (!st.playing) return; if (st.wi < ws.length - 1) { st.wi++; playWord(); } else { st.wi = ws.length; afterAyah(); } }, 350 / st.speed); };
-      au.play().catch(() => { st.playing = false; draw(); });
+    function afterStep(g, step, secs) {
+      const next = () => {
+        if (g !== gen) return;
+        st.cycle++;
+        if (st.cycle < (st.echo ? st.echoN : 1)) return runStep(g);
+        st.cycle = 0; st.k++;
+        if (st.k < st.plan.length) return runStep(g);
+        st.k = 0; afterAyah();
+      };
+      if (st.echo) {
+        // students repeat: a clear sign and a bar that runs out, as long as the reciter took × the chosen factor
+        const dur = Math.max(1.2, secs * st.echoX);
+        mark(-1); text.classList.remove('aon');
+        $('klEchoN').textContent = st.echoN > 1 ? `${num(st.cycle + 1)} / ${num(st.echoN)}` : '';
+        $('klEcho').hidden = false; const bar = $('klEchoBar');
+        bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth;
+        bar.style.transition = `width ${dur}s linear`; bar.style.width = '0%';
+        timer = setTimeout(() => { $('klEcho').hidden = true; next(); }, dur * 1000);
+        return;
+      }
+      if (step.word != null) { timer = setTimeout(next, 300 / st.speed); return; }
+      next();
     }
     function afterAyah() {
       if (!st.playing) return;
       st.done++;
-      if (st.done < st.rep) { st.wi = -1; draw(); return play(); }
+      if (st.done < st.rep) { st.k = 0; st.wi = -1; return play(); }
       st.done = 0;
-      if (st.i < st.b) { go(st.i + 1, true); } else { st.playing = false; st.wi = -1; draw(); }
+      if (st.i < st.b) { go(st.i + 1, true); } else { st.playing = false; st.wi = -1; stopAudio(); draw(); }
     }
     function go(i, keepPlaying) {
-      stopAudio(); st.i = Math.max(st.a, Math.min(st.b, i)); st.wi = -1; st.done = 0;
-      draw(); if (keepPlaying && st.playing) play();
+      const was = st.playing;
+      stopAudio(); st.i = Math.max(st.a, Math.min(st.b, i)); st.wi = -1; st.done = 0; st.k = 0;
+      st.playing = keepPlaying && was;
+      draw(); if (st.playing) play();
     }
+    // restart the current ayah with new settings, keeping play or pause
+    const replan = () => { const p = st.playing; stopAudio(); st.playing = false; st.k = 0; st.wi = -1; draw(); if (p) play(); };
 
     // ---------- choose a surah and range inside the screen ----------
     function picker() {
@@ -169,12 +318,17 @@
       };
       d.showModal();
     }
+    async function loadTiming(s) {
+      const k = recKey(); if (!TIDX[k] || TIM[k + s]) return;
+      try { TIM[k + s] = await getJSON(`data/timing/${k}/${pad(s)}.json`); } catch (e) { TIM[k + s] = null; }
+    }
     async function load(s, a, b) {
       stopAudio(); st.playing = false;
       text.innerHTML = `<span class="kl-note">${T.loading}</span>`;
       try { for (let k = a; k <= b; k++) W[k] = await ayahWords(s, k); }
       catch (e) { text.innerHTML = `<span class="kl-note">${T.netErr}</span>`; return; }
-      Object.assign(st, { s, a, b, i: a, wi: -1, done: 0 });
+      Object.assign(st, { s, a, b, i: a, wi: -1, done: 0, k: 0 });
+      await Promise.all([loadTiming(s), hasPages ? loadTajweed(s, a, b) : null]);
       draw();
     }
 
@@ -182,21 +336,49 @@
     $('kPlay').onclick = () => st.playing ? pause() : play();
     $('kNext').onclick = () => go(st.i + 1, true);
     $('kPrev').onclick = () => go(st.i - 1, true);
-    $('kAgain').onclick = () => { st.done = 0; go(st.i, false); play(); };
-    if (kl.querySelector('.kl-seg')) kl.querySelector('.kl-seg').onclick = e => { const m = e.target.dataset.m; if (m) { const p = st.playing; pause(); st.mode = m; st.wi = -1; draw(); if (p) play(); } };
+    $('kAgain').onclick = () => { st.done = 0; st.k = 0; go(st.i, false); play(); };
     $('kRep').onchange = e => { st.rep = +e.target.value; };
     $('kSpeed').onchange = e => { st.speed = +e.target.value; au.playbackRate = st.speed; };
     $('kHide').onchange = e => { st.lvl = +e.target.value; draw(); };
-    $('kRec').onchange = e => { R.P.reciter = e.target.value; const p = st.playing; pause(); if (p) play(); };
+    $('kRec').onchange = async e => { R.P.reciter = e.target.value; const p = st.playing; pause(); au.removeAttribute('src'); await loadTiming(st.s); draw(); if (p) play(); };
     $('kPick').onclick = picker;
-    text.onclick = e => { const w = e.target.closest('.kw'); if (!w || st.playing) return; const j = +w.dataset.j; mark(j); if (!WORD_AUDIO) return; au.src = wordAudio(st.s, st.i, W[st.i][j][3]); au.playbackRate = st.speed; au.onended = null; au.play().catch(() => {}); };
+    $('kHl').onclick = () => { st.wordHl = !st.wordHl; replan(); };
+    $('kEcho').onclick = () => CMDS[st.echo ? 'echo_off' : 'echo_on']();
+    $('kEchoU').onchange = e => { st.echoUnit = e.target.value; replan(); };
+    $('kEchoX').onchange = e => { st.echoX = +e.target.value; };
+    $('kEchoN').onchange = e => { st.echoN = +e.target.value; };
+    $('kWords').onclick = () => CMDS[st.words ? 'word_off' : 'word_on']();
+    $('kThen').onchange = e => { st.thenAyah = e.target.checked; replan(); };
+    $('kTj').onclick = () => CMDS[st.tj ? 'tajweed_off' : 'tajweed_on']();
+    if ($('kTjOnly')) $('kTjOnly').onchange = e => { st.tjOnly = e.target.value; draw(); };
+    $('kLeg').onclick = () => { st.legend = !st.legend; draw(); };
+    text.onclick = e => {
+      const w = e.target.closest('.kw'); if (!w || st.playing) return;
+      const j = +w.dataset.j; mark(j);
+      const wt = wordTimes(st.i);
+      if (wt) { // the word alone, cut from the recording by its real timing
+        st.words = true; const step = steps().find(x => x.word === j); st.words = false;
+        if (!step) return;
+        stopAudio(); const g = gen, src = TIDX[recKey()] + pad(st.s) + '.mp3';
+        if (!au.src.endsWith(src)) au.src = src;
+        au.playbackRate = st.speed;
+        const go = () => { au.currentTime = step.t0 / 1000; mark(j); au.play().then(() => { const tick = () => { if (g !== gen) return; if (au.currentTime * 1000 >= step.t1 - 15 || au.ended) { au.pause(); mark(-1); return; } raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }).catch(() => {}); };
+        if (au.readyState >= 1) go(); else { au.onloadedmetadata = () => { au.onloadedmetadata = null; if (g === gen) go(); }; au.load(); }
+        return;
+      }
+      if (!WORD_AUDIO) return;
+      au.src = wordAudio(st.s, st.i, W[st.i][j][3]); au.playbackRate = st.speed; au.onended = null; au.play().catch(() => {});
+    };
     addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); $('kPlay').click(); } if (e.key === 'ArrowLeft') (lang === 'ar' ? $('kNext') : $('kPrev')).click(); if (e.key === 'ArrowRight') (lang === 'ar' ? $('kPrev') : $('kNext')).click(); });
 
     // ---------- commands from Klassi (this mode only, Klassi's origin only) ----------
     const CMDS = {
       play: () => play(), pause: () => pause(), next: () => go(st.i + 1, true), prev: () => go(st.i - 1, true),
-      repeat: () => { st.done = 0; go(st.i, false); play(); },
-      hide_words: () => { st.lvl = Math.min(3, st.lvl + 1); draw(); }, show_words: () => { st.lvl = 0; draw(); }
+      repeat: () => { st.done = 0; st.k = 0; go(st.i, false); play(); },
+      hide_words: () => { st.lvl = Math.min(3, st.lvl + 1); draw(); }, show_words: () => { st.lvl = 0; draw(); },
+      echo_on: () => { st.echo = true; replan(); }, echo_off: () => { st.echo = false; replan(); },
+      tajweed_on: () => { if (!hasPages) return; st.tj = true; draw(); }, tajweed_off: () => { st.tj = false; draw(); },
+      word_on: () => { if (!(synced() || WORD_AUDIO)) return; st.words = true; replan(); }, word_off: () => { st.words = false; replan(); }
     };
     addEventListener('message', e => {
       if (!io.ORIGINS.includes(e.origin) || e.source !== window.parent) return;
@@ -205,12 +387,17 @@
       CMDS[m.cmd]();
     });
 
-    // ---------- start ----------
-    const v = io.validate(R.Q, qs);
-    if (qs.get('surah') && !v.err) load(v.s, v.a, v.b); else { text.innerHTML = `<span class="kl-note">${T.pick}</span>`; picker(); }
-    showBar();
+    // ---------- start: timing index and pages are optional (data/ may be missing) ----------
+    (async () => {
+      [TIDX, META] = await Promise.all([getJSON('data/timing/index.json').catch(() => ({})), getJSON('data/meta.json').catch(() => null)]);
+      hasPages = !!META && await fetch('data/pages/001.json', { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+      fillRec();
+      const v = io.validate(R.Q, qs);
+      if (qs.get('surah') && !v.err) await load(v.s, v.a, v.b); else { text.innerHTML = `<span class="kl-note">${T.pick}</span>`; draw(); picker(); }
+      showBar();
+    })();
     io.post({ type: 'rafiq-ready', v: 1, mode: 'class' });
-    window.RafiqClass.state = st; // for tests
+    window.RafiqClass.state = st; window.RafiqClass.cmd = c => CMDS[c] && CMDS[c](); // for tests
   }
   window.RafiqClass = { start };
 })();

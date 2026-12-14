@@ -30,3 +30,15 @@ dialog.kl-pick select{font-size:18px;min-height:46px;width:100%}
 dialog.kl-pick label{display:block;margin:8px 0}
 .kl-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog.kl-pick .kl-main{width:100%;margin-top:12px;min-height:52px;background:var(--deep);color:#fff;font-size:20px}
+
+.kl-tg{background:rgba(255,255,255,.15);color:#fff}.kl-tg.on{background:#ffd166;color:#3d2c00;font-weight:800}
+.kl-sub{display:inline-flex;gap:.35em;align-items:center;color:#fff;font-size:.85em}.kl-sub[hidden]{display:none}
+.kl-sub button.on{background:#fff;color:var(--deep);font-weight:800}
+.kl [hidden]{display:none!important}
+.kl-text{border-radius:.25em;transition:background .2s}.kl-text.aon{background:light-dark(#fff3b0,#3a3410);box-shadow:0 0 0 .15em light-dark(#fff3b0,#3a3410)}
+.kl-stage{position:relative}
+.kl-echo{position:absolute;inset-inline:0;bottom:4%;margin:auto;width:max-content;max-width:90%;padding:.5em 1.4em .7em;border-radius:1em;background:#0f4c4a;color:#fff;text-align:center;font-family:Cairo,sans-serif;font-size:calc(var(--ui) * 1.6);box-shadow:0 .3em 1.2em rgba(0,0,0,.25)}
+.kl-echo[hidden]{display:none}.kl-echo small{display:block;font-size:.55em;opacity:.85}
+.kl-eb{height:.35em;background:rgba(255,255,255,.25);border-radius:1em;margin-top:.35em;overflow:hidden}.kl-eb i{display:block;height:100%;background:#ffd166;border-radius:1em;margin-inline-start:auto}
+.kl-leg{position:absolute;inset-inline-start:1%;top:2%;display:flex;flex-direction:column;gap:.15em;padding:.5em .8em;border-radius:.8em;background:light-dark(#ffffffe6,#1b2522e6);font-family:Cairo,sans-serif;font-size:calc(var(--ui) * .8);box-shadow:0 .2em .8em rgba(0,0,0,.15)}
+.kl-leg[hidden]{display:none}.kl-leg b{font-size:1.2em}

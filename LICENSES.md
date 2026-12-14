@@ -19,6 +19,8 @@
 | Transformers.js / ONNX Runtime Web | `vendor/` | Apache-2.0 / MIT | https://github.com/huggingface/transformers.js | ✅ |
 | MediaPipe Face Landmarker | `vendor/mediapipe/` | Apache-2.0 | https://github.com/google-ai-edge/mediapipe | ✅ |
 | خطوط Amiri Quran وAmiri وCairo | `fonts/` | SIL OFL 1.1 (الملفات `fonts/OFL-*.txt`) | https://github.com/aliftype/amiri · https://github.com/Gue3bara/Cairo | ✅ |
+| توقيت الكلمات للشيوخ (voltarostudio/quran-word-timings-mp3quran) | `data/timing/` (تُبنى بـ`tools/build_timing.py` و`tools/timing_map.txt`) | CC BY 4.0، والتجاري مسموح مع ذكر المصدر: «Word timings: quran-word-align by Voltaro Studio (CC-BY 4.0), on recordings and ayah timings from mp3quran.net» | https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran | ✅ مع ذكر المصدر |
+| تلاوات mp3quran.net (وضع الحصة لـ33 شيخ عندهم توقيت حقيقي، وصوت «كلمة كلمة» مقطوع منها بالتوقيت) | وقت التشغيل من cdn.mp3quran.net (مش في الريبو) | الموقع كاتب: «جميع الحقوق متاحة للجميع ويحق لأي زائر أو مطور استخدام اي مادة أو رابط من الموقع». نذكر: «التلاوات وتوقيت الآيات من موقع mp3quran.net» | https://mp3quran.net/ar/privacy | ✅ مع ذكر المصدر |
 | HisnLabs/tajweed-v2 | لسه ما اتستخدمش | Apache-2.0 | https://huggingface.co/HisnLabs | ✅ |
 
 ## اللي لازم يتحل قبل النشر
@@ -77,3 +79,9 @@
 | `tunaiji` | خليفة الطنيجي | جديد | https://everyayah.com/data/khalefa_al_tunaiji_64kbps/ | مفيش ترخيص منشور | ⚠️ |
 | `karim_mansoori` | كريم منصوري | جديد | https://everyayah.com/data/Karim_Mansoori_40kbps/ | مفيش ترخيص منشور | ⚠️ |
 | `parhizgar` | شهريار پرهيزگار | جديد | https://everyayah.com/data/Parhizgar_48kbps/ | مفيش ترخيص منشور | ⚠️ |
+
+## توقيت الكلمات في وضع الحصة (2026-12-14)
+- 33 شيخ ليهم توقيت كلمات حقيقي (العلامة ⏱ في قايمة الشيوخ). في وضع الحصة الشيوخ دول بيتشغّلوا من تسجيل السورة كاملة على mp3quran.net، والكلمة بتتلوّن في وقتها، و«كلمة كلمة» بيشغّل الكلمة لوحدها من نفس التسجيل.
+- الشيوخ اللي من غير توقيت حقيقي: husary_muallim، minshawy_teacher، minshawy_mujawwad، muaiqly، jibreel، banna، yaser_salamah، aziz_alili، ayman_suwaid، karim_mansoori، parhizgar. دول بيتشغّلوا من everyayah والآية كلها بتتلوّن وهي بتتقري، وزرار «تلوين الكلمات» و«كلمة كلمة» مش بيظهروا معاهم.
+- 5 آيات نص المصحف عندنا بيقسّم كلماتها بشكل مختلف عن مصحف مجمع الملك فهد (2:72، 27:20، 36:22، 37:164، 41:47). الآيات دي بتتلوّن كلها مرة واحدة.
+- دقة التوقيت، حسب أصحاب البيانات: بداية الكلمة بتطابق توقيت Quran.com في حدود ربع ثانية لـ90% لـ96% من الكلمات. ما استخدمناش أي بيانات من Quran.com.
