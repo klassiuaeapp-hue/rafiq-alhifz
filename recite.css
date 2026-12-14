@@ -77,3 +77,11 @@ button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin
 .rs-ex { margin: 6px 0 0; font-size: 15px } .rs-ex b { font-family: "Amiri Quran", serif; font-size: 24px; font-weight: 400 } .rs-ex b.h { color: #b3261e }
 .rs-note { margin: 4px 0; color: var(--mute); font-size: 14px }
 .rs-err .rc-btn { min-height: 48px; font-size: 16px; padding: 8px 12px }
+/* live correction while reciting */
+.rc-live{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 0;font-weight:600}
+.rc-live input{width:20px;height:20px}
+.lv{display:inline-flex;flex-direction:column;align-items:center;border-radius:6px;padding:0 3px;transition:background .3s,color .3s}
+.lv small{font-size:.45em;line-height:1.2;color:#b3261e;font-family:system-ui,sans-serif}
+.lv.lv-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.lv.lv-bad{background:#b3261e;color:#fff}.lv.lv-bad small{color:#fff;opacity:.9}
+.lv.lv-next{outline:2px dashed var(--mute);outline-offset:2px}

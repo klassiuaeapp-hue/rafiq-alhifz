@@ -18,7 +18,8 @@
       ayah: 'آية', word: 'كلمة', locations: 'موضع', noErrors: 'لا توجد أخطاء في الحفظ. أحسنت!', openLesson: 'شرح الحكم',
       reasons: { too_quiet: 'الصوت منخفض جداً', noisy: 'يوجد ضوضاء', clipping: 'الصوت مرتفع ومشوّش', too_short: 'التسجيل قصير مقارنة بالمطلوب', unclear_speech: 'كلمات كثيرة غير واضحة' },
       rs: { great: 'ممتاز! ما شاء الله', good: 'كويس، راجع الأخطاء اللي تحت', low: 'محتاج تراجع الآيات دي تاني', errs: 'عدد الأخطاء: {n}', playAll: '▶️ اسمع تسجيلك', pause: '⏸ إيقاف مؤقت', tip: 'دوس على أي كلمة عشان تسمعها من تسجيلك', ok: 'صح', list: 'أخطاؤك', expected: 'الصح:', heard: 'اللي اتسمع:', mine: '▶️ اسمع نفسي', reciter: '🔊 اسمع القارئ' },
-      tooLong: 'وصلت للحد الأقصى، تم إيقاف التسجيل.'
+      tooLong: 'وصلت للحد الأقصى، تم إيقاف التسجيل.',
+      live: '⚡ صحّحني وأنا بقرأ', liveHint: 'الكلمة الصح بتنوّر أخضر، واللي غلطت فيها بتتلوّن أحمر وتحتها اللي اتسمع منك. التلوين بيتأخر ثواني ورا صوتك.', liveLoad: 'بيتجهّز التصحيح اللحظي…'
     },
     en: {
       listen: '🔊 Listen to the reciter', stop: '⏹ Stop', times: 'times', showText: '👁 Show text', hideText: '🙈 Hide text', help: '💡 Reading help', hideHelp: '💡 Hide help',
@@ -35,7 +36,8 @@
       ayah: 'verse', word: 'word', locations: 'places', noErrors: 'No memorization mistakes. Well done!', openLesson: 'Lesson',
       reasons: { too_quiet: 'Very quiet', noisy: 'Background noise', clipping: 'Too loud and distorted', too_short: 'Recording is short for this passage', unclear_speech: 'Many words were unclear' },
       rs: { great: 'Excellent!', good: 'Good, review the mistakes below', low: 'Review these verses again', errs: 'Mistakes: {n}', playAll: '▶️ Play my recording', pause: '⏸ Pause', tip: 'Tap any word to hear it from your recording', ok: 'correct', list: 'Your mistakes', expected: 'Correct:', heard: 'Heard:', mine: '▶️ Hear myself', reciter: '🔊 Hear the reciter' },
-      tooLong: 'Time limit reached; recording stopped.'
+      tooLong: 'Time limit reached; recording stopped.',
+      live: '⚡ Correct me while I read', liveHint: 'Right words turn green; a word you got wrong turns red with what was heard under it. Colors follow your voice by a few seconds.', liveLoad: 'Preparing live correction…'
     }
   };
 
@@ -136,6 +138,7 @@
       <p class="rc-graded">${T.graded}${[T.hifz, ...present.map(k => RULES[k][lang === 'ar' ? 0 : 1])].join(' + ')}${notPresent.length ? `<br><small>${T.notPresent}${notPresent.map(k => RULES[k][lang === 'ar' ? 0 : 1]).join('، ')}</small>` : ''}</p>
       <div class="rc-text" id="rcText"></div>
       <div class="rc-row"><button class="rc-btn rc-ghost" id="rcShow"></button><button class="rc-btn rc-ghost" id="rcHelp">${T.help}</button></div>
+      <label class="rc-live" id="rcLiveL"><input type="checkbox" id="rcLive" checked> ${T.live}</label><p class="rc-note" id="rcLiveH">${T.liveHint}</p>
       <h2>${T.step1}</h2>
       <div class="rc-row"><button class="rc-btn" id="rcPlay">${T.listen}</button><select id="rcRep" aria-label="${T.times}">${[1, 2, 3, 5].map(n => `<option value="${n}">${R.num(n)} ${T.times}</option>`).join('')}</select><button class="rc-btn rc-ghost" id="rcStop">${T.stop}</button></div>
       <h2>${T.step2}</h2>
@@ -151,7 +154,87 @@
       ${o.onCancel ? `<div class="rc-row"><button class="rc-btn rc-ghost" id="rcCancel">${T.cancel}</button></div>` : ''}
     </div>`;
     const $ = id => el.querySelector('#' + id);
+    // ---------- live correction while reciting: the words so far are checked every few seconds on this device ----------
+    const WQ = /^[\u06D6-\u06DC\u06DE\u06E9]+$/, LW = [];
+    disp.forEach((x, i) => { const u = x[0].split(/\s+/).filter(t => t && !WQ.test(t)), r = ref[i].text.split(/\s+/).filter(t => t && !WQ.test(t)); (u.length === r.length ? u : r).forEach((d, k) => LW.push({ d, r: r[k], ay: a + i, st: '' })); });
+    let live = null, liveTimer = null;
+    const liveWanted = () => !(task && finalRec) && $('rcLive') && $('rcLive').checked;
+    if (!task) setTimeout(() => asr(new Float32Array(8000)).catch(() => {}), 500); // loads the model in the background
+    function drawLive() {
+      const hide = !showText; let nx = 0; LW.forEach((w, k) => { if (w.st === 'ok') nx = k + 1; });
+      let html = '', ay = LW.length ? LW[0].ay : a;
+      LW.forEach((w, k) => {
+        if (w.ay !== ay) { html += ` <span class="mark">﴿${R.num(ay)}﴾</span></p><p class="rc-q">`; ay = w.ay; }
+        const cls = w.st === 'ok' ? 'lv-ok' : w.st === 'wrong' ? 'lv-bad' : k === nx ? 'lv-next' : '';
+        const txt = hide && !w.st ? '<span class="rc-mask">•••</span>' : R.esc(w.d);
+        html += `<span class="lv ${cls}">${txt}${w.st === 'wrong' && w.said ? `<small>${R.esc(w.said)}</small>` : ''}</span> `;
+      });
+      $('rcText').classList.remove('hidden');
+      $('rcText').innerHTML = `<p class="rc-q">${html} <span class="mark">﴿${R.num(ay)}﴾</span></p>`;
+      const nx2 = $('rcText').querySelector('.lv-next'); if (nx2) { const r = nx2.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 140) nx2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }
+    function applyLive(text) {
+      let lastOk = -1; LW.forEach((w, k) => { if (w.st === 'ok') lastOk = k; });
+      const s0 = Math.max(0, lastOk - 6), slice = LW.slice(s0, s0 + 45);
+      const res = window.compareRecitation(slice.map(w => w.r).join(' '), text).words;
+      const m = []; let k = s0; for (const x of res) { if (!x.w) continue; m.push([k++, x.st, x.said]); }
+      const good = st => st === 'ok' || st === 'vowel';
+      const f = m.findIndex(x => good(x[1])); let l = -1; m.forEach((x, i) => { if (good(x[1])) l = i; });
+      if (f < 0) return;
+      // only between the first and the last word heard right: the edges of the window may be cut mid-word
+      const after = i => m.slice(i + 1, l + 1).filter(x => good(x[1])).length;
+      for (let i = 0; i <= l; i++) {
+        const [idx, st, said] = m[i], w = LW[idx];
+        if (w.st === 'ok') continue;
+        // a right word counts when a neighbour is right too, or it follows the words already done (one stray match far ahead does not)
+        if (good(st)) { if (i >= f && ((m[i - 1] && good(m[i - 1][1])) || (m[i + 1] && good(m[i + 1][1])) || idx === lastOk + 1)) { w.st = 'ok'; w.said = ''; } continue; }
+        if (idx <= lastOk) continue;
+        // skipped: missing after the words already done, and the reading went on (3 right words after it)
+        if (st === 'missing') { if (lastOk >= 0 && after(i) >= 3) { w.st = 'wrong'; w.said = ''; } continue; }
+        if (i > f) { w.miss = (w.miss || 0) + 1; w.said = said; if (w.miss >= 2) w.st = 'wrong'; } // a different word: red when two checks in a row agree
+      }
+      // words never heard between words already done, with 3 right words after them, were skipped (after two checks agree)
+      let seenOk = false;
+      for (let k = 0; k < LW.length; k++) {
+        const w = LW[k]; if (w.st === 'ok') { seenOk = true; continue; }
+        if (!seenOk || w.st) continue;
+        let n = 0; for (let j = k + 1; j < LW.length && n < 3; j++) if (LW[j].st === 'ok') n++;
+        if (n >= 3) { w.gap = (w.gap || 0) + 1; if (w.gap >= 2) w.st = 'wrong'; }
+      }
+    }
+    // the microphone's samples, kept at 16 kHz while recording (the last 14 seconds: a longer window makes each check slower)
+    function liveCapture(me) {
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaStreamSource(stream);
+        const sp = ac.createScriptProcessor(4096, 1, 1), ratio = ac.sampleRate / 16000, MAX = 16000 * 14;
+        me.buf = new Float32Array(MAX); me.n = 0; me.total = 0;
+        sp.onaudioprocess = e => {
+          const x = e.inputBuffer.getChannelData(0), m = Math.floor(x.length / ratio);
+          for (let i = 0; i < m; i++) { if (me.n === MAX) { me.buf.copyWithin(0, 4000); me.n -= 4000; } me.buf[me.n++] = x[Math.floor(i * ratio)]; }
+          me.total += m;
+        };
+        src.connect(sp); sp.connect(ac.destination); me.ac = ac;
+      } catch (e) { me.buf = null; }
+    }
+    async function liveTick() {
+      if (!live || live.busy || !mr || mr.state !== 'recording') return;
+      live.busy = true; const me = live;
+      try {
+        let pcm;
+        if (me.buf) { if (me.total === me.last) return; me.last = me.total; pcm = me.buf.slice(0, me.n); }
+        else { if (!me.chunks.length) return; pcm = await toPCM(new Blob(me.chunks, { type: me.mime })); const W = 16000 * 14; if (pcm.length > W) pcm = pcm.slice(pcm.length - W); }
+        if (pcm.length < 8000) return;
+        if (!me.ready) $('rcStatus').textContent = T.liveLoad;
+        const t0 = performance.now(); const out = await asr(pcm, p => { if (p.type === 'ready') { me.ready = true; $('rcStatus').textContent = ''; } });
+        if (window.RAFIQ_DEBUG) console.log('live asr', pcm.length / 16000, Math.round(performance.now() - t0), out.text);
+        me.ready = true; if ($('rcStatus').textContent === T.liveLoad) $('rcStatus').textContent = '';
+        if (live !== me) return;
+        applyLive(out.text); drawText();
+      } catch (e) {} finally { me.busy = false; }
+    }
+    const liveStop = () => { clearInterval(liveTimer); if (live && live.ac) live.ac.close().catch(() => {}); live = null; };
     const drawText = (marks) => {
+      if (!marks && live && mr && mr.state === 'recording') { drawLive(); return; }
       const hide = !showText || (finalRec && proctorOn && mr && mr.state === 'recording');
       $('rcShow').textContent = showText ? T.hideText : T.showText;
       $('rcShow').hidden = finalRec && proctorOn && !!(mr && mr.state === 'recording');
@@ -172,7 +255,7 @@
     if (proctorOn && window.RafiqProctor) proctor = window.RafiqProctor.create($('rcProctor'), rubric.proctor, lang, () => abortForLeave());
 
     function stopAll(discard) {
-      clearInterval(timer);
+      clearInterval(timer); liveStop();
       if (mr && mr.state === 'recording') { mr.discard = discard; mr.stop(); }
       if (stream) stream.getTracks().forEach(t => t.stop());
     }
@@ -202,7 +285,7 @@
       try { mr = new MediaRecorder(stream, { mimeType: want, audioBitsPerSecond: 32000 }); } catch (e) { mr = new MediaRecorder(stream, { mimeType: want }); }
       mr.ondataavailable = e => e.data.size && chunks.push(e.data);
       mr.onstop = async () => {
-        clearInterval(timer); stream.getTracks().forEach(t => t.stop());
+        clearInterval(timer); liveStop(); stream.getTracks().forEach(t => t.stop());
         if (proctor && finalRec) proctor.stopRecording();
         if (mr.discard) { resetBtns(); drawText(); return; }
         if (finalRec || !task) attempts++; else practiceCount++;
@@ -221,6 +304,8 @@
         $('rcCheck').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       mr.start(1000);
+      LW.forEach(w => { w.st = ''; w.said = ''; w.miss = 0; w.gap = 0; });
+      if (liveWanted()) { live = { chunks, mime: want }; liveCapture(live); clearInterval(liveTimer); liveTimer = setInterval(liveTick, 300); } else live = null;
       if (proctor && finalRec) proctor.startRecording();
       recBtn().textContent = T.stopRec; recBtn().classList.add('live');
       const other = finalRec ? $('rcPrac') : (task ? $('rcRec') : null); if (other) other.disabled = true;
