@@ -9,10 +9,11 @@
     en: { errTitle: 'This assignment link is not valid', eSurah: 'The surah number must be from 1 to 114.', eVerse: 'Verse numbers must be between 1 and {n} in this surah.',
       eOrder: 'The first verse cannot come after the last verse.', eMax: 'An assignment can have at most {m} verses; this one has {k}.', ask: 'Ask your teacher to send the assignment again.', title: 'Recitation assignment' }
   };
-  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  // results go to Klassi only; on a local test server also to this same origin (test-embed.html)
-  const ORIGINS = [C.KLASSI_ORIGIN].concat(isLocal ? [location.origin] : []);
   const inFrame = window.parent !== window;
+  // Results go to Klassi only (KLASSI_ORIGIN, never "*"). The one exception is a parent page from this same site,
+  // which can only be Rafiq's own test-embed.html (reading parent.location throws for any other site).
+  const sameSiteParent = (() => { try { return inFrame && window.parent.location.origin === location.origin; } catch (e) { return false; } })();
+  const ORIGINS = [C.KLASSI_ORIGIN].concat(sameSiteParent ? [location.origin] : []);
   function post(msg) {
     if (!inFrame) return;
     for (const o of ORIGINS) { try { window.parent.postMessage(msg, o); } catch (e) {} }

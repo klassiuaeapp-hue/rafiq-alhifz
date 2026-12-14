@@ -51,7 +51,8 @@ window.RafiqSync = (() => {
         if (t) {
           const wt = t[2]; let cur = -2;
           secs = await seg(g, T.src, t[0], t[1], ms => { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== cur) { cur = j; h.onWord && h.onWord(s, a, j); } });
-        } else secs = await file(g, C.url(s, a));
+        } else if (C.KM) secs = 0; // inside Klassi: never the everyayah file (one ayah of one reciter has no timing)
+        else secs = await file(g, C.url(s, a));
         if (g !== gen) return;
         h.onWord && h.onWord(s, a, -1);
         if (h.echo && secs > 0) { const ms = secs * 1000 * h.echo; h.onEcho && h.onEcho(ms); await sleep(g, ms); if (g !== gen) return; h.onEcho && h.onEcho(0); }

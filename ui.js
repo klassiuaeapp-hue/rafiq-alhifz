@@ -355,7 +355,7 @@
   function searchScreen(q0) {
     setTab(-1);
     view.innerHTML = `<h1>🔍 ${x('srch')}</h1><input type="search" id="sq" placeholder="${x('srchPh')}" dir="rtl" value="${esc(q0 || S.lastSearch || '')}">
-      <p class="note">${x('srchHint')}</p><div id="sres"></div><p class="note">${x('srchSrc')}</p>`;
+      <p class="note">${x('srchHint')}</p><div id="sres"></div><p class="note">${C.KM ? (P.lang === 'ar' ? 'نص المصحف: Tanzil · المختصر في التفسير: مركز تفسير (QuranEnc.com)' : 'Quran text: Tanzil · Al-Mukhtasar: Markaz Tafsir (QuranEnc.com)') : x('srchSrc')}</p>`;
     const box = $('#sres'); let res = null, shown = 0, seq = 0;
     const more = async () => {
       const part = res.hits.slice(shown, shown + 30); shown += part.length;
@@ -366,7 +366,7 @@
       box.insertAdjacentHTML('beforeend', html + (shown < res.hits.length ? `<button type="button" class="sr-more">${x('srchMore')}</button>` : ''));
       if (!P.tafsir) return;
       for (const s of [...new Set(part.map(h => h[0]))]) {
-        try { const T = await tafsir(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = T.m[a - 1]; }); } catch (e) {}
+        try { const T = await tafsir(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = (C.KM ? T.k : T.m)[a - 1] || ''; }); } catch (e) {}
       }
     };
     const run = async () => {
@@ -394,7 +394,7 @@
   // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
   async function ayahSheet(s, a) {
     const d = document.createElement('dialog'); d.className = 'sheet';
-    const tabs = [P.tafsir && ['tf', x('tafsir')], P.tafsir && ['mk', x('mukhtasar')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
+    const tabs = [P.tafsir && !C.KM && ['tf', x('tafsir')], P.tafsir && ['mk', x('mukhtasar')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
     d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
       <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
       ${P.lang === 'en' ? `${Q()[s - 1].v[a - 1][2] ? `<p class="sh-tr" dir="ltr">${esc(Q()[s - 1].v[a - 1][2])}</p>` : ''}<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>` : ''}
@@ -591,7 +591,7 @@
       </div>
       <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
-      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) · alquran.cloud (التفسير الميسر) · everyayah.com و mp3quran.net (التلاوات) · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
+      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) ${C.KM ? '· mp3quran.net (التلاوات)' : '· alquran.cloud (التفسير الميسر) · tanzil.net (النطق اللاتيني، لغير التجاري) · everyayah.com و mp3quran.net (التلاوات)'} · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
@@ -600,6 +600,7 @@
     $('#ics').onclick = downloadICS;
     $('#ntf').onclick = async () => { if (!('Notification' in window)) return C.toast('—'); const r = await Notification.requestPermission(); P.notify = r === 'granted'; save(); scheduleNotify(); settings(); };
     $('#dla').onclick = () => downloadAll($('#dla'));
+    window.RafiqMove && window.RafiqMove.mountSettings(view);
   }
   function downloadICS() {
     const [h, m] = (P.remindAt || '17:00').split(':'), d = today().replace(/-/g, '');

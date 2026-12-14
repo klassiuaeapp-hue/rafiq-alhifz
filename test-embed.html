@@ -20,6 +20,11 @@ button{font:inherit;padding:8px 14px;margin:4px 0}
 <div>
 <form id="cfg">
   <b>إعدادات الواجب (زي ما كلاسي هيبعتها)</b>
+  <label>عنوان رفيق <select name="base">
+    <option value="index.html">نفس الموقع اللي الصفحة دي عليه (افتح الصفحة دي من https://rafiq.klassi.school/test-embed.html عشان تجرّب الرابط الجديد)</option>
+    <option value="https://rafiq.klassi.school/">https://rafiq.klassi.school/ من هنا مباشرة (المتصفح هيرفض العرض لو الصفحة دي مش على klassi.school أو rafiq.klassi.school، ودي الحماية المطلوبة)</option>
+  </select></label>
+  <p id="where" style="font-size:13px;color:#555;margin:4px 0"></p>
   <label>السورة <input name="surah" value="112"></label>
   <label>من آية <input name="from" value="1"></label>
   <label>إلى آية <input name="to" value="4"></label>
@@ -40,7 +45,8 @@ button{font:inherit;padding:8px 14px;margin:4px 0}
 <section><b>الرسائل اللي جاية من رفيق الحفظ</b><pre id="log"></pre></section>
 </div>
 <script>
-// Works on a local server only (python3 -m http.server), because Rafiq sends to klassi.school or to its own localhost origin.
+// Works from Rafiq's own site (local server, or https://rafiq.klassi.school/test-embed.html): Rafiq sends to klassi.school,
+// and to a parent page only when that page is on Rafiq's own site.
 const f = document.getElementById('f'), log = document.getElementById('log'), cfg = document.getElementById('cfg');
 const b64url = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 let assignment = '';
@@ -55,13 +61,18 @@ cfg.onsubmit = e => {
   if (mode === 'task') q.set('assignment', assignment);
   if (d.get('reciter')) q.set('reciter', d.get('reciter'));
   if (rubric) q.set('rubric', b64url(rubric));
-  f.src = 'index.html?' + q;
+  f.src = d.get('base') + '?' + q;
   log.textContent = 'فتح: ' + f.src + '\n';
 };
 const cmdBox = document.getElementById('cmds');
-['play', 'pause', 'next', 'prev', 'repeat', 'hide_words', 'show_words', 'bogus'].forEach(c => {
+// every klassi-cmd command (unchanged), plus one unknown command that must be ignored
+const CMDS = ['play', 'pause', 'next', 'prev', 'repeat', 'hide_words', 'show_words', 'echo_on', 'echo_off', 'tajweed_on', 'tajweed_off', 'word_on', 'word_off',
+  'translation_on', 'translation_off', 'translit_on', 'translit_off', 'tafsir_on', 'tafsir_off', 'rules_on', 'rules_off', 'search_open', 'search_close', 'bogus'];
+const target = () => new URL(f.src, location.href).origin;
+document.getElementById('where').textContent = 'الصفحة دي على: ' + location.origin + ' — رفيق بيبعت النتائج لـ https://klassi.school بس، ولصفحة التجربة دي لأنها من نفس الموقع.';
+CMDS.forEach(c => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
-  b.onclick = () => { f.contentWindow.postMessage({ type: 'klassi-cmd', v: 1, cmd: c }, location.origin); log.textContent += `→ klassi-cmd ${c}\n`; };
+  b.onclick = () => { const m = { type: 'klassi-cmd', v: 1, cmd: c }; if (c === 'search_open') m.q = 'الرحمن'; f.contentWindow.postMessage(m, target()); log.textContent += `→ klassi-cmd ${c}\n`; };
   cmdBox.append(b, ' ');
 });
 document.querySelectorAll('[data-size]').forEach(b => b.onclick = () => {
@@ -75,7 +86,7 @@ addEventListener('message', e => {
   if (m.audio instanceof Blob) { const a = m.audio; m.audio = `<Blob ${a.type} ${a.size} bytes>`; const au = new Audio(URL.createObjectURL(a)); au.controls = true; log.after(au); }
   log.textContent += `\n[${new Date().toLocaleTimeString()}] من ${e.origin}\n${JSON.stringify(m, null, 2)}\n`;
   if (m.type === 'rafiq-result' && cfg.ack.checked) {
-    setTimeout(() => f.contentWindow.postMessage({ type: 'klassi-ack', assignment: m.assignment, ok: true }, location.origin), 500);
+    setTimeout(() => f.contentWindow.postMessage({ type: 'klassi-ack', assignment: m.assignment, ok: true }, e.origin), 500);
     log.textContent += '→ أرسلت klassi-ack\n';
   }
 });

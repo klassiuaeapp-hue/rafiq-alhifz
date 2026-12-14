@@ -77,7 +77,11 @@ const T = {
   }
 };
 const MATN_AUDIO = (window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.MATN_AUDIO) || null;
-const RECITERS = (window.RAFIQ_RECITERS || [{ key: 'husary_muallim', folder: 'Husary_Muallim_128kbps', ar: 'الحصري (المعلّم)', en: 'Al-Husary (teaching)' }]).map(r => [r.folder, r.ar, r.en, r.key]);
+// Inside Klassi only sources that allow commercial use are shown (config KLASSI_MODE, LICENSES.md): the reciters whose
+// recordings come from mp3quran.net (with real timing); the others play as the reciter named in their in_klassi.
+const KM = !!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.KLASSI_MODE);
+const RECITERS_ALL = window.RAFIQ_RECITERS || [{ key: 'husary_muallim', folder: 'Husary_Muallim_128kbps', ar: 'الحصري (المعلّم)', en: 'Al-Husary (teaching)' }];
+const RECITERS = RECITERS_ALL.filter(r => !KM || !r.in_klassi).map(r => [r.folder, r.ar, r.en, r.key]);
 
 // ---------- state ----------
 const KEY = 'rafiq.v1';
@@ -85,14 +89,18 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
 S.units ||= []; S.prefs ||= {}; S.log ||= {};
 const P = S.prefs;
+const STANDALONE_RECITER = P.reciter; // inside Klassi the reciter may be swapped; the standalone choice is saved unchanged
 P.lang ||= 'ar'; P.reciter ||= RECITERS[0][0]; P.rep ||= 3;
 { const l = new URLSearchParams(location.search).get('lang'); if (l === 'ar' || l === 'en') P.lang = l; }
 { // ?reciter=<key> from Klassi chooses the reciter (see reciters.json)
-  const rk = new URLSearchParams(location.search).get('reciter'); const r = rk && RECITERS.find(x => x[3] === rk);
-  if (r) P.reciter = r[0]; else if (!RECITERS.some(x => x[0] === P.reciter)) P.reciter = RECITERS[0][0];
+  let rk = new URLSearchParams(location.search).get('reciter');
+  if (KM) { const o = RECITERS_ALL.find(x => x.key === rk) || (!rk && RECITERS_ALL.find(x => x.folder === P.reciter)); if (o && o.in_klassi) rk = o.in_klassi; }
+  const r = rk && RECITERS.find(x => x[3] === rk);
+  if (r) P.reciter = r[0];
+  else if (!RECITERS.some(x => x[0] === P.reciter)) P.reciter = (KM && RECITERS.find(x => x[3] === window.RAFIQ_KLASSI_DEFAULT) || RECITERS[0])[0];
 }
 if (P.en === undefined) P.en = P.lang === 'en'; if (P.tr === undefined) P.tr = P.lang === 'en';
-const save = () => { if (/[?&]embed=1\b/.test(location.search)) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }; // nothing is stored in embed mode
+const save = () => { if (/[?&]embed=1\b/.test(location.search) || (window.RafiqMove && window.RafiqMove.locked)) return; try { localStorage.setItem(KEY, JSON.stringify(KM ? { ...S, prefs: { ...P, reciter: STANDALONE_RECITER || P.reciter } } : S)); } catch (e) {} }; // nothing is stored in embed mode
 
 let Q = null;
 const $ = s => document.querySelector(s);
@@ -110,7 +118,11 @@ const unitName = u => `${sname(u.s)} ${num(u.a)}–${num(u.b)}`;
 const audio = new Audio();
 let queue = [], onStep = null;
 const url = (s, a) => `https://everyayah.com/data/${P.reciter}/${String(s).padStart(3, '0')}${String(a).padStart(3, '0')}.mp3`;
-function playList(list, cb) { stopAudio(); queue = list.slice(); onStep = cb; nextAudio(); }
+function playList(list, cb) {
+  // inside Klassi: from the mp3quran.net recording by its real timing (never everyayah.com)
+  if (KM && window.RafiqSync) { stopAudio(); window.RafiqSync.play(list, { onAyah: cb || null }); return; }
+  stopAudio(); queue = list.slice(); onStep = cb; nextAudio();
+}
 function nextAudio() {
   if (!queue.length) { onStep && onStep(null); return; }
   const [s, a] = queue.shift();
@@ -217,14 +229,14 @@ function toolbar() {
     <label>${t('reciter')} <select id="rc">${RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
     <label>${t('repeat')} <select id="rp">${[1, 3, 5, 7, 10].map(n => `<option ${n == P.rep ? 'selected' : ''} value="${n}">${num(n)}×</option>`).join('')}</select></label>
     <label><input type="checkbox" id="ten" ${P.en ? 'checked' : ''}> ${t('showEn')}</label>
-    <label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>
+    ${KM ? '' : `<label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>`}
   </div>`;
 }
 function bindToolbar(redraw) {
   $('#rc').onchange = e => { P.reciter = e.target.value; save(); };
   $('#rp').onchange = e => { P.rep = +e.target.value; save(); };
   $('#ten').onchange = e => { P.en = e.target.checked; save(); redraw(); };
-  $('#ttr').onchange = e => { P.tr = e.target.checked; save(); redraw(); };
+  if ($('#ttr')) $('#ttr').onchange = e => { P.tr = e.target.checked; save(); redraw(); };
 }
 // English: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
 const enHTML = v => `${esc(v[1])}${v[3] ? `<small class="fn">${esc(v[3])}</small>` : ''}`;
@@ -444,28 +456,33 @@ async function recsPage() {
 // ---------- tafsir ----------
 async function showTafsir(s, a, box) {
   if (box.innerHTML) { box.innerHTML = ''; return; }
-  const k = `tf:${s}:${a}`;
+  const k = `${KM ? 'tk' : 'tf'}:${s}:${a}`;
   let txt = null;
   try { txt = localStorage.getItem(k); } catch (e) {}
   if (!txt) {
     try {
-      const r = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/ar.muyassar`);
-      const j = await r.json(); txt = j && j.data && j.data.text;
+      if (KM) { const r = await fetch(`data/tafsir/${String(s).padStart(3, '0')}.json`); const j = await r.json(); txt = j && j.k && j.k[a - 1]; } // al-Mukhtasar (QuranEnc)
+      else { const r = await fetch(`https://api.alquran.cloud/v1/ayah/${s}:${a}/ar.muyassar`); const j = await r.json(); txt = j && j.data && j.data.text; }
       if (txt) try { localStorage.setItem(k, txt); } catch (e) {}
     } catch (e) {}
   }
-  box.innerHTML = txt ? `<div class="tfbox"><b>${t('tafsirSrc')}</b><p dir="rtl">${esc(txt)}</p>${P.lang === 'en' ? `<p dir="ltr">${enHTML(Q[s - 1].v[a - 1])}</p>` : ''}</div>` : `<p class="note">${t('tafsirErr')}</p>`;
+  box.innerHTML = txt ? `<div class="tfbox"><b>${KM ? (P.lang === 'ar' ? 'المختصر في تفسير القرآن الكريم (مركز تفسير، QuranEnc.com)' : 'Al-Mukhtasar (Markaz Tafsir, QuranEnc.com)') : t('tafsirSrc')}</b><p dir="rtl">${esc(txt)}</p>${P.lang === 'en' ? `<p dir="ltr">${enHTML(Q[s - 1].v[a - 1])}</p>` : ''}</div>` : `<p class="note">${t('tafsirErr')}</p>`;
 }
 
 // ---------- offline audio download ----------
 async function downloadSurah(s, btn) {
   if (!('caches' in window)) return toast(t('audioErr'));
   const n = Q[s - 1].v.length; const c = await caches.open('rafiq-audio');
+  // with the service worker, it keeps the file (and counts it in the size limit); without it, keep it here
+  const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+  const keepFile = async u => { if (await c.match(u)) return true; const r = await fetch(u); if (!r.ok) return false; if (sw) await r.blob(); else await c.put(u, r); return true; };
   let ok = 0; btn.disabled = true;
-  for (let a = 1; a <= n; a++) {
+  if (KM && window.RafiqSync) { // inside Klassi: the whole-surah recording from mp3quran.net
+    btn.textContent = t('dlProg', { i: num(1), n: num(1) });
+    try { const T = await window.RafiqSync.timing(s); if (T && await keepFile(T.src)) ok = n; } catch (e) {}
+  } else for (let a = 1; a <= n; a++) {
     btn.textContent = t('dlProg', { i: num(a), n: num(n) });
-    const u = url(s, a);
-    try { if (!(await c.match(u))) { const r = await fetch(u); if (r.ok) await c.put(u, r); else continue; } ok++; } catch (e) {}
+    try { if (await keepFile(url(s, a))) ok++; } catch (e) {}
   }
   btn.disabled = false; btn.textContent = t('dlSurah');
   toast(ok ? t('dlDone', { n: num(ok) }) : t('audioErr'));
@@ -672,7 +689,7 @@ function loadEmbed() {
 }
 // what embed.js may use from the app
 // what ui.js (the new screens) may use from the core
-window.RafiqCore = { get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
+window.RafiqCore = { KM, get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
   loadRecite, loadScripts, enHTML, dueUnits, streak, logToday, addDays, dayStr, daysUntil, unitName, RECITERS, url, nextInt, grade, chooseRange, downloadSurah, wordsHTML, stopRec, route: () => route(), T };
 const API = { get Q() { return Q; }, P, t, esc, num, sname, playList, repeated, stopAudio, correct, toast, getMr: () => mr, setMr: m => { mr = m; }, stopRec, loadRecite, loadScripts, RECITERS };
 // ---------- letters and their qualities ----------
@@ -763,7 +780,8 @@ if (!EMBED && window.RafiqKlassi) RafiqKlassi.init(API);
 if (EMBED) { const l = QS.get('lang'); P.lang = l === 'en' ? 'en' : 'ar'; document.body.classList.add('embed'); loadEmbed(); }
 applyLang();
 
-fetch('quran.json').then(r => r.json()).then(d => { Q = d; route(); })
+// Inside Klassi the Latin transliteration (Tanzil, non-commercial only) is not shown: it is removed from the text here.
+fetch('quran.json').then(r => r.json()).then(d => { if (KM) d.forEach(q => q.v.forEach(v => { if (v[2]) v[2] = ''; })); Q = d; route(); })
   .catch(() => { view.innerHTML = '<p class="empty">تعذّر تحميل المصحف · Could not load the Quran text.</p>'; });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

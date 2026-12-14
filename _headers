@@ -1,6 +1,33 @@
-# Used by Cloudflare Pages / Netlify. GitHub Pages ignores this file.
+# Cloudflare Pages reads this file (GitHub Pages ignores it).
+# Embedding: only Klassi (and this site itself) may show Rafiq in a frame. X-Frame-Options is NOT used on purpose:
+# it cannot list other sites and would clash with frame-ancestors. Standalone use is not affected by these lines.
+# Microphone and camera: allowed for this site itself (self = standalone users) and for Klassi's frame.
 /*
-  Content-Security-Policy: frame-ancestors 'self' https://klassi.school
+  Content-Security-Policy: frame-ancestors 'self' https://klassi.school https://www.klassi.school
   Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school"), fullscreen=(self "https://klassi.school")
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
+
+# The speech and face engines (WebAssembly) and the face model: big files that change only with a new file name.
+# If you ever replace one of them, put it under a new name or folder so browsers fetch the new copy.
+/vendor/ort-wasm-simd-threaded.jsep.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/mediapipe/wasm/vision_wasm_internal.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/mediapipe/face_landmarker.task
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/ort-wasm-simd-threaded.jsep.mjs
+  Cache-Control: public, max-age=604800
+/vendor/transformers.min.js
+  Cache-Control: public, max-age=604800
+/vendor/mediapipe/vision_bundle.mjs
+  Cache-Control: public, max-age=604800
+/vendor/mediapipe/wasm/vision_wasm_internal.js
+  Cache-Control: public, max-age=604800
+
+# Built data (Mushaf pages, tafsir, word timing): a day in the browser, then checked again.
+/data/*
+  Cache-Control: public, max-age=86400

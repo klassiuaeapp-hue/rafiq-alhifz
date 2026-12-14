@@ -1,5 +1,5 @@
 // Speech recognition for Quran recitation, run inside the browser. The audio never leaves the device.
-// Default model: tarteel-ai/whisper-base-ar-quran converted for the web (Apache-2.0). Set MODEL_ID in config.js.
+// The model id comes from MODEL_ID in config.js only (sent with every message).
 import { pipeline, env } from './vendor/transformers.min.js';
 env.allowLocalModels = false;
 env.useBrowserCache = true; // the model is kept in the Cache API after the first download
@@ -19,7 +19,8 @@ async function load(model, dtype) {
 self.onmessage = async e => {
   const { id, audio, model, dtype } = e.data;
   try {
-    const run = await load(model || 'nael239/tasme3-whisper-base-ar-quran-web', dtype);
+    if (!model) throw new Error('MODEL_ID is missing in config.js');
+    const run = await load(model, dtype);
     self.postMessage({ type: 'ready' });
     // long recitations are cut into 30-second windows that overlap by 5 seconds
     const r = await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });

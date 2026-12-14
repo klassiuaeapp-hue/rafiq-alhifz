@@ -6,7 +6,8 @@
    "key": "husary_muallim",
    "ar": "الحصري (المصحف المعلّم)",
    "en": "Al-Husary (teaching)",
-   "folder": "Husary_Muallim_128kbps"
+   "folder": "Husary_Muallim_128kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "husary",
@@ -30,13 +31,15 @@
    "key": "minshawy_teacher",
    "ar": "المنشاوي (المعلّم)",
    "en": "Al-Minshawi (teaching)",
-   "folder": "Minshawy_Teacher_128kbps"
+   "folder": "Minshawy_Teacher_128kbps",
+   "in_klassi": "minshawy"
   },
   {
    "key": "minshawy_mujawwad",
    "ar": "المنشاوي (مجوّد)",
    "en": "Al-Minshawi (mujawwad)",
-   "folder": "Minshawy_Mujawwad_192kbps"
+   "folder": "Minshawy_Mujawwad_192kbps",
+   "in_klassi": "minshawy"
   },
   {
    "key": "abdulbasit",
@@ -66,7 +69,8 @@
    "key": "jibreel",
    "ar": "محمد جبريل",
    "en": "Muhammad Jibreel",
-   "folder": "Muhammad_Jibreel_128kbps"
+   "folder": "Muhammad_Jibreel_128kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "alafasy",
@@ -90,7 +94,8 @@
    "key": "muaiqly",
    "ar": "ماهر المعيقلي",
    "en": "Maher Al-Muaiqly",
-   "folder": "MaherAlMuaiqly128kbps"
+   "folder": "MaherAlMuaiqly128kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "ajamy",
@@ -132,7 +137,8 @@
    "key": "banna",
    "ar": "محمود علي البنا",
    "en": "Mahmoud Ali Al-Banna",
-   "folder": "mahmoud_ali_al_banna_32kbps"
+   "folder": "mahmoud_ali_al_banna_32kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "neana",
@@ -204,7 +210,8 @@
    "key": "yaser_salamah",
    "ar": "ياسر سلامة",
    "en": "Yaser Salamah",
-   "folder": "Yaser_Salamah_128kbps"
+   "folder": "Yaser_Salamah_128kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "matroud",
@@ -222,13 +229,15 @@
    "key": "aziz_alili",
    "ar": "عزيز عليلي",
    "en": "Aziz Alili",
-   "folder": "aziz_alili_128kbps"
+   "folder": "aziz_alili_128kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "ayman_suwaid",
    "ar": "أيمن سويد",
    "en": "Ayman Suwaid",
-   "folder": "Ayman_Sowaid_64kbps"
+   "folder": "Ayman_Sowaid_64kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "ibrahim_akhdar",
@@ -258,13 +267,16 @@
    "key": "karim_mansoori",
    "ar": "كريم منصوري",
    "en": "Karim Mansoori",
-   "folder": "Karim_Mansoori_40kbps"
+   "folder": "Karim_Mansoori_40kbps",
+   "in_klassi": "husary"
   },
   {
    "key": "parhizgar",
    "ar": "شهريار پرهيزگار",
    "en": "Shahriar Parhizgar",
-   "folder": "Parhizgar_48kbps"
+   "folder": "Parhizgar_48kbps",
+   "in_klassi": "husary"
   }
- ]
+ ],
+ "klassi_default": "husary"
 }

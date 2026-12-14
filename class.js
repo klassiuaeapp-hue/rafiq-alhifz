@@ -23,7 +23,9 @@
   let QREF = null;
   const ayahWords = async (s, a) => (QREF[s - 1].v[a - 1][0] || '').split(/\s+/).filter(Boolean).map((t, k) => [0, s, a, k + 1, t]);
   // Word-by-word audio stays off until there is permission to use it (config WORD_AUDIO).
-  const WORD_AUDIO = !!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO);
+  // Class mode is always inside Klassi: only sources that allow commercial use (config KLASSI_MODE, LICENSES.md).
+  const KM = !!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.KLASSI_MODE);
+  const WORD_AUDIO = !KM && !!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO);
   const plain = h => { const t = document.createElement('span'); t.innerHTML = h; return t.textContent; };
   // cpfair tajweed classes in data/pages, with the same colors as the mushaf (ui.css), and the rubric rules that each one shows
   const TJ = [['madda_necessary', 'مد لازم', 'Necessary madd', ['madd_lazim']], ['madda_obligatory_mottasel', 'مد واجب متصل', 'Connected madd', ['madd_muttasil']],
@@ -286,7 +288,8 @@
         if (au.readyState >= 1) go(); else { au.onloadedmetadata = () => { au.onloadedmetadata = null; if (g === gen) go(); }; au.load(); }
         return;
       }
-      // no timing: the ayah file of everyayah (whole ayah lit) or a licensed word file
+      // no timing: the ayah file of everyayah (whole ayah lit) or a licensed word file; inside Klassi never everyayah
+      if (KM && step.word == null) { draw(); return done(); }
       au.onended = done;
       au.src = step.word != null ? wordAudio(st.s, st.i, step.word + 1) : ayahAudio(st.s, st.i);
       au.playbackRate = st.speed; au.preservesPitch = true;
@@ -348,9 +351,10 @@
           const t = await tafsirOf(s);
           const g = (t.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
           const ar = st.tafLang !== 'en', en = st.tafLang !== 'ar', v = R.Q[s - 1].v[a - 1] || [];
-          b.innerHTML = (ar ? `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p>${t.k ? `<h4>${T.mukhtasar}</h4><p class="ks-tf">${esc(t.k[a - 1] || '')}</p>` : ''}<h4>${T.meanings}</h4>
+          // inside Klassi: al-Mukhtasar (QuranEnc) only; al-Muyassar's commercial terms are not clear yet
+          b.innerHTML = (ar ? `${KM ? '' : `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p>`}${t.k ? `<h4>${T.mukhtasar}</h4><p class="ks-tf">${esc(t.k[a - 1] || '')}</p>` : ''}<h4>${T.meanings}</h4>
             ${g.length ? `<dl class="ks-mn">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl>` : `<p class="kl-small">${T.noMeanings}</p>`}
-            <p class="kl-small">${T.tafSrc}</p>` : '') +
+            <p class="kl-small">${KM ? T.tafSrc.replace(/^[^·]*· /, '') : T.tafSrc}</p>` : '') +
             (en && v[1] ? `<div class="ks-en" dir="ltr" lang="en"><h4>${T.enNotes}</h4><p class="ks-tf">${esc(v[1])}</p>${v[3] ? `<p class="ks-fn">${esc(v[3])}</p>` : ''}<p class="kl-small">Rowwad Translation Center · QuranEnc.com v1.0.22</p></div>` : '');
         } catch (e) { b.innerHTML = `<p class="kl-note">${T.netErr}</p>`; }
         return;
@@ -398,7 +402,7 @@
         + (side.shown < r.hits.length ? `<button type="button" class="ks-more">${T.more}</button>` : ''));
       if (!hasTafsir) return;
       for (const s of [...new Set(part.map(h => h[0]))]) {
-        try { const t = await tafsirOf(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = t.m[a - 1]; }); } catch (e) {}
+        try { const t = await tafsirOf(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = (KM ? t.k : t.m)[a - 1] || ''; }); } catch (e) {}
       }
     }
     $('ksX').onclick = closeSide;

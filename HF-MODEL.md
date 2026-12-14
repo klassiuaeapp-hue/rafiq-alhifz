@@ -1,40 +1,51 @@
-# نسخ موديل التصحيح على حسابك في Hugging Face
+# نقل موديل التصحيح لحسابك على Hugging Face (خطوة خطوة)
+
+الموديل هو اللي بيسمع التلاوة ويصحّحها جوه المتصفح. حالياً بيتحمّل من حساب شخص تاني (`nael239`). لو الحساب ده اتقفل أو اتغيّر، التصحيح يقف. عشان كده بننقله لحسابك.
+اسم الموديل مكتوب في مكان واحد بس: `MODEL_ID` في `config.js`.
 
 ## الترخيص بالظبط
-- الموديل الأصلي: `tarteel-ai/whisper-base-ar-quran`. ترخيصه **Apache License 2.0**، ومبني على OpenAI Whisper base (ترخيصه MIT).
-- نسخة الويب اللي التطبيق بيستخدمها: `nael239/tasme3-whisper-base-ar-quran-web`. ترخيصها **Apache License 2.0**، وهي نفس أوزان Tarteel بعد الضغط (quantization) لتشغيلها في المتصفح، من غير أي تغيير تاني.
-- يعني نسختك على حسابك هتكون **Apache-2.0**. الشروط: تحتفظ بملف الترخيص، وتذكر إن الأصل من Tarteel AI وإن نسخة الويب من nael239، وتكتب إن الملفات اتنقلت من غير تعديل (أو تكتب التعديل لو عدّلت). الاستخدام التجاري مسموح.
+- الأصل: `tarteel-ai/whisper-base-ar-quran`، ترخيصه **Apache-2.0**، ومبني على OpenAI Whisper base (MIT).
+- نسخة الويب: `nael239/tasme3-whisper-base-ar-quran-web`، ترخيصها **Apache-2.0** (نفس الأوزان بعد الضغط عشان تشتغل في المتصفح).
+- نسختك هتكون **Apache-2.0**، والاستخدام التجاري مسموح (يعني جوه كلاسي كمان). الشروط: تسيب ملف الترخيص، وتذكر إن الأصل من Tarteel AI ونسخة الويب من nael239، وتكتب إنك نقلتها من غير تعديل.
 
-## الخطوات (مرة واحدة على جهازك)
-1. اعمل حساب على https://huggingface.co وخد توكن بصلاحية Write من Settings → Access Tokens.
-2. ثبّت الأداة وسجّل دخول:
+## الخطوات (مرة واحدة، حوالي 15 دقيقة)
+1. **الحساب:** ادخل https://huggingface.co واعمل حساب (أو حساب منظمة باسم كلاسي من New → Organization، والأفضل كده عشان ما يبقاش مربوط بشخص).
+2. **التوكن:** Settings ← Access Tokens ← Create new token ← النوع **Write** ← انسخه.
+3. **الأداة على كمبيوترك:** لازم يكون عندك Python (من https://www.python.org لو مش موجود). افتح Terminal (ماك) أو PowerShell (ويندوز) واكتب:
    ```
    pip install -U huggingface_hub
    hf auth login
    ```
-3. نزّل النسخة الحالية:
+   والصق التوكن لما يطلبه.
+4. **نزّل النسخة الحالية:**
    ```
    hf download nael239/tasme3-whisper-base-ar-quran-web --local-dir rafiq-asr
    ```
-4. افتح `rafiq-asr/README.md` وتأكد إن أوله فيه:
+   (حوالي 135 ميجا. الملفات المهمة: `config.json` و`generation_config.json` و`preprocessor_config.json` وملفات `tokenizer` و`vocab.json` و`merges.txt` و`onnx/encoder_model_quantized.onnx` و`onnx/decoder_model_merged_quantized.onnx`.)
+5. **الترخيص وبطاقة الموديل:** افتح `rafiq-asr/README.md` وخلّي أوله كده:
    ```
    ---
    license: apache-2.0
    base_model: tarteel-ai/whisper-base-ar-quran
    ---
    ```
-   وضيف تحتها سطر: «نسخة من nael239/tasme3-whisper-base-ar-quran-web بدون تعديل، والأصل من Tarteel AI (Apache-2.0)».
-   ولو مفيش ملف LICENSE في الفولدر، حط نص Apache-2.0 من https://www.apache.org/licenses/LICENSE-2.0.txt في ملف اسمه `LICENSE`.
-5. ارفعها على حسابك (بدّل `USERNAME` باسم حسابك):
+   وتحتها سطر: «نسخة من nael239/tasme3-whisper-base-ar-quran-web بدون تعديل، والأصل من Tarteel AI (Apache-2.0)».
+   ولو مفيش ملف `LICENSE` في الفولدر، حط فيه نص Apache-2.0 من https://www.apache.org/licenses/LICENSE-2.0.txt.
+6. **ارفعها على حسابك** (بدّل `USERNAME` باسم حسابك أو المنظمة):
    ```
    hf repo create USERNAME/rafiq-asr --repo-type model
-   hf upload USERNAME/rafiq-asr rafiq-asr .
+   hf upload USERNAME/rafiq-asr rafiq-asr . --exclude "engine/*" --exclude ".cache/*"
    ```
-   خلّي الريبو **Public** عشان المتصفح يقدر ينزّله من غير توكن.
-6. في `config.js` غيّر:
+   الريبو لازم يبقى **Public** عشان المتصفح ينزّله من غير توكن. (فولدر `engine/` مش محتاجينه، رفيق بيجيب محرّك التشغيل من `vendor/` بتاعه.)
+7. **اتأكد إنه شغال:** افتح في المتصفح `https://huggingface.co/USERNAME/rafiq-asr/resolve/main/config.json`. لازم يفتح ملف من غير ما يطلب تسجيل دخول.
+8. **غيّر سطرين في `config.js` بس:**
    ```
    MODEL_ID: 'USERNAME/rafiq-asr',
    ENGINE: 'rafiq-asr-whisper-base-q8-2',
    ```
-   تغيير `ENGINE` بيخلّي Klassi يعرف إن التصحيح بقى من نسخة جديدة.
-7. جرّب: افتح التطبيق → صحّح تلاوتك → سجّل آية. أول مرة هينزّل الموديل من حسابك.
+   تغيير `ENGINE` بيعرّف كلاسي إن التصحيح بقى من نسخة جديدة (القيمة بتتبعت مع كل نتيجة).
+9. **جرّب:** ابعتلي التعديل أو ارفعه، وبعد النشر افتح رفيق ← «صحّح تلاوتك» ← سجّل آية. أول مرة كل مستخدم هينزّل الموديل من حسابك (حوالي 103 ميجا) ويتخزن عنده.
+
+## ملاحظات
+- ما تمسحش نسخة `nael239` من حساباتك المفضّلة ولا تعتمد عليها بعد كده؛ بعد الخطوة 8 رفيق مش هيكلّمها خالص.
+- لو حبيت تجرّب موديل تاني بعدين: ارفعه بنفس الطريقة وغيّر `MODEL_ID` و`ENGINE` بس.

@@ -26,7 +26,8 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 ## ملفات التسميع والربط · Recite & Klassi files
 | الملف | الوظيفة |
 |---|---|
-| `config.js` | كل الإعدادات: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID`، `MODEL_DTYPE`، حدود الوقت والآيات، `MOCK` |
+| `config.js` | كل الإعدادات في مكان واحد: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID` (موديل التصحيح، مكانه هنا بس)، `MODEL_DTYPE`، `NEW_HOME` و`OLD_ORIGINS` (النقل)، `AUDIO_CACHE_MB`، `KLASSI_MODE` (المصادر التجارية بس جوه كلاسي)، حدود الوقت والآيات، `MOCK` |
+| `move.js` | شريط «رفيق اتنقل» على النسخة القديمة، «نقل بياناتي» (خطوة واحدة أو ملف)، و«احفظ بياناتي / استيراد بياناتي» في الإعدادات |
 | `hifz.js` | مقارنة ما سُمع بالنص وحساب درجة الحفظ |
 | `tajweed.js` | قائمة الأحكام، تحديد أماكنها، قراءة الـ rubric، حساب الدرجة |
 | `recite.js` + `recite.css` | شاشة التسميع: استماع، تسجيل (٥ دقائق كحد أقصى)، تصحيح، إعادة، إرسال |
@@ -34,9 +35,9 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 | `embed.js` | وضع الدمج داخل كلاسي (يُحمّل فقط مع `embed=1`) |
 | `proctor.js` | التسميع المراقَب بالكاميرا (يُحمّل فقط لو المعلم فعّله) |
 | `klassi.js` | ربط الحساب `#klassi=` و«واجباتي من المعلم» وطابور الإرسال بدون نت |
-| `test-embed.html` | صفحة تجربة تحاكي كلاسي (على سيرفر محلي فقط) |
-| `tests/` | اختبارات `node tests/hifz.test.js` و `node tests/tajweed.test.js` |
-| `_headers` | هيدرز الأمان (تعمل على Cloudflare Pages أو Netlify، لا تعمل على GitHub Pages) |
+| `test-embed.html` | صفحة تجربة تحاكي كلاسي: افتحها من نفس موقع رفيق (محلياً، أو https://rafiq.klassi.school/test-embed.html) |
+| `tests/` | `node tests/hifz.test.js` و`node tests/tajweed.test.js`، و`node tests/browser.test.js` (رفيق لوحده ما بيكلّمش KLASSI_URL ولا supabase.co، المصادر جوه كلاسي، postMessage، النقل والاستيراد)، و`node tests/sw.test.js` (كاش الصوت من غير نت؛ محتاج إنترنت) |
+| `_headers` | هيدرز الأمان والكاش على Cloudflare Pages (GitHub Pages بيتجاهلها) |
 
 ## الدمج في كلاسي · Embed mode
 **الأوضاع (`mode`):** `task` (الافتراضي لو فيه assignment) واجب متقيّم: الطالب يتمرّن براحته بزرار «تمرّن» وده مش بيتبعت، وبعدين «التسميع النهائي» هو اللي بيتقيّم ويتبعت (`attempts` عدد النهائي، `practice_count` عدد التمرين). `practice` (الافتراضي من غير assignment): بيفتح التطبيق الكامل من غير أي إرسال. `class`: عرض الحصة على السبورة (`class.js`): مفيش تسجيل ولا كاميرا، بيبعت `{type:'rafiq-ready',v:1,mode:'class'}` بس، وبيقبل `{type:'klassi-cmd',v:1,cmd:'play|pause|next|prev|repeat|hide_words|show_words'}` من klassi.school بس. بيوقف الصوت لما الإطار يتخفى ويكمل لما يرجع.
@@ -45,7 +46,7 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 **أخطاء التطبيق المربوط:** 401/42501 الربط انتهى؛ رفض الرفع 403/RLS «التسجيل غير مفعّل أو المساحة ممتلئة» (من غير إعادة)؛ `rate_limit`؛ `wrong_ayahs`/`bad_task`؛ غير كده يتحفظ في الطابور ويتعاد.
 
 ```
-https://klassiuaeapp-hue.github.io/rafiq-alhifz/?embed=1&surah=112&from=1&to=4&assignment=ID&lang=ar&rubric=<base64url JSON>
+https://rafiq.klassi.school/?embed=1&surah=112&from=1&to=4&assignment=ID&lang=ar&rubric=<base64url JSON>
 ```
 - الـ iframe: `allow="camera; microphone; autoplay; fullscreen"` (الكاميرا مطلوبة فقط للتسميع المراقَب).
 - التحقق: السورة ١–١١٤، الآيات داخل السورة، من ≤ إلى، ٤٠ آية كحد أقصى، وإلا تظهر رسالة خطأ واضحة.
@@ -92,7 +93,7 @@ integrity: { on, camera, tracking, face_pct, away_count, away_sec_total, multi_f
 **ما لا تكشفه المراقبة:** موبايل تاني أو ورقة خارج الكادر مع ثبات الرأس، شخص يلقّن بصوت واطي، سماعة أذن، تسجيل جاهز يُشغَّل بجانب الميكروفون. هي تقلل الغش ولا تمنعه، والقرار للمعلم.
 
 ## ربط الحساب · Klassi account link
-كلاسي يفتح: `https://klassiuaeapp-hue.github.io/rafiq-alhifz/#klassi=<token>` ، فيُحفظ الرمز في `localStorage["rafiq-klassi"]` ويُمسح من شريط العنوان. تظهر في الرئيسية «📚 واجباتي من المعلم» مع «✓ مربوط بكلاسي» و«فك الربط».
+كلاسي يفتح: `https://rafiq.klassi.school/#klassi=<token>` ، فيُحفظ الرمز في `localStorage["rafiq-klassi"]` ويُمسح من شريط العنوان. تظهر في الرئيسية «📚 واجباتي من المعلم» مع «✓ مربوط بكلاسي» و«فك الربط».
 - `POST {KLASSI_URL}/rest/v1/rpc/rafiq_tasks` بـ `{"p_token"}` → `[{id,surah,from,to,title,due,teacher,status,score,out_of,rubric}]`.
 - الإرسال: رفع الصوت إلى `storage/v1/object/recs/<token>/<time>-<rand>.<webm|m4a>` ثم `rpc/rafiq_submit` بـ `{p_token,p_task_id,p_path,p_mime,p_seconds,p_auto}`. لو فشل يُحفظ في IndexedDB ويُعاد تلقائياً عند رجوع النت.
 - 401/404 → «الربط انتهى…». الرمز لا يُستخدم أبداً في وضع الدمج ولا يُرسل لغير `KLASSI_URL`.
@@ -108,17 +109,15 @@ integrity: { on, camera, tracking, face_pct, away_count, away_sec_total, multi_f
 | base q4 | ~٦٠–٧٠ ميجا | أقل من q8 غالباً | غير متوفر جاهزاً في هذا المستودع، ولم يُجرَّب |
 | base fp32 | ~٢٩٠ ميجا | الأعلى قليلاً | ثقيل على الموبايل |
 
-**نقل النموذج لحسابك على Hugging Face** (حتى لا يعتمد على حساب شخص آخر):
-1. اعمل حساب على huggingface.co ثم New → Model، مثلاً `klassi/rafiq-asr` (Public).
-2. على كمبيوترك: `pip install -U huggingface_hub` ثم `hf auth login`.
-3. `hf download nael239/tasme3-whisper-base-ar-quran-web --local-dir rafiq-asr`
-4. `hf upload klassi/rafiq-asr rafiq-asr .`
-5. غيّر في `config.js`: `MODEL_ID: 'klassi/rafiq-asr'` (ولو غيّرت النموذج غيّر `ENGINE` كمان عشان كلاسي يعرف إن النتائج من نموذج مختلف).
+**نقل النموذج لحسابك على Hugging Face:** الخطوات كاملة في `HF-MODEL.md`. `MODEL_ID` مكتوب في `config.js` بس، فبتغيّره في مكان واحد.
 
 ## الأمان والهيدرز · Headers
-GitHub Pages **لا يسمح بإضافة هيدرز**، فلا يمكن منع مواقع أخرى من تضمين الصفحة. لو احتجت ذلك انقل الاستضافة لـ Cloudflare Pages (مجاني) وسيُطبّق ملف `_headers` الموجود:
-`Content-Security-Policy: frame-ancestors 'self' https://klassi.school` و `Permissions-Policy` للميكروفون والكاميرا و `Referrer-Policy: no-referrer`.
-بدون ذلك الحماية الأساسية موجودة في الكود: النتائج لا تُرسل إلا لـ klassi.school.
+العنوان الأساسي: **https://rafiq.klassi.school** على Cloudflare Pages، وملف `_headers` بيتطبّق هناك:
+- `Content-Security-Policy: frame-ancestors 'self' https://klassi.school https://www.klassi.school` (من غير X-Frame-Options عشان ما يتعارضش). ده بيأثر على العرض جوه مواقع تانية بس؛ فتح رفيق لوحده مش بيتأثر.
+- `Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school")`: المايك والكاميرا شغالين لرفيق لوحده (self) وجوه كلاسي.
+- ملفات `.wasm` بـ `Content-Type: application/wasm`، والملفات التقيلة (wasm وموديل الوش) كاش سنة. لو اتغيّر واحد منهم، اديله اسم أو فولدر جديد.
+- كل الروابط في الكود نسبية، فالموقع شغال على العنوانين في نفس الوقت. النسخة القديمة (GitHub Pages) بتفضل شغالة وبتعرض شريط النقل لمستخدمي رفيق لوحده بس (مش جوه كلاسي). مفيش أي بيانات بتتمسح منها.
+- النتائج والرسائل بتتبعت لـ `https://klassi.school` بس (مش `*`)، والاستثناء الوحيد صفحة أب من نفس موقع رفيق (`test-embed.html`).
 
 ## ما لم يُختبر بعد · Not tested yet (بصراحة)
 - دقة التعرف على **أصوات الأطفال** وفي فصل فيه دوشة (اتجرب بصوت قارئ بالغ وميكروفون وهمي فقط).
@@ -126,6 +125,7 @@ GitHub Pages **لا يسمح بإضافة هيدرز**، فلا يمكن منع 
 - Safari على آيفون وWebView داخل تطبيقات الموبايل (التسجيل، الكاميرا، ملء الشاشة، حجم الذاكرة مع نموذج ١٠٣ ميجا).
 - تتبع الوجه بوجه حقيقي: اتجرب بكاميرا وهمية بدون وجه فقط (اكتشف غياب الوجه صح). زوايا النظر والعين تحتاج تجربة وضبط.
 - توقيت الكلمات `t` تقريبي.
+- كاش الصوت من غير نت اتجرّب على Chromium (طلبات Range بترجع 206 حقيقي من الكاش)؛ Safari نفسه لسه ما اتجرّبش على جهاز حقيقي.
 - `rafiq_tasks` و`rafiq_submit` اتجربوا على سيرفر وهمي يحاكي Supabase، مش على كلاسي الحقيقي.
 
 ## التشغيل محلياً · Run locally
