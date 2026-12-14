@@ -15,7 +15,7 @@
   const sameSiteParent = (() => { try { return inFrame && window.parent.location.origin === location.origin; } catch (e) { return false; } })();
   const ORIGINS = [C.KLASSI_ORIGIN].concat(sameSiteParent ? [location.origin] : []);
   function post(msg) {
-    if (!inFrame) return;
+    if (!inFrame || C.MOVED) return; // on the old address nothing is sent: the page is going to the new one
     for (const o of ORIGINS) { try { window.parent.postMessage(msg, o); } catch (e) {} }
   }
   const int = v => (/^\d{1,4}$/.test(v || '') ? +v : NaN);

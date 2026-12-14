@@ -45,7 +45,7 @@
 
   // Read #klassi=<token> before the router runs, then remove it from the address bar and history.
   function init(api) {
-    if (EMBED) return;
+    if (EMBED || C.MOVED) return; // on the old address: no call to Klassi (the page is going to the new one)
     R = api;
     const m = location.hash.match(/^#klassi=([A-Za-z0-9._~-]{8,400})$/);
     if (m) {
@@ -56,6 +56,7 @@
   }
 
   async function rpc(name, body) {
+    if (C.MOVED) throw new Error('moved');
     const r = await fetch(`${C.KLASSI_URL}/rest/v1/rpc/${name}`, { method: 'POST', headers: headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) });
     if (!r.ok) { const e = classify(r.status, await errBody(r), false); throw e || new Error('http ' + r.status); }
     const txt = await r.text();
@@ -148,6 +149,7 @@
     return r;
   }
   async function upload(path, blob, mime) {
+    if (C.MOVED) throw new Error('moved');
     const r = await fetch(`${C.KLASSI_URL}/storage/v1/object/recs/${path}`, {
       method: 'POST', headers: headers({ 'Content-Type': mime, 'x-upsert': 'false' }), body: blob
     });

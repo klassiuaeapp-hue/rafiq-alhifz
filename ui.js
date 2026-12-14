@@ -600,7 +600,6 @@
     $('#ics').onclick = downloadICS;
     $('#ntf').onclick = async () => { if (!('Notification' in window)) return C.toast('—'); const r = await Notification.requestPermission(); P.notify = r === 'granted'; save(); scheduleNotify(); settings(); };
     $('#dla').onclick = () => downloadAll($('#dla'));
-    window.RafiqMove && window.RafiqMove.mountSettings(view);
   }
   function downloadICS() {
     const [h, m] = (P.remindAt || '17:00').split(':'), d = today().replace(/-/g, '');

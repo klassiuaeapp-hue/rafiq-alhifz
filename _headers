@@ -28,6 +28,10 @@
 /vendor/mediapipe/wasm/vision_wasm_internal.js
   Cache-Control: public, max-age=604800
 
+# The list of reciters: Klassi reads it from its own pages.
+/reciters.json
+  Access-Control-Allow-Origin: *
+
 # Built data (Mushaf pages, tafsir, word timing): a day in the browser, then checked again.
 /data/*
   Cache-Control: public, max-age=86400

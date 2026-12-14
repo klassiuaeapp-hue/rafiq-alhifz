@@ -100,7 +100,7 @@ P.lang ||= 'ar'; P.reciter ||= RECITERS[0][0]; P.rep ||= 3;
   else if (!RECITERS.some(x => x[0] === P.reciter)) P.reciter = (KM && RECITERS.find(x => x[3] === window.RAFIQ_KLASSI_DEFAULT) || RECITERS[0])[0];
 }
 if (P.en === undefined) P.en = P.lang === 'en'; if (P.tr === undefined) P.tr = P.lang === 'en';
-const save = () => { if (/[?&]embed=1\b/.test(location.search) || (window.RafiqMove && window.RafiqMove.locked)) return; try { localStorage.setItem(KEY, JSON.stringify(KM ? { ...S, prefs: { ...P, reciter: STANDALONE_RECITER || P.reciter } } : S)); } catch (e) {} }; // nothing is stored in embed mode
+const save = () => { if (/[?&]embed=1\b/.test(location.search)) return; try { localStorage.setItem(KEY, JSON.stringify(KM ? { ...S, prefs: { ...P, reciter: STANDALONE_RECITER || P.reciter } } : S)); } catch (e) {} }; // nothing is stored in embed mode
 
 let Q = null;
 const $ = s => document.querySelector(s);

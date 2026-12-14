@@ -23,9 +23,9 @@ window.RAFIQ_CONFIG = {
   // ({poem} = tuhfah or jazariyyah, {n} = 001, 002 …). Leave null until the recording is ready and allowed.
   MATN_AUDIO: null,
 
-  // The new home of the app. The old copy (on the hosts below) shows a "moved" bar and helps the user move their data.
+  // The app's home. A page opened on an old address (OLD_ORIGINS) goes straight here, with the same ?… and #…,
+  // and from there sends nothing to Klassi and never calls KLASSI_URL.
   NEW_HOME: 'https://rafiq.klassi.school/',
-  // Old copies of the app. Only used to show the bar there and to accept "move my data" from there; never as a link.
   OLD_ORIGINS: ['https://klassiuaeapp-hue.github.io'],
 
   // Recitations kept for offline listening (everyayah.com, cdn.mp3quran.net). The oldest-used files are removed above this.
@@ -43,3 +43,11 @@ window.RAFIQ_CONFIG = {
   // MOCK=1 (here, or ?mock=1 in the address) shows two sample assignments and does not call Klassi.
   MOCK: /[?&]mock=1\b/.test(location.search)
 };
+
+// Old address: go to the new one at once (same ?… and #…). Nothing else runs there: see MOVED in embed.js and klassi.js.
+(() => {
+  const C = window.RAFIQ_CONFIG;
+  if (!C.OLD_ORIGINS.includes(location.origin)) return;
+  C.MOVED = true;
+  location.replace(C.NEW_HOME.replace(/\/$/, '') + '/' + location.search + location.hash);
+})();

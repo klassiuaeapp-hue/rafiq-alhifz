@@ -26,8 +26,7 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 ## ملفات التسميع والربط · Recite & Klassi files
 | الملف | الوظيفة |
 |---|---|
-| `config.js` | كل الإعدادات في مكان واحد: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID` (موديل التصحيح، مكانه هنا بس)، `MODEL_DTYPE`، `NEW_HOME` و`OLD_ORIGINS` (النقل)، `AUDIO_CACHE_MB`، `KLASSI_MODE` (المصادر التجارية بس جوه كلاسي)، حدود الوقت والآيات، `MOCK` |
-| `move.js` | شريط «رفيق اتنقل» على النسخة القديمة، «نقل بياناتي» (خطوة واحدة أو ملف)، و«احفظ بياناتي / استيراد بياناتي» في الإعدادات |
+| `config.js` | كل الإعدادات في مكان واحد: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID` (موديل التصحيح، مكانه هنا بس)، `MODEL_DTYPE`، `NEW_HOME` و`OLD_ORIGINS` (العنوان القديم بيحوّل للجديد)، `AUDIO_CACHE_MB`، `KLASSI_MODE` (المصادر التجارية بس جوه كلاسي)، حدود الوقت والآيات، `MOCK` |
 | `hifz.js` | مقارنة ما سُمع بالنص وحساب درجة الحفظ |
 | `tajweed.js` | قائمة الأحكام، تحديد أماكنها، قراءة الـ rubric، حساب الدرجة |
 | `recite.js` + `recite.css` | شاشة التسميع: استماع، تسجيل (٥ دقائق كحد أقصى)، تصحيح، إعادة، إرسال |
@@ -36,7 +35,7 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 | `proctor.js` | التسميع المراقَب بالكاميرا (يُحمّل فقط لو المعلم فعّله) |
 | `klassi.js` | ربط الحساب `#klassi=` و«واجباتي من المعلم» وطابور الإرسال بدون نت |
 | `test-embed.html` | صفحة تجربة تحاكي كلاسي: افتحها من نفس موقع رفيق (محلياً، أو https://rafiq.klassi.school/test-embed.html) |
-| `tests/` | `node tests/hifz.test.js` و`node tests/tajweed.test.js`، و`node tests/browser.test.js` (رفيق لوحده ما بيكلّمش KLASSI_URL ولا supabase.co، المصادر جوه كلاسي، postMessage، النقل والاستيراد)، و`node tests/sw.test.js` (كاش الصوت من غير نت؛ محتاج إنترنت) |
+| `tests/` | `node tests/hifz.test.js` و`node tests/tajweed.test.js`، و`node tests/browser.test.js` (رفيق لوحده ما بيكلّمش KLASSI_URL ولا supabase.co، المصادر جوه كلاسي، postMessage، تحويل العنوان القديم)، و`node tests/sw.test.js` (كاش الصوت من غير نت؛ محتاج إنترنت) |
 | `_headers` | هيدرز الأمان والكاش على Cloudflare Pages (GitHub Pages بيتجاهلها) |
 
 ## الدمج في كلاسي · Embed mode
@@ -116,7 +115,8 @@ integrity: { on, camera, tracking, face_pct, away_count, away_sec_total, multi_f
 - `Content-Security-Policy: frame-ancestors 'self' https://klassi.school https://www.klassi.school` (من غير X-Frame-Options عشان ما يتعارضش). ده بيأثر على العرض جوه مواقع تانية بس؛ فتح رفيق لوحده مش بيتأثر.
 - `Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school")`: المايك والكاميرا شغالين لرفيق لوحده (self) وجوه كلاسي.
 - ملفات `.wasm` بـ `Content-Type: application/wasm`، والملفات التقيلة (wasm وموديل الوش) كاش سنة. لو اتغيّر واحد منهم، اديله اسم أو فولدر جديد.
-- كل الروابط في الكود نسبية، فالموقع شغال على العنوانين في نفس الوقت. النسخة القديمة (GitHub Pages) بتفضل شغالة وبتعرض شريط النقل لمستخدمي رفيق لوحده بس (مش جوه كلاسي). مفيش أي بيانات بتتمسح منها.
+- `/reciters.json` بـ `Access-Control-Allow-Origin: *` عشان كلاسي يقراه.
+- كل الروابط في الكود نسبية. أي صفحة بتتفتح على العنوان القديم (GitHub Pages) بتتحوّل على طول لـ https://rafiq.klassi.school بنفس `?…` و`#…`، ومن هناك مفيش أي رسالة لكلاسي ولا اتصال بـ KLASSI_URL (`MOVED` في `config.js`).
 - النتائج والرسائل بتتبعت لـ `https://klassi.school` بس (مش `*`)، والاستثناء الوحيد صفحة أب من نفس موقع رفيق (`test-embed.html`).
 
 ## ما لم يُختبر بعد · Not tested yet (بصراحة)
