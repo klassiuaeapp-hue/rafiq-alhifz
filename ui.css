@@ -178,3 +178,38 @@ body.practice .hbtn.hs{visibility:visible}
 .kl-tl{font-style:italic;opacity:.85;margin-bottom:.2em!important}.sh-tr{font-style:italic;opacity:.85;margin:.2em 0}
 .mcard.aon{background:light-dark(#fff3b0,#3a3410)}.pgp select{max-width:130px}
 .sh-ennote{border-top:1px solid var(--line,#e5e0d5);margin-top:10px;padding-top:6px;text-align:left}.sh-ennote b{font-size:.8em;opacity:.8}
+
+/* step-by-step daily portion (wird) */
+.wird{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.wird.ok{border-color:var(--ok)}
+.wird .wh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wird .wh b{font-size:17px}
+.wird .lnk{background:none;border:0;color:var(--deep2);text-decoration:underline;min-height:0;padding:4px;font-size:14px}
+.wird .wname{margin:8px 0 4px}.wird .wname b{font-family:"Amiri Quran",serif;font-size:24px;font-weight:400}.wird .wname span{color:var(--mute);margin-inline-start:6px}
+.wird .wgo{display:flex;justify-content:center;margin-top:10px;text-decoration:none}
+.steps{list-style:none;counter-reset:st;display:flex;gap:6px;padding:0;margin:8px 0}
+.steps li{counter-increment:st;flex:1;display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;font-size:13px;line-height:1.3}
+.steps li::before{content:counter(st, arabic-indic);flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+html[lang=en] .steps li::before{content:counter(st)}
+.steps li.ok{border-color:var(--ok)}.steps li.ok::before{content:"✓";background:var(--ok);color:#fff}
+.wsteps li{cursor:pointer}.wsteps li.cur{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset;font-weight:800}
+
+/* memorize: ayah chips, position, recite choice */
+.achips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.achips button{flex:none;min-width:44px;min-height:40px;padding:4px 8px;border-radius:12px;font-size:15px;position:relative}
+.achips button.got::after{content:"⭐";position:absolute;top:-6px;inset-inline-end:-4px;font-size:12px}
+.achips button.on{background:var(--deep);color:#fff;font-weight:800}
+.achips button.lk{background:light-dark(#d9ece6,#1f3a33)}
+.mpos{margin:8px 0 4px;font-size:15px}.mpos small{color:var(--mute)}
+#ln.on{background:var(--deep);color:#fff}
+.mfoot button[disabled]{opacity:.4}
+.rchoice{display:grid;gap:8px;margin-top:8px}.rchoice button{min-height:54px;font-size:16px;border-radius:12px}
+
+/* check: move between ayahs */
+.cknav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px;margin:6px 0 10px}
+.cknav>button{min-height:46px;padding:6px 12px;background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+.cknav>button[disabled]{opacity:.4}
+.ckr{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font-size:14px}
+.ckr span{font-family:"Amiri Quran",serif;font-size:20px}
+.ckr label{display:flex;align-items:center;gap:4px;white-space:nowrap}.ckr select{width:auto;min-width:64px;min-height:38px;font-size:16px;padding:2px 6px}
+.ckback{display:inline-flex;margin:0 0 10px}

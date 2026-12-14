@@ -21,7 +21,7 @@
     ar: {
       hello: 'السلام عليكم', read: 'اقرأ المصحف', readSub: 'صفحات المصحف ملوّنة بالأحكام', mem: 'احفظ', memSub: 'آية آية أو كلمة كلمة',
       check: 'صحّح تلاوتك', checkSub: 'سمّع والمصحح الآلي يطلعلك أخطاءك', cont: 'كمّل من حيث وقفت', page: 'صفحة', juz: 'الجزء',
-      due: 'مراجعة النهارده', dueN: '{n} مقطع', streak: 'يوم متتالي', stars: 'نجمة', goal: 'ورد النهارده', goalTxt: '{d} من {g} آيات',
+      due: 'مراجعة النهارده', dueN: '{n} مقطع', streak: 'يوم متتالي', stars: 'نجمة', goal: 'هدف النهارده', goalTxt: '{d} من {g} آيات',
       goalDone: 'خلصت ورد النهارده، بارك الله فيك! 🎉', journey: 'رحلتي مع القرآن', journeySub: 'كل سورة تحفظها تقرّبك خطوة',
       parent: 'صفحة ولي الأمر', settings: 'الإعدادات', tabs: ['الرئيسية', 'المصحف', 'الحفظ', 'التصحيح', 'تعلّم'],
       surahs: 'السور', juzs: 'الأجزاء', search: 'ابحث باسم السورة أو رقمها', goPage: 'روح لصفحة', prevP: 'السابقة', nextP: 'التالية',
@@ -33,7 +33,11 @@
       pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', juz: 'الجزء', juzCont: 'يبدأ من {s} آية {a}', jumpJuz: 'روح لجزء', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
       byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها',
       levels: ['ظاهرة', 'نصها', 'أوائل الكلمات', 'مخفية'], hideLvl: 'إخفاء', recite: 'سمّع الآية', gotIt: 'حفظتها ⭐', prevA: 'السابقة', link: 'اربط من الأول',
-      ayahOf: '{i} من {n}', star: 'أخدت نجمة ⭐', badge: 'مبروك! حفظت سورة {s} كاملة 🏅', finish: 'خلصت! ضفتها للمراجعة',
+      ayahOf: '{i} من {n}', range: 'الآيات {a}–{b}', recRange: 'سمّع الآيات {a}–{b}', nextA: 'التالية', recWhat: 'تسمّع إيه؟', recOne: 'الآية دي بس ({a})', recLink: 'من أول الورد لحد هنا ({a}–{b})', recAll: 'الورد كله ({a}–{b})',
+      wird: 'ورد الحفظ التدريجي', wirdSub: 'كل يوم آيات قليلة: تحفظها آية آية، تربطها، وبعدين تسمّعها', wirdStart: 'ابدأ ورد يومي', wirdToday: 'ورد النهارده', wirdGo: 'ابدأ ورد النهارده', wirdCont: 'كمّل ورد النهارده',
+      wirdDone: 'خلصت ورد النهارده ✓ الورد الجاي بكره', wirdEdit: 'غيّر الورد', wirdPer: 'كام آية كل يوم؟', wirdFrom: 'ابدأ من آية', wirdNext: 'بعده: {s} {a}', wirdLast: 'ختمت السور المختارة 🎉',
+      st1: 'احفظ آية آية', st2: 'اربط الآيات', st3: 'سمّع الورد كله', st4: 'راجع القديم', linkNow: 'دلوقتي اربط الآيات مع بعض، وبعدين سمّع الورد كله',
+      ckPrev: 'السابقة', ckNext: 'التالية', ckBack: 'رجوع للحفظ', ckRange: 'بتسمّع', star: 'أخدت نجمة ⭐', badge: 'مبروك! حفظت سورة {s} كاملة 🏅', finish: 'خلصت! ضفتها للمراجعة',
       checkTitle: 'صحّح تلاوتك', checkPick: 'اختار اللي هتسمّعه', checkGo: 'ابدأ التسميع',
       kid: 'وضع الأطفال', kidSub: 'خط كبير وألوان هادية وزراير أقل', colors: 'ألوان الأحكام في المصحف', showTafsir: 'زرار التفسير الميسّر',
       showSharh: 'زرار شرح الآية', showMeanings: 'زرار معاني الكلمات', lang: 'اللغة', reciter: 'القارئ', goalSet: 'ورد كل يوم (آيات)',
@@ -50,7 +54,7 @@
     en: {
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
       check: 'Check my recitation', checkSub: 'Recite and the auto-checker shows your mistakes', cont: 'Continue where you stopped', page: 'Page', juz: 'Juz',
-      due: 'Review today', dueN: '{n} passages', streak: 'day streak', stars: 'stars', goal: "Today's portion", goalTxt: '{d} of {g} ayahs',
+      due: 'Review today', dueN: '{n} passages', streak: 'day streak', stars: 'stars', goal: "Today's goal", goalTxt: '{d} of {g} ayahs',
       goalDone: "Today's portion is done. Well done! 🎉", journey: 'My Quran journey', journeySub: 'Every surah you memorize moves you forward',
       parent: 'Parent page', settings: 'Settings', tabs: ['Home', 'Mushaf', 'Memorize', 'Check', 'Learn'],
       surahs: 'Surahs', juzs: 'Juz', search: 'Search by surah name or number', goPage: 'Go to page', prevP: 'Previous', nextP: 'Next',
@@ -62,7 +66,11 @@
       pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', juz: 'Juz', juzCont: 'starts at {s} ayah {a}', jumpJuz: 'Jump to juz', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
       levels: ['Shown', 'Half', 'First letters', 'Hidden'], hideLvl: 'Hide', recite: 'Recite the ayah', gotIt: 'I know it ⭐', prevA: 'Previous', link: 'Link from start',
-      ayahOf: '{i} of {n}', star: 'You earned a star ⭐', badge: 'Congratulations! You memorized Surah {s} 🏅', finish: 'Done! Added to your review',
+      ayahOf: '{i} of {n}', range: 'Ayahs {a}–{b}', recRange: 'Recite ayahs {a}–{b}', nextA: 'Next', recWhat: 'What will you recite?', recOne: 'This ayah only ({a})', recLink: 'From the start to here ({a}–{b})', recAll: 'The whole portion ({a}–{b})',
+      wird: 'Step-by-step daily portion', wirdSub: 'A few ayahs a day: memorize each, link them, then recite them all', wirdStart: 'Start a daily portion', wirdToday: "Today's portion", wirdGo: "Start today's portion", wirdCont: "Continue today's portion",
+      wirdDone: "Today's portion is done ✓ The next one comes tomorrow", wirdEdit: 'Change', wirdPer: 'Ayahs per day?', wirdFrom: 'Start from ayah', wirdNext: 'Next: {s} {a}', wirdLast: 'You finished the chosen surahs 🎉',
+      st1: 'Memorize ayah by ayah', st2: 'Link the ayahs', st3: 'Recite the whole portion', st4: 'Review older ones', linkNow: 'Now link the ayahs together, then recite the whole portion',
+      ckPrev: 'Previous', ckNext: 'Next', ckBack: 'Back to memorizing', ckRange: 'Reciting', star: 'You earned a star ⭐', badge: 'Congratulations! You memorized Surah {s} 🏅', finish: 'Done! Added to your review',
       checkTitle: 'Check my recitation', checkPick: 'Choose what to recite', checkGo: 'Start reciting',
       kid: 'Kid mode', kidSub: 'Big text, calm colors, fewer buttons', colors: 'Tajweed colors in the Mushaf', showTafsir: 'Tafsir button',
       showSharh: 'Explanation button', showMeanings: 'Word meanings button', lang: 'Language', reciter: 'Reciter', goalSet: 'Daily portion (ayahs)',
@@ -200,6 +208,56 @@
     d.showModal();
   }
 
+  // ---------- step-by-step daily portion (wird) ----------
+  // S.wird = { s, at, n, dir, cur: { s, a, b, day, done, linked, checked } }: a few ayahs every day, in order,
+  // through the surah and on to the next one (backwards through Juz Amma for children, forwards otherwise).
+  const nextSurah = (s, dir) => { const t = s + dir; return t >= 1 && t <= 114 ? t : 0; };
+  function wirdToday() {
+    const w = S.wird; if (!w || !w.s) return null;
+    if (w.cur && !(w.cur.done && w.cur.day !== today())) return w.cur;
+    let s = w.s, at = w.at;
+    if (at > Q()[s - 1].v.length) { s = nextSurah(s, w.dir || 1); at = 1; if (!s) return null; w.s = s; w.at = 1; }
+    w.cur = { s, a: at, b: Math.min(Q()[s - 1].v.length, at + w.n - 1), day: today(), done: false };
+    save(); return w.cur;
+  }
+  const isWird = (s, a, b) => { const c = S.wird && S.wird.cur; return !!c && c.s === s && c.a === a && c.b === b; };
+  function wirdMark(k) {
+    const c = S.wird && S.wird.cur; if (!c) return;
+    c[k] = true;
+    if (k === 'done') { S.wird.at = c.b + 1; if (c.a === c.b) c.linked = true; }
+    save();
+  }
+  function wirdCard() {
+    const c = wirdToday();
+    if (!c) return `<section class="wird"><div class="wh"><b>📅 ${x('wird')}</b></div><p class="note">${S.wird ? x('wirdLast') : x('wirdSub')}</p><button class="pri" id="wset">${x('wirdStart')}</button></section>`;
+    const st = [true, c.linked, c.checked], doneAll = c.done && c.linked && c.checked;
+    const nx = c.b < Q()[c.s - 1].v.length ? [c.s, c.b + 1] : nextSurah(c.s, S.wird.dir || 1) ? [nextSurah(c.s, S.wird.dir || 1), 1] : null;
+    return `<section class="wird ${c.done ? 'ok' : ''}"><div class="wh"><b>📅 ${x('wirdToday')}</b><button class="lnk" id="wset">${x('wirdEdit')}</button></div>
+      <div class="wname"><b>${esc(sname(c.s))}</b> <span>${x('range', { a: num(c.a), b: num(c.b) })}</span></div>
+      <ol class="steps">${[x('st1'), x('st2'), x('st3')].map((t, k) => `<li class="${(k ? st[k] : c.done) ? 'ok' : ''}">${t}</li>`).join('')}</ol>
+      ${c.done ? `<p class="note">${x('wirdDone')}${nx ? ' · ' + x('wirdNext', { s: esc(sname(nx[0])), a: num(nx[1]) }) : ''}</p>` : ''}
+      ${doneAll ? '' : c.done && !c.checked ? `<a class="btn pri big2 wgo" href="#check-${c.s}-${c.a}-${c.b}">🎙️ ${x('st3')}</a>` : `<a class="btn ${c.done ? '' : 'pri'} big2 wgo" href="#mem-${c.s}-${c.a}-${c.b}">${c.done ? x('wirdCont') : x('wirdGo')}</a>`}</section>`;
+  }
+  function wirdBind(root) { const b = root.querySelector('#wset'); if (b) b.onclick = wirdSetup; }
+  function wirdSetup() {
+    surahPicker(s => {
+      const n = Q()[s - 1].v.length; let a0 = 1; while (a0 < n && S.stars[`${s}:${a0}`]) a0++;
+      const o = (from, to, sel) => { let h = ''; for (let k = from; k <= to; k++) h += `<option value="${k}" ${k === sel ? 'selected' : ''}>${num(k)}</option>`; return h; };
+      const d = document.createElement('dialog');
+      d.innerHTML = `<form><h3>📅 ${esc(sname(s))}</h3><div class="rg"><label>${x('wirdFrom')} <select id="wa">${o(1, n, a0)}</select></label>
+        <label>${x('wirdPer')} <select id="wn">${[1, 2, 3, 4, 5, 7, 10].map(k => `<option value="${k}" ${k === (P.goal || 3) ? 'selected' : ''}>${num(k)}</option>`).join('')}</select></label></div>
+        <div class="bar"><button class="pri" value="ok">${x('start')}</button><button type="button" id="rx">${C.t('cancel')}</button></div></form>`;
+      document.body.append(d);
+      d.querySelector('form').onsubmit = e => {
+        e.preventDefault(); const at = +d.querySelector('#wa').value, k = +d.querySelector('#wn').value; d.close(); d.remove();
+        S.wird = { s, at, n: k, dir: s >= 78 ? -1 : 1, cur: null }; P.goal = k; save();
+        const c = wirdToday(); C.go(`mem-${c.s}-${c.a}-${c.b}`);
+      };
+      d.querySelector('#rx').onclick = () => { d.close(); d.remove(); };
+      d.showModal();
+    }, x('wird'));
+  }
+
   // ---------- home ----------
   function home() {
     setTab(0);
@@ -210,12 +268,14 @@
         <div class="u-stats"><span>⭐ <b>${num(starsCount())}</b> ${x('stars')}</span><span>🔥 <b>${num(C.streak())}</b> ${x('streak')}</span><span>🏅 <b>${num(Object.keys(S.badges).length)}</b></span></div>
         <div class="u-goal"><span>${x('goal')}: ${dToday >= g ? x('goalDone') : x('goalTxt', { d: num(dToday), g: num(g) })}</span><div class="prog"><i style="width:${Math.min(100, 100 * dToday / g)}%"></i></div></div>
       </section>
+      ${wirdCard()}
       <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
       <a class="big" href="#mem"><span>🧠</span><div>${x('mem')}<small>${x('memSub')}</small></div></a>
       <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a>
       ${S.memLast ? `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>` : ''}
       ${due.length ? `<a class="u-cont" href="#rev">${x('due')}<b>${x('dueN', { n: num(due.length) })}</b></a>` : ''}
       <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>`;
+    wirdBind(view);
     if (window.RafiqKlassi) window.RafiqKlassi.home($('#klassiHome'));
   }
 
@@ -434,19 +494,39 @@
     setTab(2);
     surahPicker(s => rangeDialog(s, 1, (a, b) => C.go(`mem-${s}-${a}-${b}`)), x('mem'));
     if (S.memLast) view.insertAdjacentHTML('afterbegin', `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>`);
+    view.insertAdjacentHTML('afterbegin', wirdCard()); wirdBind(view);
   }
-  async function memorize(s, a, b) {
+  async function memorize(s, a, b, at) {
     setTab(2);
     const q = Q()[s - 1];
     if (!q || !(a >= 1 && b >= a && b <= q.v.length)) return memPick();
     S.memLast = [s, a, b]; save();
-    let i = a, lvl = 0, wi = 0, linking = false;
+    let i = at >= a && at <= b ? at : a, lvl = 0, wi = 0, linking = false;
     view.innerHTML = `<p class="loading">${x('loading')}</p>`;
     const W = {};
     try { for (let k = a; k <= b; k++) W[k] = await ayahWords(s, k); } catch (e) { view.innerHTML = errMsg(e); return; }
+    const wird = () => isWird(s, a, b) ? S.wird.cur : null;
+    const goAyah = y => { stopAll(); i = y; wi = 0; lvl = 0; linking = false; draw(); };
+    // what to recite: this ayah, from the start to here, or the whole portion; the check page can then move on
+    function reciteChoice() {
+      stopAll();
+      const opts = [[i, i, x('recOne', { a: num(i) })]];
+      if (i > a) opts.push([a, i, x('recLink', { a: num(a), b: num(i) })]);
+      if (b > a && i !== b) opts.push([a, b, x('recAll', { a: num(a), b: num(b) })]);
+      else if (b > a) opts[opts.length - 1][2] = x('recAll', { a: num(a), b: num(b) });
+      if (opts.length === 1) return C.go(`check-${s}-${i}-${i}`);
+      const d = document.createElement('dialog'); d.className = 'sheet';
+      d.innerHTML = `<div class="sh-head"><b>🎙️ ${x('recWhat')}</b><button type="button" class="x" aria-label="close">✕</button></div>
+        <div class="rchoice">${opts.map((o, k) => `<button class="${k === opts.length - 1 ? 'pri' : ''}" data-k="${k}">${o[2]}</button>`).join('')}</div>`;
+      document.body.append(d);
+      const close = () => { d.close(); d.remove(); };
+      d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); });
+      d.querySelector('.rchoice').onclick = e => { const t = e.target.closest('[data-k]'); if (!t) return; const o = opts[+t.dataset.k]; close(); C.go(`check-${s}-${o[0]}-${o[1]}`); };
+      d.showModal();
+    }
     const draw = () => {
       const n = b - a + 1, k = i - a + 1, word = P.memMode === 'word' && !linking;
-      const ws = W[i];
+      const ws = W[i], wc = wird();
       let text;
       if (word) {
         text = ws.map((w, j) => j < wi ? `<span class="mw2" data-w="${w[3]}">${w[4]}</span>` : j === wi ? `<span class="mw2 nextw" data-w="${w[3]}">${'＿'.repeat(3)}</span>` : `<span class="mw2 hid">${'＿'.repeat(2)}</span>`).join(' ');
@@ -459,25 +539,37 @@
         }).join(' ') + ` <span class="mark">﴿${num(y)}﴾</span> `;
       }
       const done = word ? wi >= ws.length : true;
-      view.innerHTML = `<div class="mtop"><b>${x('mem')}: ${esc(sname(s))}</b><span>${x('ayah')} ${num(i)} · ${x('ayahOf', { i: num(k), n: num(n) })}</span></div>
+      const allStar = () => { for (let y = a; y <= b; y++) if (!S.stars[`${s}:${y}`]) return false; return true; };
+      const step = !wc ? 0 : linking ? 2 : 1;
+      view.innerHTML = `<div class="mtop"><b>${x('mem')}: ${esc(sname(s))}</b><span><bdi>${x('range', { a: num(a), b: num(b) })}</bdi></span></div>
+        ${wc ? `<ol class="steps wsteps">${[x('st1'), x('st2'), x('st3')].map((t, z) => `<li data-st="${z + 1}" class="${(z === 0 ? wc.done || allStar() : z === 1 ? wc.linked : wc.checked) ? 'ok' : ''} ${step === z + 1 ? 'cur' : ''}">${t}</li>`).join('')}</ol>` : ''}
+        ${n > 1 ? `<div class="achips" role="tablist">${Array.from({ length: n }, (_, z) => a + z).map(y => `<button data-y="${y}" class="${y === i && !linking ? 'on' : ''} ${linking && y <= i ? 'lk' : ''} ${S.stars[`${s}:${y}`] ? 'got' : ''}" aria-label="${x('ayah')} ${num(y)}">${num(y)}</button>`).join('')}</div>` : ''}
         <div class="seg"><button data-m="ayah" class="${P.memMode !== 'word' ? 'on' : ''}">${x('byAyah')}</button><button data-m="word" class="${P.memMode === 'word' ? 'on' : ''}">${x('byWord')}</button></div>
         <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
+        <p class="mpos note center">${linking ? x('range', { a: num(a), b: num(i) }) : `${x('ayah')} ${num(i)} <small>(${x('ayahOf', { i: num(k), n: num(n) })})</small>`}</p>
         <div class="prog"><i style="width:${100 * (done ? k : k - 1 + wi / Math.max(1, ws.length)) / n}%"></i></div>
         ${word && !done ? `<p class="note center">${x('hidden')}</p>` : ''}
         <div class="btns">
           ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
           <button class="${word && !done ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
           ${echoSel()}${hlSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
-          <button id="rc">🎙️ ${x('recite')}</button>
-          ${!word ? `<button id="ln">🔗 ${x('link')}</button>` : ''}
+          <button id="rc">🎙️ ${linking ? x('recRange', { a: num(a), b: num(i) }) : x('recite')}</button>
+          ${!word && b > a ? `<button id="ln" class="${linking ? 'on' : ''}">🔗 ${x('link')}</button>` : ''}
         </div>
         ${!word ? `<div class="lvl"><span class="note">${x('hideLvl')}:</span>${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${(X[P.lang] || X.ar).levels[l]}</button>`).join('')}</div>` : ''}
         <div class="bar mfoot">
           <button id="pv" ${i === a && !linking ? 'disabled' : ''}>${x('prevA')}</button>
-          ${done ? `<button class="pri big2" id="ok">${i < b ? x('gotIt') : x('finish') + ' ⭐'}</button>` : ''}
+          ${done && !linking ? `<button class="pri big2" id="ok">${i < b ? x('gotIt') : x('finish') + ' ⭐'}</button>` : ''}
+          <button id="nx" ${i === b || linking ? 'disabled' : ''}>${x('nextA')}</button>
         </div>`;
       if (document.body.classList.contains('practice')) view.insertAdjacentHTML('afterbegin', `<div class="bar"><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>`);
       view.querySelector('.seg').onclick = e => { const m = e.target.dataset.m; if (m) { P.memMode = m; save(); wi = 0; linking = false; draw(); } };
+      const chips = view.querySelector('.achips'); chips && (chips.onclick = e => { const t = e.target.closest('[data-y]'); if (t) goAyah(+t.dataset.y); });
+      const steps = view.querySelector('.wsteps'); steps && (steps.onclick = e => {
+        const t = e.target.closest('[data-st]'); if (!t) return; const z = +t.dataset.st;
+        if (z === 1) goAyah(a); if (z === 2) { stopAll(); i = b; linking = true; lvl = 2; wirdMark('linked'); draw(); } if (z === 3) { stopAll(); C.go(`check-${s}-${a}-${b}`); }
+      });
+      const on = view.querySelector('.achips .on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
       $('#mc').onclick = e => { const el = e.target.closest('.mw2'); if (!el || el.classList.contains('hid') || el.classList.contains('nextw')) { if (el && !word) { el.classList.remove('hid', 'first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; } return; }
         if (el.classList.contains('first')) { el.classList.remove('first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; return; }
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
@@ -486,12 +578,13 @@
       hlBind();
       const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
       $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
-      $('#rc').onclick = () => { stopAll(); C.go(`check-${s}-${linking ? a : i}-${i}`); };
+      $('#rc').onclick = () => { if (linking) { stopAll(); C.go(`check-${s}-${a}-${i}`); } else reciteChoice(); };
       $('#hw') && ($('#hw').onclick = () => playWord(s, i, ws[wi][3], $('#mc .nextw')));
-      $('#rw') && ($('#rw').onclick = () => { wi++; draw(); if (wi < ws.length) {} const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });
-      $('#ln') && ($('#ln').onclick = () => { linking = !linking; lvl = linking ? 2 : 0; draw(); });
+      $('#rw') && ($('#rw').onclick = () => { wi++; draw(); const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });
+      $('#ln') && ($('#ln').onclick = () => { stopAll(); linking = !linking; lvl = linking ? 2 : 0; if (linking && i === b && wird()) wirdMark('linked'); draw(); });
       view.querySelector('.lvl') && (view.querySelector('.lvl').onclick = e => { if (e.target.dataset.l) { lvl = +e.target.dataset.l; draw(); } });
       $('#pv').onclick = () => { stopAll(); if (linking) linking = false; else if (i > a) i--; wi = 0; lvl = 0; draw(); };
+      $('#nx').onclick = () => { if (i < b) goAyah(i + 1); };
       $('#ok') && ($('#ok').onclick = () => {
         stopAll();
         const got = giveStar(s, i);
@@ -499,7 +592,10 @@
         // whole passage done: add it to spaced review
         S.units = S.units.filter(u => !(u.s === s && u.a === a && u.b === b));
         S.units.push({ id: Date.now().toString(36), s, a, b, ease: 2.5, int: 1, due: C.addDays(1), reps: 0, added: today() });
-        S.memLast = b < q.v.length ? [s, b + 1, Math.min(q.v.length, b + 1 + (b - a))] : null; save();
+        S.memLast = b < q.v.length ? [s, b + 1, Math.min(q.v.length, b + 1 + (b - a))] : null;
+        // the daily portion goes on to step 2: link the ayahs, then recite them all
+        if (wird()) { wirdMark('done'); if (b > a) { i = b; linking = true; lvl = 2; wirdMark('linked'); save(); draw(); flash(x('linkNow')); return; } }
+        save();
         if (!S.badges[s] || S.badges[s] !== today()) celebrate(x('finish'), '🌟');
         C.go('home');
       });
@@ -518,7 +614,18 @@
     setTab(3);
     const q = Q()[s - 1];
     if (!q || !(a >= 1 && b >= a && b <= q.v.length && b - a < 40)) return checkPick();
-    view.innerHTML = `${document.body.classList.contains('practice') ? `<div class="bar"><a class="btn" href="#mem-${s}-${a}-${b}">🧠 ${x('mem')}</a><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>` : ''}<p class="note">🎙️ ${x('checkTitle')}</p><div id="rcw"></div>`;
+    // move to the ayah (or passage of the same length) before or after, or change the range, without leaving the page
+    const n = q.v.length, len = b - a + 1, ml = S.memLast && S.memLast[0] === s && a >= S.memLast[1] && b <= S.memLast[2] ? S.memLast : null;
+    const opt = (from, to, sel) => { let h = ''; for (let y = from; y <= to; y++) h += `<option value="${y}" ${y === sel ? 'selected' : ''}>${num(y)}</option>`; return h; };
+    const nav = `<div class="cknav">
+        <button data-go="${Math.max(1, a - len)}-${a - 1}" ${a === 1 ? 'disabled' : ''}>${x('ckPrev')}</button>
+        <div class="ckr"><span>${esc(sname(s))}</span><label>${x('from')} <select id="cka">${opt(Math.max(1, b - 39), b, a)}</select></label><label>${x('to')} <select id="ckb">${opt(a, Math.min(n, a + 39), b)}</select></label></div>
+        <button data-go="${b + 1}-${Math.min(n, b + len)}" ${b === n ? 'disabled' : ''}>${x('ckNext')}</button>
+      </div>${ml ? `<a class="btn ckback" href="#mem-${ml[0]}-${ml[1]}-${ml[2]}-${a}">🧠 ${x('ckBack')}</a>` : ''}`;
+    view.innerHTML = `${document.body.classList.contains('practice') ? `<div class="bar"><a class="btn" href="#mem-${s}-${a}-${b}">🧠 ${x('mem')}</a><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>` : ''}<p class="note">🎙️ ${x('checkTitle')}</p>${nav}<div id="rcw"></div>`;
+    view.querySelectorAll('[data-go]').forEach(t => t.onclick = () => C.go(`check-${s}-${t.dataset.go}`));
+    $('#cka').onchange = e => C.go(`check-${s}-${e.target.value}-${b}`);
+    $('#ckb').onchange = e => C.go(`check-${s}-${a}-${e.target.value}`);
     await C.loadRecite();
     const rubric = window.RafiqTajweed.parseRubric({ out_of: 10 });
     await window.RafiqRecite.mount($('#rcw'), {
@@ -527,6 +634,7 @@
       onResult: res => {
         S.checks.unshift({ s, a, b, score: res.score, out_of: res.out_of, pct: res.hifz_pct, at: today() }); S.checks = S.checks.slice(0, 40);
         res.errors.forEach(e => { if (e.ayah && e.word && e.kind !== 'word_added') { const k = `${s}:${e.ayah}:${e.word}`; const o = S.slips[k] || { n: 0, text: e.text }; o.n++; S.slips[k] = o; } });
+        if (isWird(s, a, b)) wirdMark('checked');
         if (res.hifz_pct === 100 && res.confidence >= 0.6) { let got = 0; for (let y = a; y <= b; y++) got += giveStar(s, y) ? 1 : 0; if (got) flash(x('star')); }
         save();
         setTimeout(() => { const sc = document.querySelector('.rc-score'); sc && sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
@@ -634,7 +742,7 @@
     if (v === 'mushaf' || v === 'surahs') { mushafIndex(); return true; }
     if (v === 'page') { mushafPage(n[0]); return true; }
     if (v === 'read') { meta().then(m => C.go('page-' + (m.sp[n[0]] || 1))).catch(() => C.go('mushaf')); return true; }
-    if (v === 'mem') { if (n.length === 3) memorize(n[0], n[1], n[2]); else memPick(); return true; }
+    if (v === 'mem') { if (n.length >= 3) memorize(n[0], n[1], n[2], n[3]); else memPick(); return true; }
     if (v === 'check') { if (n.length === 3) check(n[0], n[1], n[2]); else checkPick(); return true; }
     if (v === 'journey') { journey(); return true; }
     if (v === 'parent') { parent(); return true; }
