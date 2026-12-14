@@ -29,6 +29,7 @@
       ayah: 'آية', listen: 'استمع', times: 'مرات', memHere: 'احفظ من هنا', checkHere: 'صحّح تلاوتي للآية دي', tafsir: 'التفسير الميسّر',
       sharh: 'شرح الآية (السعدي)', meanings: 'معاني الكلمات', meaningsSrc: 'السراج في بيان غريب القرآن', noMeanings: 'مفيش كلمات غريبة في الآية دي.',
       seeAyah: 'الشرح مع الآية {a}', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل. يحتاج إنترنت أول مرة.', noData: 'صفحات المصحف غير متاحة في هذه النسخة حاليًا. يمكنك الحفظ والتسميع من «احفظ» و«صحّح تلاوتك».', noDataT: 'التفسير والمعاني غير متاحة في هذه النسخة حاليًا.', optional: 'تقدر تقفل أو تفتح التفسير والشرح والمعاني من الإعدادات.',
+      srch: 'البحث في القرآن', srchPh: 'اكتب كلمة أو أكتر، مثلاً: الصابرين', srchN: '{n} آية', srchNone: 'مفيش آيات فيها الكلمات دي.', srchMore: 'اعرض أكتر', srchHint: 'البحث في نص المصحف بالكلمات، من غير التشكيل.', srchShow: 'اعرض', srchTafsir: 'التفسير', srchSrc: 'نص المصحف: Tanzil · التفسير الميسّر: مجمع الملك فهد',
       pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', juz: 'الجزء', juzCont: 'يبدأ من {s} آية {a}', jumpJuz: 'روح لجزء', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
       byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها',
       levels: ['ظاهرة', 'نصها', 'أوائل الكلمات', 'مخفية'], hideLvl: 'إخفاء', recite: 'سمّع الآية', gotIt: 'حفظتها ⭐', prevA: 'السابقة', link: 'اربط من الأول',
@@ -56,6 +57,7 @@
       ayah: 'Ayah', listen: 'Listen', times: 'times', memHere: 'Memorize from here', checkHere: 'Check my recitation of this ayah', tafsir: 'Tafsir al-Muyassar (Arabic)',
       sharh: "Explanation (as-Sa'di, Arabic)", meanings: 'Word meanings', meaningsSrc: 'As-Siraj fi Bayan Gharib al-Quran (Arabic)', noMeanings: 'No word meanings for this ayah.',
       seeAyah: 'Explained with ayah {a}', loading: 'Loading…', netErr: 'Could not load. It needs internet the first time.', noData: 'The Mushaf pages are not available in this version yet. You can memorize and recite from «Memorize» and «Check your recitation».', noDataT: 'Tafsir and meanings are not available in this version yet.', optional: 'You can turn tafsir, explanation and meanings on or off in Settings.',
+      srch: 'Search the Quran', srchPh: 'Type Arabic words, e.g. الصابرين', srchN: '{n} ayahs', srchNone: 'No ayah has these words.', srchMore: 'Show more', srchHint: 'Searches the Arabic text of the Mushaf by words, without vowel marks.', srchShow: 'Open', srchTafsir: 'Tafsir', srchSrc: 'Quran text: Tanzil · Tafsir al-Muyassar: King Fahd Complex',
       pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', juz: 'Juz', juzCont: 'starts at {s} ayah {a}', jumpJuz: 'Jump to juz', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
       levels: ['Shown', 'Half', 'First letters', 'Hidden'], hideLvl: 'Hide', recite: 'Recite the ayah', gotIt: 'I know it ⭐', prevA: 'Previous', link: 'Link from start',
@@ -312,6 +314,46 @@
   }
   addEventListener('resize', () => { const mp = document.getElementById('mp'); if (mp) fitPage(mp); });
 
+  // ---------- search: real ayahs only, with al-Muyassar under each (nothing is written by the app) ----------
+  function searchScreen(q0) {
+    setTab(-1);
+    view.innerHTML = `<h1>🔍 ${x('srch')}</h1><input type="search" id="sq" placeholder="${x('srchPh')}" dir="rtl" value="${esc(q0 || S.lastSearch || '')}">
+      <p class="note">${x('srchHint')}</p><div id="sres"></div><p class="note">${x('srchSrc')}</p>`;
+    const box = $('#sres'); let res = null, shown = 0, seq = 0;
+    const more = async () => {
+      const part = res.hits.slice(shown, shown + 30); shown += part.length;
+      const html = part.map(([s, a]) => `<div class="sr" data-s="${s}" data-a="${a}"><div class="sr-h"><b>${esc(sname(s))} · ${num(a)}</b>
+          <span><button type="button" data-k="play" aria-label="${x('listen')}">▶</button><button type="button" data-k="show">📖 ${x('srchShow')}</button><button type="button" data-k="tf">📚 ${x('srchTafsir')}</button></span></div>
+        <p class="q sr-q">${RafiqSearch.mark(s, a, res.terms, esc)}</p><p class="sr-tf" data-tf="${s}:${a}"></p></div>`).join('');
+      box.querySelector('.sr-more')?.remove();
+      box.insertAdjacentHTML('beforeend', html + (shown < res.hits.length ? `<button type="button" class="sr-more">${x('srchMore')}</button>` : ''));
+      if (!P.tafsir) return;
+      for (const s of [...new Set(part.map(h => h[0]))]) {
+        try { const T = await tafsir(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = T.m[a - 1]; }); } catch (e) {}
+      }
+    };
+    const run = async () => {
+      const q = $('#sq').value.trim(), my = ++seq; S.lastSearch = q; save();
+      if (!q) { box.innerHTML = ''; return; }
+      box.innerHTML = `<p class="note">${x('loading')}</p>`;
+      try { res = await RafiqSearch.find(q); } catch (e) { box.innerHTML = `<p class="note">${x('netErr')}</p>`; return; }
+      if (my !== seq) return;
+      shown = 0;
+      box.innerHTML = res.hits.length ? `<p class="sr-n">${x('srchN', { n: num(res.hits.length) })}</p>` : `<p class="note">${x('srchNone')}</p>`;
+      if (res.hits.length) more();
+    };
+    let t = null; $('#sq').oninput = () => { clearTimeout(t); t = setTimeout(run, 300); };
+    view.onclick = async e => {
+      if (e.target.closest('.sr-more')) { more(); return; }
+      const b = e.target.closest('[data-k]'), r = e.target.closest('.sr'); if (!b || !r) return;
+      const s = +r.dataset.s, a = +r.dataset.a;
+      if (b.dataset.k === 'play') C.playList(C.repeated(s, a, a, 1), null);
+      if (b.dataset.k === 'tf') ayahSheet(s, a);
+      if (b.dataset.k === 'show') { try { C.go('page-' + await pageOf(s, a)); } catch (e) { C.go(`mem-${s}-${a}-${a}`); } }
+    };
+    if ($('#sq').value) run(); $('#sq').focus();
+  }
+
   // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
   async function ayahSheet(s, a) {
     const d = document.createElement('dialog'); d.className = 'sheet';
@@ -554,6 +596,7 @@
     if (v === 'journey') { journey(); return true; }
     if (v === 'parent') { parent(); return true; }
     if (v === 'settings') { settings(); return true; }
+    if (v === 'search') { searchScreen(decodeURIComponent(location.hash.split('/')[1] || '')); return true; }
     if (v === 'learn' || v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' || v === 'sifat' || v === 'letter') setTab(4);
     else setTab(-1);
     view.onclick = null;

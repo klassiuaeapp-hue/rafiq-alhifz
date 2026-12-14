@@ -157,3 +157,11 @@ body.practice main{padding-bottom:16px}
 .jh .jpg{color:#fff;opacity:.9;font-size:13px;font-weight:400}
 .jcont{display:block;color:var(--mute);font-size:12px;margin:0 4px 4px}
 #sg2 .sgrid{margin-bottom:4px}
+
+body.practice .hbtn.hs{visibility:visible}
+.sr{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}
+.sr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sr-h span{display:flex;gap:6px}.sr-h button{min-height:40px;padding:4px 10px;font-size:14px}
+.sr-q{font-size:24px;line-height:2;margin:6px 0}.sr-q mark{background:#ffe066;color:inherit;border-radius:4px;padding:0 2px}
+.sr-tf{color:var(--mute);font-size:15px;line-height:1.8;margin:0}.sr-tf:empty{display:none}
+.sr-n{font-weight:700}.sr-more{width:100%;margin:8px 0}

@@ -8,14 +8,14 @@
       ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار',
       wordHl: 'تلوين الكلمات', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
       echoTimes: n => n === 1 ? 'مرة' : 'مرات', tajweed: 'ألوان التجويد', allRules: 'كل الأحكام', lessonRules: 'أحكام الدرس بس', legend: 'مفتاح الألوان',
-      words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي' },
+      words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · السراج: QuranEnc' },
     en: { play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', again: 'Again', times: 'times', speed: 'Speed',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', hide: 'Hide', levels: ['Shown', 'Half the words', 'First letters', 'Hidden'], change: 'Change surah',
       pick: 'Choose the surah and ayahs', surah: 'Surah', from: 'From ayah', to: 'To ayah', show: 'Show', loading: 'Loading…', netErr: 'Could not load. Check the internet.',
       ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons',
       wordHl: 'Highlight words', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
       echoTimes: n => n === 1 ? 'time' : 'times', tajweed: 'Tajweed colors', allRules: 'All rules', lessonRules: 'Lesson rules only', legend: 'Color key',
-      words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing' }
+      words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · as-Siraj: QuranEnc' }
   };
   const pad = n => String(n).padStart(3, '0');
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -45,13 +45,15 @@
     const view = document.getElementById('view');
     const on = k => qs.get(k) === '1';
     const st = { s: 0, a: 0, b: 0, i: 0, wi: -1, rep: 1, done: 0, speed: 1, lvl: 0, playing: false, wasPlaying: false,
-      wordHl: qs.get('wordhl') !== '0',
+      wordHl: qs.get('wordhl') !== '0', panel: qs.get('panel') === '1',
       echo: on('echo'), echoUnit: qs.get('echo_unit') === 'seg' ? 'seg' : 'ayah', echoX: [1, 1.2, 1.5, 2].includes(+qs.get('echo_x')) ? +qs.get('echo_x') : 1.2,
       echoN: Math.max(1, Math.min(5, +qs.get('echo_n') || 1)),
       tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
       words: on('words'), thenAyah: on('words_then_ayah') };
     const W = {}, TJW = {}, TIM = {};
-    let TIDX = {}, META = null, hasPages = false, lessonCls = null;
+    let TIDX = {}, META = null, hasPages = false, hasTafsir = false, lessonCls = null;
+    const TAF = {}; const tafsirOf = s => TAF[s] ||= getJSON(`data/tafsir/${pad(s)}.json`).catch(e => { delete TAF[s]; throw e; });
+    const side = { mode: null, at: null, q: qs.get('q') || '', res: null, shown: 0 };
     // the rules of the lesson (rubric=… as in task mode), as cpfair classes
     try {
       const rb = qs.get('rubric') && window.RafiqTajweed ? window.RafiqTajweed.parseRubric(qs.get('rubric')) : null;
@@ -75,6 +77,9 @@
           <button id="kNext" aria-label="${T.next}">⏭</button>
           <button id="kAgain" aria-label="${T.again}">🔁</button>
         </div>
+        <button class="kl-set" id="kTaf" hidden>📚 ${T.tafsir}</button><button class="kl-set" id="kSrch">🔍 ${T.search}</button>
+        <button class="kl-set" id="kSet" aria-expanded="false">⚙ ${T.settings}</button>
+        <div class="kl-panel" id="klPanel">
         <div class="kl-opt">
           <label>🔁 <select id="kRep">${[1, 2, 3, 5, 10].map(n => `<option value="${n}">${num(n)} ${T.times}</option>`).join('')}</select></label>
           <label>⏱ <select id="kSpeed">${[0.75, 1, 1.25].map(n => `<option value="${n}" ${n === 1 ? 'selected' : ''}>${num(n)}×</option>`).join('')}</select></label>
@@ -96,10 +101,13 @@
           <span class="kl-sub" id="kTjOpt">${lessonCls ? `<select id="kTjOnly"><option value="all">${T.allRules}</option><option value="lesson">${T.lessonRules}</option></select>` : ''}
             <button id="kLeg">${T.legend}</button></span>
         </div>
+        </div>
       </div>
+      <button class="kl-tog" id="klTog" aria-label="${T.settings}">⌄</button>
       <div class="kl-stage" id="klStage"><div class="kl-text" id="klText"></div>
         <div class="kl-echo" id="klEcho" hidden><b>🔁 ${T.echoNow}</b><small id="klEchoN"></small><div class="kl-eb"><i id="klEchoBar"></i></div></div>
         <div class="kl-leg" id="klLeg" hidden></div></div>
+      <aside class="kl-side" id="klSide" hidden><div class="ks-h"><b id="ksT"></b><button type="button" id="ksX" aria-label="${T.close}">✕</button></div><div class="ks-b" id="ksB"></div></aside>
       <div class="kl-foot" id="klFoot"></div>
     </div>`;
     const $ = id => document.getElementById(id);
@@ -111,13 +119,13 @@
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
-      let lo = 12, hi = Math.min(220, h / 2.2);
+      let lo = 12, hi = Math.min(360, h / 1.45); // a short ayah may fill the board
       for (let k = 0; k < 14; k++) {
         const mid = (lo + hi) / 2; text.style.fontSize = mid + 'px';
         if (text.scrollHeight <= h && text.scrollWidth <= w) lo = mid; else hi = mid;
       }
       text.style.fontSize = lo + 'px';
-      kl.style.setProperty('--ui', Math.max(14, Math.min(28, Math.min(kl.clientWidth / 38, kl.clientHeight / 22))) + 'px');
+      kl.style.setProperty('--ui', Math.max(12, Math.min(18, Math.min(kl.clientWidth / 72, kl.clientHeight / 34))) + 'px');
     }
     const ro = new ResizeObserver(() => {
       if (!document.documentElement.clientWidth || !document.documentElement.clientHeight) { hidden(); return; }
@@ -129,9 +137,27 @@
     function hidden() { if (st.playing) { st.wasPlaying = true; pause(); } }
     function shown() { if (st.wasPlaying) { st.wasPlaying = false; play(); } fit(); }
 
+    // ---------- the control bar: it never appears by itself (new ayah, play, pause or Klassi's commands).
+    // It floats over the top of the board (the ayah does not move), and shows only when the teacher touches the screen,
+    // brings the mouse near the top, or presses the small ⌄ button; it hides 4 s after the last touch or move,
+    // or with a second touch, and stays while the settings are open. bar=pin keeps it shown, in its own row.
+    const pin = qs.get('bar') === 'pin';
+    if (pin) kl.classList.add('pin');
     let barT = null;
-    const showBar = () => { kl.classList.remove('bare'); clearTimeout(barT); barT = setTimeout(() => { if (st.playing) kl.classList.add('bare'); }, 4000); };
-    kl.addEventListener('pointerdown', showBar);
+    const barShown = () => !kl.classList.contains('bare');
+    const hideBar = () => { clearTimeout(barT); if (pin || st.panel) return; kl.classList.add('bare'); };
+    const showBar = () => { kl.classList.remove('bare'); clearTimeout(barT); if (!pin) barT = setTimeout(() => { if (!st.panel) kl.classList.add('bare'); }, 4000); };
+    kl.addEventListener('pointerdown', e => {
+      if (pin) return;
+      if (e.target.closest('#klTog')) return;
+      if (e.target.closest('#klBar, dialog, .kl-side')) { showBar(); return; }
+      if (barShown()) hideBar(); else showBar();
+    });
+    kl.addEventListener('pointermove', e => {
+      if (pin || e.pointerType === 'touch') return;
+      if (e.clientY < 60 || (barShown() && e.target.closest('#klBar'))) showBar();
+    });
+    $('klTog').onclick = e => { e.stopPropagation(); if (barShown()) hideBar(); else showBar(); };
 
     // ---------- tajweed colors: the words of data/pages (open cpfair data), filtered to the lesson's rules when asked ----------
     const tjHTML = (s, a, pos) => {
@@ -183,6 +209,9 @@
       $('kTj').hidden = !hasPages; $('kTj').classList.toggle('on', st.tj); $('kTjOpt').hidden = !(st.tj && hasPages);
       if ($('kTjOnly')) $('kTjOnly').value = st.tjOnly;
       $('kLeg').classList.toggle('on', st.legend);
+      $('kTaf').hidden = !hasTafsir; $('kTaf').classList.toggle('on', side.mode === 'tafsir'); $('kSrch').classList.toggle('on', side.mode === 'search');
+      if (side.mode === 'tafsir' && !side.at && $('ksT').dataset.at !== st.s + ':' + st.i) { $('ksT').dataset.at = st.s + ':' + st.i; drawSide(); }
+      $('klPanel').hidden = !st.panel; $('kSet').classList.toggle('on', st.panel); $('kSet').setAttribute('aria-expanded', String(st.panel));
       drawLegend();
       fit();
     }
@@ -215,7 +244,7 @@
     }
     function play() {
       if (!st.s) return;
-      st.playing = true; showBar();
+      st.playing = true;
       const g = ++gen; st.plan = steps(); st.k = st.k && st.k < st.plan.length ? st.k : 0; st.cycle = 0;
       draw(); runStep(g);
     }
@@ -293,6 +322,70 @@
     // restart the current ayah with new settings, keeping play or pause
     const replan = () => { const p = st.playing; stopAudio(); st.playing = false; st.k = 0; st.wi = -1; draw(); if (p) play(); };
 
+    // ---------- side panel: tafsir of the ayah on the board, or search (the board keeps its ayah) ----------
+    function openSide(mode, at) {
+      side.mode = mode; side.at = at || null;
+      kl.classList.add('side'); $('klSide').hidden = false; drawSide(); fit();
+    }
+    function closeSide() { side.mode = null; kl.classList.remove('side'); $('klSide').hidden = true; fit(); }
+    async function drawSide() {
+      const b = $('ksB');
+      if (side.mode === 'tafsir') {
+        const [s, a] = side.at || [st.s, st.i]; if (!s) return;
+        $('ksT').textContent = `📚 ${R.sname(s)} · ${T.ayah} ${num(a)}`;
+        b.innerHTML = `<p class="kl-note">${T.loading}</p>`;
+        try {
+          const t = await tafsirOf(s);
+          const g = (t.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
+          b.innerHTML = `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p><h4>${T.meanings}</h4>
+            ${g.length ? `<dl class="ks-mn">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl>` : `<p class="kl-small">${T.noMeanings}</p>`}
+            <p class="kl-small">${T.tafSrc}</p>`;
+        } catch (e) { b.innerHTML = `<p class="kl-note">${T.netErr}</p>`; }
+        return;
+      }
+      if (side.mode === 'search') {
+        $('ksT').textContent = `🔍 ${T.search}`;
+        if (!b.querySelector('#ksQ')) {
+          b.innerHTML = `<input type="search" id="ksQ" dir="rtl" placeholder="${T.srchPh}"><div id="ksR"></div>`;
+          let tm = null; $('ksQ').oninput = () => { clearTimeout(tm); tm = setTimeout(() => runSearch($('ksQ').value), 300); };
+        }
+        if ($('ksQ').value !== side.q) { $('ksQ').value = side.q; runSearch(side.q); }
+        $('ksQ').focus();
+      }
+    }
+    let sseq = 0;
+    async function runSearch(q) {
+      side.q = q = (q || '').trim(); const my = ++sseq, box = $('ksR'); if (!box) return;
+      if (!q) { box.innerHTML = ''; return; }
+      box.innerHTML = `<p class="kl-small">${T.loading}</p>`;
+      try { side.res = await window.RafiqSearch.find(q); } catch (e) { box.innerHTML = `<p class="kl-small">${T.netErr}</p>`; return; }
+      if (my !== sseq) return;
+      side.shown = 0;
+      box.innerHTML = side.res.hits.length ? `<p class="ks-n">${T.srchN(num(side.res.hits.length))}</p>` : `<p class="kl-small">${T.srchNone}</p>`;
+      moreResults();
+    }
+    async function moreResults() {
+      const box = $('ksR'), r = side.res, part = r.hits.slice(side.shown, side.shown + 20); side.shown += part.length;
+      box.querySelector('.ks-more')?.remove();
+      box.insertAdjacentHTML('beforeend', part.map(([s, a]) => `<div class="ks-r" data-s="${s}" data-a="${a}"><div class="ks-rh"><b>${esc(R.sname(s))} · ${num(a)}</b>
+          <span><button type="button" data-k="play">▶</button><button type="button" data-k="show">${T.show}</button><button type="button" data-k="tf">📚</button></span></div>
+        <p class="ks-q">${window.RafiqSearch.mark(s, a, r.terms, esc)}</p><p class="ks-rt" data-tf="${s}:${a}"></p></div>`).join('')
+        + (side.shown < r.hits.length ? `<button type="button" class="ks-more">${T.more}</button>` : ''));
+      if (!hasTafsir) return;
+      for (const s of [...new Set(part.map(h => h[0]))]) {
+        try { const t = await tafsirOf(s); part.filter(h => h[0] === s).forEach(([, a]) => { const el = box.querySelector(`[data-tf="${s}:${a}"]`); if (el) el.textContent = t.m[a - 1]; }); } catch (e) {}
+      }
+    }
+    $('ksX').onclick = closeSide;
+    $('klSide').onclick = async e => {
+      if (e.target.closest('.ks-more')) { moreResults(); return; }
+      const k = e.target.closest('[data-k]'), r = e.target.closest('.ks-r'); if (!k || !r) return;
+      const s = +r.dataset.s, a = +r.dataset.a;
+      if (k.dataset.k === 'tf') { openSide('tafsir', [s, a]); return; }
+      // show (and play) the ayah on the board; the search stays open beside it
+      await load(s, a, a); if (k.dataset.k === 'play') play();
+    };
+
     // ---------- choose a surah and range inside the screen ----------
     function picker() {
       pause();
@@ -342,6 +435,9 @@
     $('kHide').onchange = e => { st.lvl = +e.target.value; draw(); };
     $('kRec').onchange = async e => { R.P.reciter = e.target.value; const p = st.playing; pause(); au.removeAttribute('src'); await loadTiming(st.s); draw(); if (p) play(); };
     $('kPick').onclick = picker;
+    $('kTaf').onclick = () => CMDS[side.mode === 'tafsir' ? 'tafsir_off' : 'tafsir_on']();
+    $('kSrch').onclick = () => CMDS[side.mode === 'search' ? 'search_close' : 'search_open']();
+    $('kSet').onclick = () => { st.panel = !st.panel; draw(); showBar(); };
     $('kHl').onclick = () => { st.wordHl = !st.wordHl; replan(); };
     $('kEcho').onclick = () => CMDS[st.echo ? 'echo_off' : 'echo_on']();
     $('kEchoU').onchange = e => { st.echoUnit = e.target.value; replan(); };
@@ -378,23 +474,27 @@
       hide_words: () => { st.lvl = Math.min(3, st.lvl + 1); draw(); }, show_words: () => { st.lvl = 0; draw(); },
       echo_on: () => { st.echo = true; replan(); }, echo_off: () => { st.echo = false; replan(); },
       tajweed_on: () => { if (!hasPages) return; st.tj = true; draw(); }, tajweed_off: () => { st.tj = false; draw(); },
+      tafsir_on: () => { if (hasTafsir) { openSide('tafsir'); draw(); } }, tafsir_off: () => { if (side.mode === 'tafsir') closeSide(); draw(); },
+      search_open: m => { if (m && typeof m.q === 'string') side.q = m.q; openSide('search'); draw(); }, search_close: () => { if (side.mode === 'search') closeSide(); draw(); },
       word_on: () => { if (!(synced() || WORD_AUDIO)) return; st.words = true; replan(); }, word_off: () => { st.words = false; replan(); }
     };
     addEventListener('message', e => {
       if (!io.ORIGINS.includes(e.origin) || e.source !== window.parent) return;
       const m = e.data;
       if (!m || m.type !== 'klassi-cmd' || m.v !== 1 || !Object.prototype.hasOwnProperty.call(CMDS, m.cmd)) return;
-      CMDS[m.cmd]();
+      CMDS[m.cmd](m);
     });
 
     // ---------- start: timing index and pages are optional (data/ may be missing) ----------
     (async () => {
       [TIDX, META] = await Promise.all([getJSON('data/timing/index.json').catch(() => ({})), getJSON('data/meta.json').catch(() => null)]);
-      hasPages = !!META && await fetch('data/pages/001.json', { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+      [hasPages, hasTafsir] = await Promise.all(['data/pages/001.json', 'data/tafsir/001.json'].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok).catch(() => false)));
+      hasPages = hasPages && !!META;
       fillRec();
       const v = io.validate(R.Q, qs);
       if (qs.get('surah') && !v.err) await load(v.s, v.a, v.b); else { text.innerHTML = `<span class="kl-note">${T.pick}</span>`; draw(); picker(); }
-      showBar();
+      if (qs.get('tafsir') === '1') CMDS.tafsir_on(); else if (qs.has('q')) CMDS.search_open();
+      if (!pin) kl.classList.add('bare'); // starts hidden: the ⌄ button, a touch or the mouse at the top shows it
     })();
     io.post({ type: 'rafiq-ready', v: 1, mode: 'class' });
     window.RafiqClass.state = st; window.RafiqClass.cmd = c => CMDS[c] && CMDS[c](); // for tests
