@@ -3,7 +3,7 @@
 const T = {
   ar: {
     app: 'رفيق الحفظ', navHome: 'الرئيسية', navSurahs: 'السور', navReview: 'المراجعة',
-    credit: 'نص المصحف: موسوعة القرآن الكريم (quranenc.com) · الترجمة والنطق اللاتيني: tanzil.net · التلاوات: everyayah.com',
+    credit: 'نص المصحف: موسوعة القرآن الكريم (quranenc.com) · الترجمة الإنجليزية: مركز روّاد للترجمة، الإصدار 1.0.22 (QuranEnc.com) · التلاوات: everyayah.com',
     dueToday: 'آية للمراجعة اليوم', memorized: 'آية محفوظة', units: 'مقطع', streak: 'أيام متتالية',
     startReview: 'ابدأ المراجعة', continueMem: 'أكمل الحفظ', pickSurah: 'اختر سورة للحفظ',
     search: 'ابحث باسم السورة أو رقمها', verses: 'آية', meccan: 'مكية', medinan: 'مدنية',
@@ -40,7 +40,7 @@ const T = {
   },
   en: {
     app: 'Hifz Companion', navHome: 'Home', navSurahs: 'Surahs', navReview: 'Review',
-    credit: 'Quran text: The Noble Qur\'an Encyclopedia (quranenc.com) · Translation & transliteration: tanzil.net · Recitations: everyayah.com',
+    credit: 'Quran text: The Noble Qur\'an Encyclopedia (quranenc.com) · English translation: Rowwad Translation Center, version 1.0.22 (QuranEnc.com) · Recitations: everyayah.com',
     dueToday: 'verses due today', memorized: 'verses memorized', units: 'passages', streak: 'day streak',
     startReview: 'Start review', continueMem: 'Continue memorizing', pickSurah: 'Pick a surah to memorize',
     search: 'Search by surah name or number', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan',
@@ -125,7 +125,7 @@ audio.onerror = () => {
   if (!/[?&]r=1$/.test(audio.src)) { audio.src = audio.src.split('?')[0] + '?r=1'; audio.play().catch(() => {}); return; }
   toast(t('audioErr')); stopAudio();
 };
-function stopAudio() { queue = []; audio.pause(); audio.removeAttribute('src'); const f = onStep; onStep = null; f && f(null); }
+function stopAudio() { window.RafiqSync && window.RafiqSync.stop(); queue = []; audio.pause(); audio.removeAttribute('src'); const f = onStep; onStep = null; f && f(null); }
 const repeated = (s, from, to, n) => { const l = []; for (let a = from; a <= to; a++) for (let i = 0; i < n; i++) l.push([s, a]); return l; };
 
 function toast(msg) {
@@ -217,16 +217,17 @@ function toolbar() {
     <label>${t('reciter')} <select id="rc">${RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
     <label>${t('repeat')} <select id="rp">${[1, 3, 5, 7, 10].map(n => `<option ${n == P.rep ? 'selected' : ''} value="${n}">${num(n)}×</option>`).join('')}</select></label>
     <label><input type="checkbox" id="ten" ${P.en ? 'checked' : ''}> ${t('showEn')}</label>
-    <label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>
   </div>`;
 }
 function bindToolbar(redraw) {
   $('#rc').onchange = e => { P.reciter = e.target.value; save(); };
   $('#rp').onchange = e => { P.rep = +e.target.value; save(); };
   $('#ten').onchange = e => { P.en = e.target.checked; save(); redraw(); };
-  $('#ttr').onchange = e => { P.tr = e.target.checked; save(); redraw(); };
+  // transliteration removed: Tanzil's is for non-commercial use only
 }
-function verseExtras(v) { return (P.tr ? `<div class="tr">${esc(v[2])}</div>` : '') + (P.en ? `<div class="en">${esc(v[1])}</div>` : ''); }
+// English: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
+const enHTML = v => `${esc(v[1])}${v[3] ? `<small class="fn">${esc(v[3])}</small>` : ''}`;
+function verseExtras(v) { return P.en ? `<div class="en">${enHTML(v)}</div>` : ''; }
 
 function read(s) {
   if (!(s >= 1 && s <= 114)) return go('surahs');
@@ -452,7 +453,7 @@ async function showTafsir(s, a, box) {
       if (txt) try { localStorage.setItem(k, txt); } catch (e) {}
     } catch (e) {}
   }
-  box.innerHTML = txt ? `<div class="tfbox"><b>${t('tafsirSrc')}</b><p dir="rtl">${esc(txt)}</p>${P.lang === 'en' ? `<p dir="ltr">${esc(Q[s - 1].v[a - 1][1])}</p>` : ''}</div>` : `<p class="note">${t('tafsirErr')}</p>`;
+  box.innerHTML = txt ? `<div class="tfbox"><b>${t('tafsirSrc')}</b><p dir="rtl">${esc(txt)}</p>${P.lang === 'en' ? `<p dir="ltr">${enHTML(Q[s - 1].v[a - 1])}</p>` : ''}</div>` : `<p class="note">${t('tafsirErr')}</p>`;
 }
 
 // ---------- offline audio download ----------
@@ -671,7 +672,7 @@ function loadEmbed() {
 // what embed.js may use from the app
 // what ui.js (the new screens) may use from the core
 window.RafiqCore = { get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
-  loadRecite, loadScripts, dueUnits, streak, logToday, addDays, dayStr, daysUntil, unitName, RECITERS, url, nextInt, grade, chooseRange, downloadSurah, wordsHTML, stopRec, route: () => route(), T };
+  loadRecite, loadScripts, enHTML, dueUnits, streak, logToday, addDays, dayStr, daysUntil, unitName, RECITERS, url, nextInt, grade, chooseRange, downloadSurah, wordsHTML, stopRec, route: () => route(), T };
 const API = { get Q() { return Q; }, P, t, esc, num, sname, playList, repeated, stopAudio, correct, toast, getMr: () => mr, setMr: m => { mr = m; }, stopRec, loadRecite, loadScripts, RECITERS };
 // ---------- letters and their qualities ----------
 const SIFA = k => SIFAT.find(x => x.k === k);

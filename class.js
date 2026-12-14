@@ -8,14 +8,14 @@
       ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار',
       wordHl: 'تلوين الكلمات', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
       echoTimes: n => n === 1 ? 'مرة' : 'مرات', tajweed: 'ألوان التجويد', allRules: 'كل الأحكام', lessonRules: 'أحكام الدرس بس', legend: 'مفتاح الألوان',
-      words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · السراج: QuranEnc' },
+      trans: 'الترجمة', words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · السراج: QuranEnc', rules: 'الأحكام', rulesIn: 'أحكام الآية', noRules: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', tuhfah: 'تحفة الأطفال (الجمزوري)', jazariyyah: 'المقدمة الجزرية (ابن الجزري)', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.' },
     en: { play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', again: 'Again', times: 'times', speed: 'Speed',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', hide: 'Hide', levels: ['Shown', 'Half the words', 'First letters', 'Hidden'], change: 'Change surah',
       pick: 'Choose the surah and ayahs', surah: 'Surah', from: 'From ayah', to: 'To ayah', show: 'Show', loading: 'Loading…', netErr: 'Could not load. Check the internet.',
       ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons',
       wordHl: 'Highlight words', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
       echoTimes: n => n === 1 ? 'time' : 'times', tajweed: 'Tajweed colors', allRules: 'All rules', lessonRules: 'Lesson rules only', legend: 'Color key',
-      words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · as-Siraj: QuranEnc' }
+      trans: 'Translation', words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · as-Siraj: QuranEnc', rules: 'Rules', rulesIn: 'Rules in this ayah', noRules: 'No colored rules in this ayah.', fromMatn: 'From the poem', tuhfah: 'Tuhfat al-Atfal (al-Jamzuri)', jazariyyah: 'al-Muqaddimah al-Jazariyyah (Ibn al-Jazari)', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.' }
   };
   const pad = n => String(n).padStart(3, '0');
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -33,6 +33,7 @@
     ['idgham_shafawi', 'إدغام شفوي', 'Labial idgham', ['idgham_shafawi']], ['idgham_wo_ghunnah', 'إدغام بغير غنة', 'Idgham without ghunnah', ['idgham_no_ghunnah']],
     ['idgham_mutajanisayn', 'إدغام متجانسين', 'Idgham (similar letters)', []], ['idgham_mutaqaribayn', 'إدغام متقاربين', 'Idgham (close letters)', []],
     ['qalaqah', 'قلقلة', 'Qalqalah', ['qalqalah']], ['laam_shamsiyah', 'لام شمسية', 'Sun lam', ['lam_shamsiyya']], ['ham_wasl', 'همزة وصل', 'Connecting hamza', []], ['slnt', 'لا يُنطق', 'Not pronounced', []]];
+  const RULE_MATN = (window.RafiqRules || {}).MAP || {}; // rules.js
   const WAQF = /[ۖ-ۛ]/;
   const firstLetter = h => { const t = plain(h); const m = t.match(/^[\s\S][ً-ٰٟۖ-ۭ]*/); return m ? m[0] : t[0]; };
 
@@ -48,12 +49,12 @@
       wordHl: qs.get('wordhl') !== '0', panel: qs.get('panel') === '1',
       echo: on('echo'), echoUnit: qs.get('echo_unit') === 'seg' ? 'seg' : 'ayah', echoX: [1, 1.2, 1.5, 2].includes(+qs.get('echo_x')) ? +qs.get('echo_x') : 1.2,
       echoN: Math.max(1, Math.min(5, +qs.get('echo_n') || 1)),
-      tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
+      tr: on('translation'), tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
       words: on('words'), thenAyah: on('words_then_ayah') };
     const W = {}, TJW = {}, TIM = {};
     let TIDX = {}, META = null, hasPages = false, hasTafsir = false, lessonCls = null;
     const TAF = {}; const tafsirOf = s => TAF[s] ||= getJSON(`data/tafsir/${pad(s)}.json`).catch(e => { delete TAF[s]; throw e; });
-    const side = { mode: null, at: null, q: qs.get('q') || '', res: null, shown: 0 };
+    const side = { mode: null, rule: null, at: null, q: qs.get('q') || '', res: null, shown: 0 };
     // the rules of the lesson (rubric=… as in task mode), as cpfair classes
     try {
       const rb = qs.get('rubric') && window.RafiqTajweed ? window.RafiqTajweed.parseRubric(qs.get('rubric')) : null;
@@ -77,7 +78,7 @@
           <button id="kNext" aria-label="${T.next}">⏭</button>
           <button id="kAgain" aria-label="${T.again}">🔁</button>
         </div>
-        <button class="kl-set" id="kTaf" hidden>📚 ${T.tafsir}</button><button class="kl-set" id="kSrch">🔍 ${T.search}</button>
+        <button class="kl-set" id="kTaf" hidden>📚 ${T.tafsir}</button><button class="kl-set" id="kSrch">🔍 ${T.search}</button><button class="kl-set" id="kRules" hidden>📜 ${T.rules}</button><button class="kl-set" id="kTr">🌐 ${T.trans}</button>
         <button class="kl-set" id="kSet" aria-expanded="false">⚙ ${T.settings}</button>
         <div class="kl-panel" id="klPanel">
         <div class="kl-opt">
@@ -107,6 +108,7 @@
       <div class="kl-stage" id="klStage"><div class="kl-text" id="klText"></div>
         <div class="kl-echo" id="klEcho" hidden><b>🔁 ${T.echoNow}</b><small id="klEchoN"></small><div class="kl-eb"><i id="klEchoBar"></i></div></div>
         <div class="kl-leg" id="klLeg" hidden></div></div>
+      <div class="kl-tr" id="klTr" dir="ltr" lang="en" hidden></div>
       <aside class="kl-side" id="klSide" hidden><div class="ks-h"><b id="ksT"></b><button type="button" id="ksX" aria-label="${T.close}">✕</button></div><div class="ks-b" id="ksB"></div></aside>
       <div class="kl-foot" id="klFoot"></div>
     </div>`;
@@ -211,6 +213,12 @@
       $('kLeg').classList.toggle('on', st.legend);
       $('kTaf').hidden = !hasTafsir; $('kTaf').classList.toggle('on', side.mode === 'tafsir'); $('kSrch').classList.toggle('on', side.mode === 'search');
       if (side.mode === 'tafsir' && !side.at && $('ksT').dataset.at !== st.s + ':' + st.i) { $('ksT').dataset.at = st.s + ':' + st.i; drawSide(); }
+      $('kRules').hidden = !hasPages; $('kRules').classList.toggle('on', side.mode === 'rules');
+      // English under the ayah: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
+      const v = R.Q[st.s - 1].v[st.i - 1] || []; $('kTr').classList.toggle('on', st.tr);
+      $('klTr').hidden = !(st.tr && v[1]);
+      if (st.tr && v[1]) $('klTr').innerHTML = `<p>${esc(v[1])}</p>${v[3] ? `<small>${esc(v[3])}</small>` : ''}<i>Rowwad Translation Center · QuranEnc.com v1.0.22</i>`;
+      if (side.mode === 'rules' && $('ksT').dataset.at !== 'r' + st.s + ':' + st.i) { $('ksT').dataset.at = 'r' + st.s + ':' + st.i; drawSide(); }
       $('klPanel').hidden = !st.panel; $('kSet').classList.toggle('on', st.panel); $('kSet').setAttribute('aria-expanded', String(st.panel));
       drawLegend();
       fit();
@@ -324,7 +332,7 @@
 
     // ---------- side panel: tafsir of the ayah on the board, or search (the board keeps its ayah) ----------
     function openSide(mode, at) {
-      side.mode = mode; side.at = at || null;
+      side.mode = mode; side.at = at || null; $('ksT').dataset.at = '';
       kl.classList.add('side'); $('klSide').hidden = false; drawSide(); fit();
     }
     function closeSide() { side.mode = null; kl.classList.remove('side'); $('klSide').hidden = true; fit(); }
@@ -341,6 +349,19 @@
             ${g.length ? `<dl class="ks-mn">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl>` : `<p class="kl-small">${T.noMeanings}</p>`}
             <p class="kl-small">${T.tafSrc}</p>`;
         } catch (e) { b.innerHTML = `<p class="kl-note">${T.netErr}</p>`; }
+        return;
+      }
+      if (side.mode === 'rules') {
+        $('ksT').textContent = `📜 ${T.rulesIn} · ${R.sname(st.s)} ${num(st.i)}`;
+        const used = new Set(), t = document.createElement('span');
+        (W[st.i] || []).forEach((w, j) => { t.innerHTML = TJW[`${st.s}:${st.i}:${j + 1}`] || ''; t.querySelectorAll('[class^="t-"]').forEach(x => used.add(x.className.slice(2))); });
+        const M = window.MATN || {}, rules = TJ.filter(r => used.has(r[0]));
+        b.innerHTML = rules.length ? rules.map(r => {
+          const secs = (RULE_MATN[r[0]] || []).map(([m, title]) => { const sec = (M[m] || []).find(x => x.t === title); return sec ? { m, sec } : null; }).filter(Boolean);
+          return `<section class="ks-rule${side.rule === r[0] ? ' on' : ''}" data-r="${r[0]}"><h4><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</h4>
+            ${secs.map(({ m, sec }) => `<p class="kl-small">${T.fromMatn}: ${T[m]} · ${esc(sec.t)}</p><div class="ks-matn" dir="rtl">${sec.l.map(l => `<p><span>${esc(l[1])}</span><span>${esc(l[2])}</span><i>${num(l[0])}</i></p>`).join('')}</div>`).join('')}</section>`;
+        }).join('') + `<p class="kl-small">${T.rulesNote}</p>` : `<p class="kl-note">${T.noRules}</p>`;
+        const on = b.querySelector('.ks-rule.on'); if (on) on.scrollIntoView({ block: 'start' });
         return;
       }
       if (side.mode === 'search') {
@@ -436,6 +457,8 @@
     $('kRec').onchange = async e => { R.P.reciter = e.target.value; const p = st.playing; pause(); au.removeAttribute('src'); await loadTiming(st.s); draw(); if (p) play(); };
     $('kPick').onclick = picker;
     $('kTaf').onclick = () => CMDS[side.mode === 'tafsir' ? 'tafsir_off' : 'tafsir_on']();
+    $('kTr').onclick = () => CMDS[st.tr ? 'translation_off' : 'translation_on']();
+    $('kRules').onclick = () => CMDS[side.mode === 'rules' ? 'rules_off' : 'rules_on']();
     $('kSrch').onclick = () => CMDS[side.mode === 'search' ? 'search_close' : 'search_open']();
     $('kSet').onclick = () => { st.panel = !st.panel; draw(); showBar(); };
     $('kHl').onclick = () => { st.wordHl = !st.wordHl; replan(); };
@@ -449,6 +472,7 @@
     if ($('kTjOnly')) $('kTjOnly').onchange = e => { st.tjOnly = e.target.value; draw(); };
     $('kLeg').onclick = () => { st.legend = !st.legend; draw(); };
     text.onclick = e => {
+      if (side.mode === 'rules') { const c = e.target.closest('[class^="t-"]'); if (c) { side.rule = c.className.slice(2); drawSide(); } }
       const w = e.target.closest('.kw'); if (!w || st.playing) return;
       const j = +w.dataset.j; mark(j);
       const wt = wordTimes(st.i);
@@ -475,6 +499,8 @@
       echo_on: () => { st.echo = true; replan(); }, echo_off: () => { st.echo = false; replan(); },
       tajweed_on: () => { if (!hasPages) return; st.tj = true; draw(); }, tajweed_off: () => { st.tj = false; draw(); },
       tafsir_on: () => { if (hasTafsir) { openSide('tafsir'); draw(); } }, tafsir_off: () => { if (side.mode === 'tafsir') closeSide(); draw(); },
+      translation_on: () => { st.tr = true; draw(); }, translation_off: () => { st.tr = false; draw(); },
+      rules_on: () => { if (!hasPages) return; st.tj = true; side.rule = null; openSide('rules'); draw(); }, rules_off: () => { if (side.mode === 'rules') closeSide(); draw(); },
       search_open: m => { if (m && typeof m.q === 'string') side.q = m.q; openSide('search'); draw(); }, search_close: () => { if (side.mode === 'search') closeSide(); draw(); },
       word_on: () => { if (!(synced() || WORD_AUDIO)) return; st.words = true; replan(); }, word_off: () => { st.words = false; replan(); }
     };
@@ -493,7 +519,7 @@
       fillRec();
       const v = io.validate(R.Q, qs);
       if (qs.get('surah') && !v.err) await load(v.s, v.a, v.b); else { text.innerHTML = `<span class="kl-note">${T.pick}</span>`; draw(); picker(); }
-      if (qs.get('tafsir') === '1') CMDS.tafsir_on(); else if (qs.has('q')) CMDS.search_open();
+      if (qs.get('tafsir') === '1') CMDS.tafsir_on(); else if (qs.has('q')) CMDS.search_open(); else if (qs.get('rules_panel') === '1') CMDS.rules_on();
       if (!pin) kl.classList.add('bare'); // starts hidden: the ⌄ button, a touch or the mouse at the top shows it
     })();
     io.post({ type: 'rafiq-ready', v: 1, mode: 'class' });

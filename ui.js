@@ -44,7 +44,8 @@
       pTitle: 'صفحة ولي الأمر', pMem: 'آية محفوظة', pSurahs: 'سورة كاملة', pStreak: 'يوم متتالي', pDays: 'آخر ١٤ يوم',
       pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
-      sources: 'المصادر'
+      sources: 'المصادر',
+      echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
     },
     en: {
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
@@ -72,7 +73,8 @@
       pTitle: 'Parent page', pMem: 'ayahs memorized', pSurahs: 'full surahs', pStreak: 'day streak', pDays: 'Last 14 days',
       pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
-      sources: 'Sources'
+      sources: 'Sources',
+      echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
     }
   };
   const x = (k, o = {}) => String((X[P.lang] || X.ar)[k] ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
@@ -109,13 +111,37 @@
   // ---------- word audio ----------
   const wa = new Audio();
   function playWord(s, a, w, el) {
-    if (!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO)) return; // off until there is permission
+    if (!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO)) { window.RafiqSync && window.RafiqSync.word(s, a, w, el); return; } // the reciter's own word, cut by real timing
     C.stopAudio();
     wa.src = `https://audio.qurancdn.com/wbw/${pad(s)}_${pad(a)}_${pad(w)}.mp3`;
     wa.play().catch(e => { if (e && e.name !== 'AbortError') C.toast(C.t('audioErr')); });
     if (el) { document.querySelectorAll('.wplay').forEach(e => e.classList.remove('wplay')); el.classList.add('wplay'); wa.onended = () => el.classList.remove('wplay'); }
   }
   const stopAll = () => { C.stopAudio(); wa.pause(); };
+  const SY = window.RafiqSync, RU = window.RafiqRules;
+  def('echo', 0);
+  // "repeat after the reciter": a pause after each ayah with a shrinking bar
+  function echoBar(ms) {
+    let e = $('#echo');
+    if (!ms) { e && e.remove(); return; }
+    if (!e) { e = document.createElement('div'); e.id = 'echo'; e.className = 'echo'; document.body.append(e); }
+    e.innerHTML = `<b>${x('echoNow')}</b><i style="animation-duration:${ms}ms"></i>`;
+  }
+  const echoSel = () => `<select id="ech" aria-label="${x('echo')}" title="${x('echo')}"><option value="0">🔁 ${x('echoS')} ✕</option>${[1, 1.5, 2].map(v => `<option value="${v}" ${P.echo === v ? 'selected' : ''}>🔁 ${x('echoS')} ×${num(v)}</option>`).join('')}</select>`;
+  // the rules of one ayah, each with the poem verses that state it (from matn.js, quoted as they are)
+  function rulesHTML(html, only) {
+    const used = RU.used(html), lang = P.lang;
+    const list = TJ.filter(r => used.has(r[0]) && (!only || r[0] === only));
+    if (!list.length) return `<p class="note">${x('rulesNone')}</p>`;
+    return list.map(r => `<section class="rl"><h4><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</h4>${RU.sections(r[0]).map(o => `<p class="note">${x('fromMatn')}: ${o.name[lang === 'ar' ? 0 : 1]} · ${esc(o.sec.t)}</p>
+      <div class="matnv" dir="rtl">${o.sec.l.map(l => `<p><i>${num(l[0])}</i><span>${esc(l[1])}</span><span>${esc(l[2])}</span></p>`).join('')}</div>`).join('')}</section>`).join('') + `<p class="note">${x('rulesNote')}</p>`;
+  }
+  function ruleSheet(cls) {
+    const d = document.createElement('dialog'); d.className = 'sheet';
+    d.innerHTML = `<div class="sh-head"><b>${x('ruleVerses')}</b><button type="button" class="x" aria-label="close">✕</button></div>${rulesHTML(`<span class="t-${cls}">.</span>`, cls)}`;
+    document.body.append(d); const close = () => { d.close(); d.remove(); };
+    d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); }); d.showModal();
+  }
 
   // ---------- small helpers ----------
   const starsCount = () => Object.keys(S.stars).length;
@@ -276,13 +302,15 @@
       ${P.colors ? `<details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>` : ''}
       <p class="note center">${x('tapWord')}</p>
       <div class="mnav"><a class="btn" href="#page-${Math.min(604, p + 1)}">${P.lang === 'ar' ? '→' : '←'} ${x('nextP')}</a>
-        <button class="play" id="pp" aria-label="${x('playPage')}">▶</button>
+        <span class="pgp"><button class="play" id="pp" aria-label="${x('playPage')}">▶</button>${echoSel()}</span>
         <a class="btn" href="#page-${Math.max(1, p - 1)}">${x('prevP')} ${P.lang === 'ar' ? '←' : '→'}</a></div>`;
     const mp = $('#mp');
     fitPage(mp); if (document.fonts) document.fonts.ready.then(() => fitPage(mp));
     const ayahs = []; d.w.forEach(w => { if (!w[3]) ayahs.push([w[1], w[2]]); });
     const mark = cur => { mp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); if (cur) mp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`).forEach(e => e.classList.add('cur')); if (!cur) $('#pp').textContent = '▶'; };
-    $('#pp').onclick = () => { if ($('#pp').textContent === '■') { stopAll(); return; } $('#pp').textContent = '■'; C.playList(ayahs, mark); };
+    const lightW = (s, a, j) => { mp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0) { const e = mp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); e && e.classList.add('won'); } };
+    $('#ech').onchange = e => { P.echo = +e.target.value; save(); };
+    $('#pp').onclick = () => { if ($('#pp').textContent === '■') { stopAll(); return; } $('#pp').textContent = '■'; SY ? SY.play(ayahs, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : C.playList(ayahs, mark); };
     mp.onclick = e => {
       const w = e.target.closest('.mw'), ae = e.target.closest('.ae');
       if (w) {
@@ -290,7 +318,11 @@
         playWord(s, a, k, w);
         const ww = d.w.find(z => z[1] === s && z[2] === a && z[3] === k);
         const tip = $('#tip');
-        if (P.meanings && P.lang === 'en' && ww && (ww[5] || ww[6])) { tip.innerHTML = `<b>${esc(ww[6])}</b> — ${esc(ww[5])}`; tip.hidden = false; } else tip.hidden = true;
+        const tc = P.colors && e.target.closest('[class^="t-"]'), cls = tc && tc.className.slice(2), r = cls && TJ.find(z => z[0] === cls);
+        let tipH = P.meanings && P.lang === 'en' && ww && (ww[5] || ww[6]) ? `<b>${esc(ww[6])}</b> — ${esc(ww[5])}` : '';
+        if (r && RU && RU.sections(cls).length) tipH += `${tipH ? '<br>' : ''}<button type="button" class="tiprule" data-r="${cls}"><b class="t-${cls}">●</b> ${P.lang === 'ar' ? r[1] : r[2]} · 📜 ${x('ruleVerses')}</button>`;
+        tip.innerHTML = tipH; tip.hidden = !tipH;
+        const tb = tip.querySelector('.tiprule'); if (tb) tb.onclick = () => ruleSheet(tb.dataset.r);
       }
       if (ae) { const [s, a] = ae.dataset.a.split(':').map(Number); ayahSheet(s, a); }
     };
@@ -357,10 +389,10 @@
   // ---------- ayah sheet: listen, memorize, check, tafsir, explanation, meanings ----------
   async function ayahSheet(s, a) {
     const d = document.createElement('dialog'); d.className = 'sheet';
-    const tabs = [P.tafsir && ['tf', x('tafsir')], P.meanings && ['mn', x('meanings')]].filter(Boolean);
+    const tabs = [P.tafsir && ['tf', x('tafsir')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
     d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
       <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
-      ${P.lang === 'en' ? `<p class="sh-en">${esc(Q()[s - 1].v[a - 1][1])}</p>` : ''}
+      ${P.lang === 'en' ? `<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>` : ''}
       <div class="bar"><button class="deep" id="shp">▶ ${x('listen')}</button><select id="shr">${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === P.rep ? 'selected' : ''}>${num(n)} ${x('times')}</option>`).join('')}</select>
         <button id="shm">🧠 ${x('memHere')}</button><button id="shc">🎙️ ${x('checkHere')}</button></div>
       ${tabs.length ? `<div class="seg" id="sht">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div id="shb" class="sh-body"></div>` : ''}
@@ -376,6 +408,7 @@
       d.querySelectorAll('#sht button').forEach(b => b.classList.toggle('on', b.dataset.t === k));
       body.innerHTML = `<p class="note">${x('loading')}</p>`;
       try {
+        if (k === 'rl') { const ws = await ayahWordsPaged(s, a); body.innerHTML = rulesHTML(ws.map(w => w[4]).join(' ')); return; }
         const T = await tafsir(s);
         if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>`;
         if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
@@ -427,7 +460,7 @@
         <div class="btns">
           ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
           <button class="${word && !done ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
-          <select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
+          ${echoSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
           <button id="rc">🎙️ ${x('recite')}</button>
           ${!word ? `<button id="ln">🔗 ${x('link')}</button>` : ''}
         </div>
@@ -442,7 +475,9 @@
         if (el.classList.contains('first')) { el.classList.remove('first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; return; }
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
       $('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); };
-      $('#rp').onclick = () => C.playList(linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep), null);
+      $('#ech').onchange = e => { P.echo = +e.target.value; save(); };
+      const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0) { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
+      $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
       $('#rc').onclick = () => { stopAll(); C.go(`check-${s}-${linking ? a : i}-${i}`); };
       $('#hw') && ($('#hw').onclick = () => playWord(s, i, ws[wi][3], $('#mc .nextw')));
       $('#rw') && ($('#rw').onclick = () => { wi++; draw(); if (wi < ws.length) {} const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });
@@ -548,7 +583,7 @@
       </div>
       <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
-      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن) · alquran.cloud (التفسير الميسر) · everyayah.com (التلاوات)</p>`;
+      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) · alquran.cloud (التفسير الميسر) · everyayah.com و mp3quran.net (التلاوات) · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
