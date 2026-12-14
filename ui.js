@@ -45,7 +45,7 @@
       pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
       sources: 'المصادر',
-      mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
     },
     en: {
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
@@ -74,7 +74,7 @@
       pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
       sources: 'Sources',
-      mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
     }
   };
   const x = (k, o = {}) => String((X[P.lang] || X.ar)[k] ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
@@ -119,7 +119,12 @@
   }
   const stopAll = () => { C.stopAudio(); wa.pause(); };
   const SY = window.RafiqSync, RU = window.RafiqRules;
-  def('echo', 0);
+  def('echo', 0); def('hl', 'word');
+  // highlight while playing: word by word (only reciters with real timing), the whole ayah, or none
+  let SYNC = false; const syncNow = () => SY ? SY.synced().then(v => { SYNC = v; const o = $('#hlm [value=word]'); if (o) { o.disabled = o.hidden = !v; $('#hlm').value = hlMode(); } }) : 0;
+  const hlMode = () => P.hl === 'word' && !SYNC ? 'ayah' : P.hl;
+  const hlSel = () => `<select id="hlm" aria-label="${x('hl')}" title="${x('hl')}">${[['word', 'hlWord'], ['ayah', 'hlAyah'], ['off', 'hlOff']].map(([v, k]) => `<option value="${v}" ${hlMode() === v ? 'selected' : ''}>🖍 ${x(k)}</option>`).join('')}</select>`;
+  const hlBind = () => { $('#hlm').onchange = e => { P.hl = e.target.value; save(); }; syncNow(); };
   // "repeat after the reciter": a pause after each ayah with a shrinking bar
   function echoBar(ms) {
     let e = $('#echo');
@@ -302,14 +307,14 @@
       ${P.colors ? `<details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>` : ''}
       <p class="note center">${x('tapWord')}</p>
       <div class="mnav"><a class="btn" href="#page-${Math.min(604, p + 1)}">${P.lang === 'ar' ? '→' : '←'} ${x('nextP')}</a>
-        <span class="pgp"><button class="play" id="pp" aria-label="${x('playPage')}">▶</button>${echoSel()}</span>
+        <span class="pgp"><button class="play" id="pp" aria-label="${x('playPage')}">▶</button>${echoSel()}${hlSel()}</span>
         <a class="btn" href="#page-${Math.max(1, p - 1)}">${x('prevP')} ${P.lang === 'ar' ? '←' : '→'}</a></div>`;
     const mp = $('#mp');
     fitPage(mp); if (document.fonts) document.fonts.ready.then(() => fitPage(mp));
     const ayahs = []; d.w.forEach(w => { if (!w[3]) ayahs.push([w[1], w[2]]); });
-    const mark = cur => { mp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); if (cur) mp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`).forEach(e => e.classList.add('cur')); if (!cur) $('#pp').textContent = '▶'; };
-    const lightW = (s, a, j) => { mp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0) { const e = mp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); e && e.classList.add('won'); } };
-    $('#ech').onchange = e => { P.echo = +e.target.value; save(); };
+    const mark = cur => { mp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); if (cur && hlMode() === 'ayah') mp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`).forEach(e => e.classList.add('cur')); if (!cur) $('#pp').textContent = '▶'; };
+    const lightW = (s, a, j) => { mp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = mp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); e && e.classList.add('won'); } };
+    $('#ech').onchange = e => { P.echo = +e.target.value; save(); }; hlBind();
     $('#pp').onclick = () => { if ($('#pp').textContent === '■') { stopAll(); return; } $('#pp').textContent = '■'; SY ? SY.play(ayahs, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : C.playList(ayahs, mark); };
     mp.onclick = e => {
       const w = e.target.closest('.mw'), ae = e.target.closest('.ae');
@@ -410,8 +415,9 @@
       try {
         if (k === 'rl') { const ws = await ayahWordsPaged(s, a); body.innerHTML = rulesHTML(ws.map(w => w[4]).join(' ')); return; }
         const T = await tafsir(s);
-        if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>`;
-        if (k === 'mk') body.innerHTML = T.k ? `<p dir="rtl">${esc(T.k[a - 1])}</p><p class="note">${x('mukhtasarSrc')}</p>` : `<p class="note">${x('noDataT')}</p>`;
+        const enN = () => { const v = Q()[s - 1].v[a - 1]; return v && v[1] ? `<div class="sh-ennote" dir="ltr" lang="en"><b>${x('enNotes')}</b><p>${C.enHTML(v)}</p></div>` : ''; };
+        if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>${enN()}`;
+        if (k === 'mk') body.innerHTML = T.k ? `<p dir="rtl">${esc(T.k[a - 1])}</p><p class="note">${x('mukhtasarSrc')}</p>${enN()}` : `<p class="note">${x('noDataT')}</p>`;
         if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
         if (k === 'mn') {
           const g = (T.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
@@ -461,7 +467,7 @@
         <div class="btns">
           ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
           <button class="${word && !done ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
-          ${echoSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
+          ${echoSel()}${hlSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
           <button id="rc">🎙️ ${x('recite')}</button>
           ${!word ? `<button id="ln">🔗 ${x('link')}</button>` : ''}
         </div>
@@ -477,8 +483,9 @@
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
       $('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); };
       $('#ech').onchange = e => { P.echo = +e.target.value; save(); };
-      const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0) { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
-      $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
+      hlBind();
+      const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
+      $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
       $('#rc').onclick = () => { stopAll(); C.go(`check-${s}-${linking ? a : i}-${i}`); };
       $('#hw') && ($('#hw').onclick = () => playWord(s, i, ws[wi][3], $('#mc .nextw')));
       $('#rw') && ($('#rw').onclick = () => { wi++; draw(); if (wi < ws.length) {} const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });

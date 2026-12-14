@@ -79,3 +79,4 @@ dialog.kl-pick .kl-main{width:100%;margin-top:12px;min-height:52px;background:va
 .kl-tr p{margin:0}.kl-tr small{display:block;white-space:pre-line;font-size:.55em;opacity:.7;margin-top:.3em}.kl-tr i{display:block;font-size:.45em;opacity:.5;font-style:normal;margin-top:.2em}
 .kl.side .kl-tr{margin-inline-end:34%}
 .kl-tr .kl-tl{font-style:italic;opacity:.85;margin-bottom:.2em}
+.ks-en{border-top:1px solid var(--line,#e5e0d5);margin-top:.6em;padding-top:.4em;text-align:left}.ks-en .ks-tf{font-family:inherit;font-size:1em}.ks-fn{white-space:pre-line;font-size:.8em;opacity:.75}

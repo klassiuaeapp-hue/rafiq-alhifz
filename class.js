@@ -6,16 +6,16 @@
       byAyah: 'آية آية', byWord: 'كلمة كلمة', hide: 'إخفاء', levels: ['ظاهرة', 'نصف الكلمات', 'أوائل الكلمات', 'مخفية'], change: 'غيّر السورة',
       pick: 'اختر السورة والآيات', surah: 'السورة', from: 'من آية', to: 'إلى آية', show: 'اعرض', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل، تأكد من الإنترنت.',
       ayah: 'آية', of: 'من', reciter: 'الشيخ', tapHint: 'المس الشاشة لإظهار الأزرار',
-      wordHl: 'تلوين الكلمات', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
+      wordHl: 'تلوين الكلمات', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoNow: 'ردّدوا الآن', afterAyah: 'بعد كل آية', afterSeg: 'بعد كل مقطع',
       echoTimes: n => n === 1 ? 'مرة' : 'مرات', tajweed: 'ألوان التجويد', allRules: 'كل الأحكام', lessonRules: 'أحكام الدرس بس', legend: 'مفتاح الألوان',
-      trans: 'الترجمة', words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', mukhtasar: 'المختصر في التفسير', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · المختصر: مركز تفسير، QuranEnc · السراج: QuranEnc', rules: 'الأحكام', rulesIn: 'أحكام الآية', noRules: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', tuhfah: 'تحفة الأطفال (الجمزوري)', jazariyyah: 'المقدمة الجزرية (ابن الجزري)', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.' },
+      trans: 'الترجمة', words: 'كلمة كلمة', thenAyah: 'ثم الآية كاملة', synced: 'توقيت كلمات حقيقي', settings: 'الإعدادات', tafsir: 'التفسير', search: 'بحث', muyassar: 'التفسير الميسّر', mukhtasar: 'المختصر في التفسير', enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com)', meanings: 'معاني الكلمات (السراج)', noMeanings: 'مفيش كلمات غريبة في الآية دي.', close: 'إغلاق', srchPh: 'اكتب كلمة أو أكتر', srchN: n => `${n} آية`, srchNone: 'مفيش آيات فيها الكلمات دي.', show: '📖 اعرض', more: 'اعرض أكتر', tafSrc: 'التفسير الميسّر: مجمع الملك فهد · المختصر: مركز تفسير، QuranEnc · السراج: QuranEnc', rules: 'الأحكام', rulesIn: 'أحكام الآية', noRules: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', tuhfah: 'تحفة الأطفال (الجمزوري)', jazariyyah: 'المقدمة الجزرية (ابن الجزري)', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.' },
     en: { play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', again: 'Again', times: 'times', speed: 'Speed',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', hide: 'Hide', levels: ['Shown', 'Half the words', 'First letters', 'Hidden'], change: 'Change surah',
       pick: 'Choose the surah and ayahs', surah: 'Surah', from: 'From ayah', to: 'To ayah', show: 'Show', loading: 'Loading…', netErr: 'Could not load. Check the internet.',
       ayah: 'Ayah', of: 'of', reciter: 'Reciter', tapHint: 'Touch the screen to show the buttons',
-      wordHl: 'Highlight words', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
+      wordHl: 'Highlight words', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoNow: 'Repeat now', afterAyah: 'after each ayah', afterSeg: 'after each phrase',
       echoTimes: n => n === 1 ? 'time' : 'times', tajweed: 'Tajweed colors', allRules: 'All rules', lessonRules: 'Lesson rules only', legend: 'Color key',
-      trans: 'Translation', words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', mukhtasar: 'Al-Mukhtasar fi at-Tafsir (Arabic)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · al-Mukhtasar: Markaz Tafsir, QuranEnc · as-Siraj: QuranEnc', rules: 'Rules', rulesIn: 'Rules in this ayah', noRules: 'No colored rules in this ayah.', fromMatn: 'From the poem', tuhfah: 'Tuhfat al-Atfal (al-Jamzuri)', jazariyyah: 'al-Muqaddimah al-Jazariyyah (Ibn al-Jazari)', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.' }
+      trans: 'Translation', words: 'Word by word', thenAyah: 'then the whole ayah', synced: 'real word timing', settings: 'Settings', tafsir: 'Tafsir', search: 'Search', muyassar: 'Tafsir al-Muyassar (Arabic)', mukhtasar: 'Al-Mukhtasar fi at-Tafsir (Arabic)', enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com)', meanings: 'Word meanings (as-Siraj, Arabic)', noMeanings: 'No difficult words in this ayah.', close: 'Close', srchPh: 'Type Arabic words', srchN: n => `${n} ayahs`, srchNone: 'No ayah has these words.', show: '📖 Show', more: 'Show more', tafSrc: 'Tafsir al-Muyassar: King Fahd Complex · al-Mukhtasar: Markaz Tafsir, QuranEnc · as-Siraj: QuranEnc', rules: 'Rules', rulesIn: 'Rules in this ayah', noRules: 'No colored rules in this ayah.', fromMatn: 'From the poem', tuhfah: 'Tuhfat al-Atfal (al-Jamzuri)', jazariyyah: 'al-Muqaddimah al-Jazariyyah (Ibn al-Jazari)', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.' }
   };
   const pad = n => String(n).padStart(3, '0');
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -46,10 +46,10 @@
     const view = document.getElementById('view');
     const on = k => qs.get(k) === '1';
     const st = { s: 0, a: 0, b: 0, i: 0, wi: -1, rep: 1, done: 0, speed: 1, lvl: 0, playing: false, wasPlaying: false,
-      wordHl: qs.get('wordhl') !== '0', panel: qs.get('panel') === '1',
+      hl: ['word', 'ayah', 'off'].includes(qs.get('hl')) ? qs.get('hl') : qs.get('wordhl') === '0' ? 'ayah' : 'word', panel: qs.get('panel') === '1',
       echo: on('echo'), echoUnit: qs.get('echo_unit') === 'seg' ? 'seg' : 'ayah', echoX: [1, 1.2, 1.5, 2].includes(+qs.get('echo_x')) ? +qs.get('echo_x') : 1.2,
       echoN: Math.max(1, Math.min(5, +qs.get('echo_n') || 1)),
-      tr: on('translation') || on('translit'), tl: qs.get('translit') !== '0', tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
+      tafLang: ['ar', 'en', 'both'].includes(qs.get('tafsir_lang')) ? qs.get('tafsir_lang') : 'both', tr: on('translation') || on('translit'), tl: qs.get('translit') !== '0', tj: on('tajweed'), tjOnly: qs.get('tajweed_rules') === 'lesson' ? 'lesson' : 'all', legend: false,
       words: on('words'), thenAyah: on('words_then_ayah') };
     const W = {}, TJW = {}, TIM = {};
     let TIDX = {}, META = null, hasPages = false, hasTafsir = false, lessonCls = null;
@@ -67,6 +67,8 @@
     // real word timing for this reciter and ayah: [start_ms, end_ms, [word, ms, word, ms, …]] in the reciter's whole-surah recording
     const timing = (i = st.i) => { const k = recKey(); return TIDX[k] && TIM[k + st.s] && TIM[k + st.s].a[i] || null; };
     const synced = () => !!TIDX[recKey()];
+    // highlight while playing: word by word (real timing only), the whole ayah, or none
+    const hlMode = () => st.hl === 'word' && !synced() ? 'ayah' : st.hl;
     const wordTimes = i => { const t = timing(i); return t && t[2].length ? t[2] : null; };
 
     view.innerHTML = `<div class="kl" id="kl">
@@ -89,7 +91,7 @@
           <button id="kPick">📖 ${T.change}</button>
         </div>
         <div class="kl-opt">
-          <button class="kl-tg" id="kHl" hidden>🖍 ${T.wordHl}</button>
+          <label title="${T.wordHl}">🖍 <select id="kHl"><option value="word">${T.hlWord}</option><option value="ayah">${T.hlAyah}</option><option value="off">${T.hlOff}</option></select></label>
           <button class="kl-tg" id="kEcho">🗣 ${T.echo}</button>
           <span class="kl-sub" id="kEchoOpt">
             <select id="kEchoU"><option value="ayah">${T.afterAyah}</option><option value="seg">${T.afterSeg}</option></select>
@@ -204,7 +206,7 @@
       $('kHide').value = st.lvl; $('kRep').value = st.rep;
       // option buttons: word coloring and word by word only with real timing (or licensed word audio); tajweed only with data/
       const canWords = synced() || WORD_AUDIO;
-      $('kHl').hidden = !synced(); $('kHl').classList.toggle('on', st.wordHl);
+      $('kHl').querySelector('[value=word]').hidden = $('kHl').querySelector('[value=word]').disabled = !synced(); $('kHl').value = hlMode();
       $('kEcho').classList.toggle('on', st.echo); $('kEchoOpt').hidden = !st.echo;
       $('kEchoU').value = st.echoUnit; $('kEchoU').querySelector('[value=seg]').disabled = !sy; $('kEchoX').value = st.echoX; $('kEchoN').value = st.echoN;
       $('kWords').hidden = !canWords; $('kWords').classList.toggle('on', st.words && canWords); $('kThenL').hidden = !(st.words && canWords); $('kThen').checked = st.thenAyah;
@@ -261,7 +263,7 @@
       const step = st.plan[st.k]; if (!step) return afterAyah();
       const t0real = performance.now();
       const done = () => { if (g !== gen) return; cancelAnimationFrame(raf); au.pause(); afterStep(g, step, (performance.now() - t0real) / 1000); };
-      st.lit = !step.word && (!st.wordHl || !wordTimes(st.i));
+      st.lit = !step.word && (hlMode() === 'ayah' || (hlMode() === 'word' && !wordTimes(st.i)));
       if (step.word != null) mark(step.word); else mark(-1);
       if (step.t0 != null) {
         // a stretch of the reciter's whole-surah recording, with the words lit from the real timing
@@ -275,7 +277,7 @@
               if (g !== gen) return;
               const ms = au.currentTime * 1000;
               if (ms >= step.t1 - 15 || au.ended) return done();
-              if (step.word == null && st.wordHl && wt) { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== st.wi) mark(j); }
+              if (step.word == null && hlMode() === 'word' && wt) { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== st.wi) mark(j); }
               raf = requestAnimationFrame(tick);
             };
             raf = requestAnimationFrame(tick);
@@ -345,9 +347,11 @@
         try {
           const t = await tafsirOf(s);
           const g = (t.g[a - 1] || '').split('\n').map(l => l.trim()).filter(Boolean);
-          b.innerHTML = `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p>${t.k ? `<h4>${T.mukhtasar}</h4><p class="ks-tf">${esc(t.k[a - 1] || '')}</p>` : ''}<h4>${T.meanings}</h4>
+          const ar = st.tafLang !== 'en', en = st.tafLang !== 'ar', v = R.Q[s - 1].v[a - 1] || [];
+          b.innerHTML = (ar ? `<h4>${T.muyassar}</h4><p class="ks-tf">${esc(t.m[a - 1] || '')}</p>${t.k ? `<h4>${T.mukhtasar}</h4><p class="ks-tf">${esc(t.k[a - 1] || '')}</p>` : ''}<h4>${T.meanings}</h4>
             ${g.length ? `<dl class="ks-mn">${g.map(l => { const i = l.indexOf(':'); return i > 0 ? `<dt>${esc(l.slice(0, i))}</dt><dd>${esc(l.slice(i + 1))}</dd>` : `<dd>${esc(l)}</dd>`; }).join('')}</dl>` : `<p class="kl-small">${T.noMeanings}</p>`}
-            <p class="kl-small">${T.tafSrc}</p>`;
+            <p class="kl-small">${T.tafSrc}</p>` : '') +
+            (en && v[1] ? `<div class="ks-en" dir="ltr" lang="en"><h4>${T.enNotes}</h4><p class="ks-tf">${esc(v[1])}</p>${v[3] ? `<p class="ks-fn">${esc(v[3])}</p>` : ''}<p class="kl-small">Rowwad Translation Center · QuranEnc.com v1.0.22</p></div>` : '');
         } catch (e) { b.innerHTML = `<p class="kl-note">${T.netErr}</p>`; }
         return;
       }
@@ -461,7 +465,7 @@
     $('kRules').onclick = () => CMDS[side.mode === 'rules' ? 'rules_off' : 'rules_on']();
     $('kSrch').onclick = () => CMDS[side.mode === 'search' ? 'search_close' : 'search_open']();
     $('kSet').onclick = () => { st.panel = !st.panel; draw(); showBar(); };
-    $('kHl').onclick = () => { st.wordHl = !st.wordHl; replan(); };
+    $('kHl').onchange = e => CMDS['hl_' + e.target.value]();
     $('kEcho').onclick = () => CMDS[st.echo ? 'echo_off' : 'echo_on']();
     $('kEchoU').onchange = e => { st.echoUnit = e.target.value; replan(); };
     $('kEchoX').onchange = e => { st.echoX = +e.target.value; };
@@ -498,8 +502,10 @@
       hide_words: () => { st.lvl = Math.min(3, st.lvl + 1); draw(); }, show_words: () => { st.lvl = 0; draw(); },
       echo_on: () => { st.echo = true; replan(); }, echo_off: () => { st.echo = false; replan(); },
       tajweed_on: () => { if (!hasPages) return; st.tj = true; draw(); }, tajweed_off: () => { st.tj = false; draw(); },
+      tafsir_ar: () => { st.tafLang = 'ar'; drawSide(); }, tafsir_en: () => { st.tafLang = 'en'; drawSide(); }, tafsir_both: () => { st.tafLang = 'both'; drawSide(); },
       tafsir_on: () => { if (hasTafsir) { openSide('tafsir'); draw(); } }, tafsir_off: () => { if (side.mode === 'tafsir') closeSide(); draw(); },
       translit_on: () => { st.tl = true; st.tr = true; draw(); }, translit_off: () => { st.tl = false; draw(); },
+      hl_word: () => { st.hl = 'word'; replan(); }, hl_ayah: () => { st.hl = 'ayah'; replan(); }, hl_off: () => { st.hl = 'off'; mark(st.wi); replan(); },
       translation_on: () => { st.tr = true; draw(); }, translation_off: () => { st.tr = false; draw(); },
       rules_on: () => { if (!hasPages) return; st.tj = true; side.rule = null; openSide('rules'); draw(); }, rules_off: () => { if (side.mode === 'rules') closeSide(); draw(); },
       search_open: m => { if (m && typeof m.q === 'string') side.q = m.q; openSide('search'); draw(); }, search_close: () => { if (side.mode === 'search') closeSide(); draw(); },
