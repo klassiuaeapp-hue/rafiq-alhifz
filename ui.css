@@ -151,3 +151,9 @@ body.embed main{padding-bottom:16px}
 body.practice nav.tabs,body.practice .hbtn,body.practice .brand{visibility:hidden}
 body.practice nav.tabs{display:none}
 body.practice main{padding-bottom:16px}
+
+.jh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 4px;padding:8px 12px;border-radius:10px;background:var(--deep);color:#fff;font-size:16px;scroll-margin-top:96px}
+.jh .jcont{color:#fff;opacity:.85;margin:0}
+.jh .jpg{color:#fff;opacity:.9;font-size:13px;font-weight:400}
+.jcont{display:block;color:var(--mute);font-size:12px;margin:0 4px 4px}
+#sg2 .sgrid{margin-bottom:4px}

@@ -85,8 +85,8 @@
     for (const x of items) {
       if (x.h && x.h.t != null) lastT = x.h.t;
       if (x.kind === 'drop') continue;
-      if (x.r) { lastRef = x.r; marks.push({ ayah: x.r.ayah, word: x.r.word, text: x.r.text, kind: x.kind, heard: x.h ? x.h.text : '' }); }
-      else marks.push({ ayah: null, word: null, text: x.h.text, kind: 'word_added', heard: x.h.text });
+      if (x.r) { lastRef = x.r; marks.push({ ayah: x.r.ayah, word: x.r.word, text: x.r.text, kind: x.kind, heard: x.h ? x.h.text : '', t: x.h && x.h.t != null ? x.h.t : lastT }); }
+      else marks.push({ ayah: null, word: null, text: x.h.text, kind: 'word_added', heard: x.h.text, t: x.h.t });
       if (x.kind === 'ok') { correct++; continue; }
       if (x.r && skipped.has(x.r.ayah)) {
         if (seenSkip.has(x.r.ayah)) continue;

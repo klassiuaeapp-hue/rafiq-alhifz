@@ -17,6 +17,7 @@
       kinds: { word_missing: 'ناقصة', word_added: 'زائدة', word_wrong: 'خطأ', letter: 'خطأ حرف', order: 'ترتيب', skipped_ayah: 'آية متروكة' },
       ayah: 'آية', word: 'كلمة', locations: 'موضع', noErrors: 'لا توجد أخطاء في الحفظ. أحسنت!', openLesson: 'شرح الحكم',
       reasons: { too_quiet: 'الصوت منخفض جداً', noisy: 'يوجد ضوضاء', clipping: 'الصوت مرتفع ومشوّش', too_short: 'التسجيل قصير مقارنة بالمطلوب', unclear_speech: 'كلمات كثيرة غير واضحة' },
+      rs: { great: 'ممتاز! ما شاء الله', good: 'كويس، راجع الأخطاء اللي تحت', low: 'محتاج تراجع الآيات دي تاني', errs: 'عدد الأخطاء: {n}', playAll: '▶️ اسمع تسجيلك', pause: '⏸ إيقاف مؤقت', tip: 'دوس على أي كلمة عشان تسمعها من تسجيلك', ok: 'صح', list: 'أخطاؤك', expected: 'الصح:', heard: 'اللي اتسمع:', mine: '▶️ اسمع نفسي', reciter: '🔊 اسمع القارئ' },
       tooLong: 'وصلت للحد الأقصى، تم إيقاف التسجيل.'
     },
     en: {
@@ -33,6 +34,7 @@
       kinds: { word_missing: 'missing', word_added: 'extra', word_wrong: 'wrong', letter: 'letter', order: 'order', skipped_ayah: 'skipped verse' },
       ayah: 'verse', word: 'word', locations: 'places', noErrors: 'No memorization mistakes. Well done!', openLesson: 'Lesson',
       reasons: { too_quiet: 'Very quiet', noisy: 'Background noise', clipping: 'Too loud and distorted', too_short: 'Recording is short for this passage', unclear_speech: 'Many words were unclear' },
+      rs: { great: 'Excellent!', good: 'Good, review the mistakes below', low: 'Review these verses again', errs: 'Mistakes: {n}', playAll: '▶️ Play my recording', pause: '⏸ Pause', tip: 'Tap any word to hear it from your recording', ok: 'correct', list: 'Your mistakes', expected: 'Correct:', heard: 'Heard:', mine: '▶️ Hear myself', reciter: '🔊 Hear the reciter' },
       tooLong: 'Time limit reached; recording stopped.'
     }
   };
@@ -70,6 +72,14 @@
     const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
     const out = await off.startRendering();
     return out.getChannelData(0).slice();
+  }
+  // 16 kHz mono PCM → 16-bit WAV (players know its length and can seek in it)
+  function wav(pcm) {
+    const b = new DataView(new ArrayBuffer(44 + pcm.length * 2)), w = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); b.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, 16000, true); b.setUint32(28, 32000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+    return new Blob([b], { type: 'audio/wav' });
   }
   // loudness, noise and clipping, from 20 ms frames
   function quality(pcm) {
@@ -181,7 +191,7 @@
       if (proctor && isFinal) { const ok = await proctor.ready(); if (!ok) return; }
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
       catch (e) { R.toast(`${T.noMic}\n${T.noMicEn}`); return; }
-      R.stopAudio();
+      R.stopAudio(); stopPlay();
       if (isFinal || !task) $('rcSend').hidden = true;
       $('rcRes').innerHTML = ''; $('rcStatus').textContent = ''; $('rcMe').hidden = true;
       const chunks = []; const t0 = Date.now();
@@ -201,11 +211,13 @@
         const mime = /mp4|m4a|aac/.test(mr.mimeType || '') ? 'audio/mp4' : 'audio/webm';
         const blob = new Blob(chunks, { type: mime });
         const seconds = Math.max(1, Math.min(330, Math.round((Date.now() - t0) / 1000)));
-        $('rcAudio').src = URL.createObjectURL(blob); $('rcMeL').textContent = tx('yourRec', { n: finalRec || !task ? attempts : practiceCount }); $('rcMe').hidden = false;
-        if (task) { await check(blob, seconds, finalRec); return; }
+        let pcm0 = null;
+        try { pcm0 = await toPCM(blob); $('rcAudio').src = URL.createObjectURL(wav(pcm0)); } catch (e) { $('rcAudio').src = URL.createObjectURL(blob); }
+        $('rcMeL').textContent = tx('yourRec', { n: finalRec || !task ? attempts : practiceCount }); $('rcMe').hidden = false;
+        if (task) { await check(blob, seconds, finalRec, pcm0); return; }
         // self-study: the student decides when to correct, with a clear button (they can listen to themselves first)
         $('rcRes').innerHTML = `<button class="rc-btn rc-check" id="rcCheck">${T.checkBtn}</button><p class="rc-note">${T.checkHint}</p>`;
-        $('rcCheck').onclick = () => check(blob, seconds, true);
+        $('rcCheck').onclick = () => check(blob, seconds, true, pcm0);
         $('rcCheck').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       mr.start(1000);
@@ -226,12 +238,13 @@
     $('rcRec').onclick = () => startRec(true);
     if ($('rcPrac')) $('rcPrac').onclick = () => startRec(false);
 
-    async function check(blob, seconds, isFinal = true) {
+    async function check(blob, seconds, isFinal = true, pcm0 = null) {
       const box = $('rcRes');
       box.innerHTML = `<p class="rc-note">${T.analyzing}</p>`;
       let res;
       try {
-        const pcm = await toPCM(blob);
+        const pcm = pcm0 ? pcm0.slice() : await toPCM(blob);
+        play.pcm = pcm.slice(); // the checker takes the buffer; keep a copy to play words back
         const qa = quality(pcm);
         const files = {};
         const out = await asr(pcm, m => {
@@ -274,14 +287,74 @@
         box.innerHTML = `<p class="rc-note">${T.asrErr}</p>`;
       }
     }
+    // playback of the student's own recording (Web Audio: exact seeking, also for webm without a duration)
+    const play = { pcm: null, ctx: null, src: null, raf: 0 };
+    function stopPlay() {
+      if (play.src) { play.src.onended = null; try { play.src.stop(); } catch (e) {} play.src = null; }
+      cancelAnimationFrame(play.raf);
+      el.querySelectorAll('.rs-w.now').forEach(w => w.classList.remove('now'));
+      const pa = el.querySelector('#rsPlay'); if (pa) pa.textContent = T.rs.playAll;
+    }
+    function playFrom(t0, dur, onDone) {
+      stopPlay(); R.stopAudio();
+      if (!play.pcm) { $('rcAudio').currentTime = t0; $('rcAudio').play(); return; }
+      if (!play.ctx) play.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = play.ctx; if (ctx.state === 'suspended') ctx.resume();
+      const buf = ctx.createBuffer(1, play.pcm.length, 16000); buf.getChannelData(0).set(play.pcm);
+      const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+      const start = Math.max(0, t0), len = dur ? Math.min(dur, buf.duration - start) : buf.duration - start;
+      src.start(0, start, Math.max(0.05, len)); play.src = src; play.at = ctx.currentTime - start;
+      src.onended = () => { if (play.src === src) { stopPlay(); onDone && onDone(); } };
+      return () => ctx.currentTime - play.at;
+    }
     function render(r, marks) {
-      drawText(marks);
-      const k = T.kinds;
-      $('rcRes').innerHTML = `<div class="rc-score"><b>${R.num(r.score)}</b><span>/ ${R.num(r.out_of)}</span>
-          <small>${T.hifzPct}: ${R.num(r.hifz_pct)}%${r.tajweed_pct != null ? ` · ${T.tajweedPct}: ${R.num(r.tajweed_pct)}%` : ''}</small></div>
+      drawText();
+      stopPlay();
+      $('rcMe').hidden = true; // the result card has its own player
+      const k = T.kinds, rs = T.rs, nErr = r.errors.length;
+      const lvl = r.pct >= 90 ? 'great' : r.pct >= 60 ? 'good' : 'low';
+      let text = '', prevAyah = null;
+      marks.forEach((m, i) => {
+        if (prevAyah != null && m.ayah != null && m.ayah !== prevAyah) text += `<span class="mark">﴿${R.num(prevAyah)}﴾</span> `;
+        if (m.ayah != null) prevAyah = m.ayah;
+        text += `<button type="button" class="rs-w ${m.kind}" ${m.t != null ? `data-t="${m.t}"` : ''} data-i="${i}">${R.esc(m.text)}</button> `;
+      });
+      if (prevAyah != null) text += `<span class="mark">﴿${R.num(prevAyah)}﴾</span>`;
+      const kindsSeen = [...new Set(marks.map(m => m.kind))].filter(x => x !== 'ok');
+      $('rcRes').innerHTML = `<div class="rs" id="rs">
+        <div class="rs-score ${lvl}"><div><b>${R.num(r.score)}</b><span>/ ${R.num(r.out_of)}</span></div>
+          <p>${lvl === 'great' ? '🌟' : lvl === 'good' ? '👍' : '💪'} ${rs[lvl]}</p>
+          <small>${T.hifzPct}: ${R.num(r.hifz_pct)}% · ${String(rs.errs).replace('{n}', R.num(nErr))}${r.tajweed_pct != null ? ` · ${T.tajweedPct}: ${R.num(r.tajweed_pct)}%` : ''}</small></div>
         ${r.reasons.length ? `<p class="rc-warn">${T.lowConf}${r.reasons.map(x => T.reasons[x] || x).join('، ')}</p>` : ''}
-        ${r.errors.length ? `<ul class="rc-errs">${r.errors.map(e => `<li><span class="rk ${e.kind}">${k[e.kind]}</span> ${T.ayah} ${R.num(e.ayah)}: ${R.esc(e.text || e.heard)} — ${R.esc(lang === 'ar' ? e.note_ar : e.note_en)}</li>`).join('')}</ul>` : `<p class="rc-ok">${T.noErrors}</p>`}
-        ${r.rules.length ? `<h3>${T.tajweedPct}</h3><ul class="rc-rules">${r.rules.map(x => `<li><b>${R.esc(RULES[x.rule][lang === 'ar' ? 0 : 1])}</b> (${R.num(x.total)} ${T.locations}) — ${T.needsTeacher}${o.lessonLink ? ` · <a href="${o.lessonLink(RULES[x.rule][2])}" target="_blank" rel="noopener">${T.openLesson}</a>` : ''}</li>`).join('')}</ul><p class="rc-note">${T.notAuto}</p>` : ''}`;
+        <button type="button" class="rc-btn rs-play" id="rsPlay">${rs.playAll}</button>
+        <p class="rc-note">👆 ${rs.tip}</p>
+        <div class="rs-legend"><span class="rs-w ok">${rs.ok}</span>${kindsSeen.map(x => `<span class="rs-w ${x}">${k[x]}</span>`).join('')}</div>
+        <div class="rs-text">${text}</div>
+        ${nErr ? `<h3>${rs.list} (${R.num(nErr)})</h3><div class="rs-errs">${r.errors.map((e, i) => `<div class="rs-err ${e.kind}">
+            <div class="rs-eh"><span class="rs-w ${e.kind}">${k[e.kind]}</span><span>${T.ayah} ${R.num(e.ayah)}</span></div>
+            ${e.text ? `<p class="rs-ex"><small>${rs.expected}</small> <b>${R.esc(e.text)}</b></p>` : ''}
+            ${e.heard ? `<p class="rs-ex"><small>${rs.heard}</small> <b class="h">${R.esc(e.heard)}</b></p>` : ''}
+            <p class="rs-note">${R.esc(lang === 'ar' ? e.note_ar : e.note_en)}</p>
+            <div class="rc-row">${e.t != null && e.kind !== 'skipped_ayah' && e.kind !== 'word_missing' ? `<button type="button" class="rc-btn rc-ghost" data-mine="${e.t}">${rs.mine}</button>` : ''}<button type="button" class="rc-btn rc-ghost" data-ay="${e.ayah}">${rs.reciter}</button></div></div>`).join('')}</div>`
+          : `<p class="rc-ok">✅ ${T.noErrors}</p>`}
+        ${r.rules.length ? `<h3>${T.tajweedPct}</h3><ul class="rc-rules">${r.rules.map(x => `<li><b>${R.esc(RULES[x.rule][lang === 'ar' ? 0 : 1])}</b> (${R.num(x.total)} ${T.locations}) — ${T.needsTeacher}${o.lessonLink ? ` · <a href="${o.lessonLink(RULES[x.rule][2])}" target="_blank" rel="noopener">${T.openLesson}</a>` : ''}</li>`).join('')}</ul><p class="rc-note">${T.notAuto}</p>` : ''}
+      </div>`;
+      const box = $('rs'), words = [...box.querySelectorAll('.rs-text .rs-w[data-t]')];
+      const hl = w => { box.querySelectorAll('.rs-w.now').forEach(x => x.classList.remove('now')); if (w) w.classList.add('now'); };
+      box.onclick = e => {
+        const w = e.target.closest('.rs-text .rs-w');
+        if (w) { if (w.dataset.t == null) return; playFrom(+w.dataset.t - 0.25, 1.8); hl(w); return; }
+        const mine = e.target.closest('[data-mine]'); if (mine) { playFrom(+mine.dataset.mine - 0.6, 3); return; }
+        const ay = e.target.closest('[data-ay]'); if (ay) { stopPlay(); R.playList(R.repeated(s, +ay.dataset.ay, +ay.dataset.ay, 1), null); return; }
+        if (e.target.closest('#rsPlay')) {
+          if (play.src) { stopPlay(); return; }
+          const now = playFrom(0, 0); if (!now) return;
+          $('rsPlay').textContent = rs.pause;
+          const tick = () => { const t = now(); let cur = null; for (const w of words) { if (+w.dataset.t <= t) cur = w; else break; } hl(cur); play.raf = requestAnimationFrame(tick); };
+          tick();
+        }
+      };
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     $('rcSend').onclick = async () => {
       if (!last || sending) return;

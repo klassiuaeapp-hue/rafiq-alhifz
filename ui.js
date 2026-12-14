@@ -29,7 +29,7 @@
       ayah: 'آية', listen: 'استمع', times: 'مرات', memHere: 'احفظ من هنا', checkHere: 'صحّح تلاوتي للآية دي', tafsir: 'التفسير الميسّر',
       sharh: 'شرح الآية (السعدي)', meanings: 'معاني الكلمات', meaningsSrc: 'السراج في بيان غريب القرآن', noMeanings: 'مفيش كلمات غريبة في الآية دي.',
       seeAyah: 'الشرح مع الآية {a}', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل. يحتاج إنترنت أول مرة.', noData: 'صفحات المصحف غير متاحة في هذه النسخة حاليًا. يمكنك الحفظ والتسميع من «احفظ» و«صحّح تلاوتك».', noDataT: 'التفسير والمعاني غير متاحة في هذه النسخة حاليًا.', optional: 'تقدر تقفل أو تفتح التفسير والشرح والمعاني من الإعدادات.',
-      pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
+      pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', juz: 'الجزء', juzCont: 'يبدأ من {s} آية {a}', jumpJuz: 'روح لجزء', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
       byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها',
       levels: ['ظاهرة', 'نصها', 'أوائل الكلمات', 'مخفية'], hideLvl: 'إخفاء', recite: 'سمّع الآية', gotIt: 'حفظتها ⭐', prevA: 'السابقة', link: 'اربط من الأول',
       ayahOf: '{i} من {n}', star: 'أخدت نجمة ⭐', badge: 'مبروك! حفظت سورة {s} كاملة 🏅', finish: 'خلصت! ضفتها للمراجعة',
@@ -56,7 +56,7 @@
       ayah: 'Ayah', listen: 'Listen', times: 'times', memHere: 'Memorize from here', checkHere: 'Check my recitation of this ayah', tafsir: 'Tafsir al-Muyassar (Arabic)',
       sharh: "Explanation (as-Sa'di, Arabic)", meanings: 'Word meanings', meaningsSrc: 'As-Siraj fi Bayan Gharib al-Quran (Arabic)', noMeanings: 'No word meanings for this ayah.',
       seeAyah: 'Explained with ayah {a}', loading: 'Loading…', netErr: 'Could not load. It needs internet the first time.', noData: 'The Mushaf pages are not available in this version yet. You can memorize and recite from «Memorize» and «Check your recitation».', noDataT: 'Tafsir and meanings are not available in this version yet.', optional: 'You can turn tafsir, explanation and meanings on or off in Settings.',
-      pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
+      pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', juz: 'Juz', juzCont: 'starts at {s} ayah {a}', jumpJuz: 'Jump to juz', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
       byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
       levels: ['Shown', 'Half', 'First letters', 'Hidden'], hideLvl: 'Hide', recite: 'Recite the ayah', gotIt: 'I know it ⭐', prevA: 'Previous', link: 'Link from start',
       ayahOf: '{i} of {n}', star: 'You earned a star ⭐', badge: 'Congratulations! You memorized Surah {s} 🏅', finish: 'Done! Added to your review',
@@ -131,17 +131,25 @@
     document.body.append(d); d.querySelector('button').onclick = () => { d.close(); d.remove(); }; d.showModal();
   }
   function setTab(i) { document.querySelectorAll('nav.tabs a').forEach((a, k) => a.classList.toggle('on', k === i)); }
+  // juz where each surah starts (index = surah), and the first ayah [surah, ayah] of each juz (Madani mushaf)
+  const SJ = [0,1,1,3,4,6,7,8,9,10,11,11,12,13,13,14,14,15,15,16,16,17,17,18,18,18,19,19,20,20,21,21,21,21,22,22,22,23,23,23,24,24,25,25,25,25,25,26,26,26,26,26,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
+  const JS = [null,[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+  const juzOf = s => SJ[s];
+  const juzHead = (j, extra) => `<h3 class="jh" id="j${j}"><span>${x('juz')} ${num(j)}</span>${extra || ''}</h3>`;
+  const contRow = j => { const [s, a] = JS[j]; return a > 1 ? `<small class="jcont">${x('juzCont', { s: sname(s), a: num(a) })}</small>` : ''; };
   const juzAmma = () => { const l = [1]; for (let s = 114; s >= 78; s--) l.push(s); return l; };
   function surahPicker(onPick, title) {
     const kids = juzAmma(), rest = []; for (let s = 2; s <= 77; s++) rest.push(s);
     view.innerHTML = `<h1>${esc(title)}</h1><input type="search" id="uq" placeholder="${x('search')}">
-      <h2>${x('kidsFirst')}</h2><div class="sgrid" id="sg1"></div><h2>${x('allSurahs')}</h2><div class="sgrid" id="sg2"></div>`;
+      <h2>${x('kidsFirst')}</h2><div class="sgrid" id="sg1"></div><h2>${x('allSurahs')}</h2><div id="sg2"></div>`;
     const card = s => { const st = surahStars(s), n = Q()[s - 1].v.length;
       return `<button class="scard ${S.badges[s] ? 'done' : ''}" data-s="${s}"><span class="sn">${num(s)}</span><b>${esc(sname(s))}</b><small>${num(n)} ${C.t('verses')}${st ? ` · ⭐ ${num(st)}` : ''}</small>${st ? `<i style="width:${100 * st / n}%"></i>` : ''}</button>`; };
     const draw = () => {
       const q = $('#uq').value.trim().toLowerCase(), norm = v => v.replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا');
       const f = s => !q || String(s) === q || norm(Q()[s - 1].n).includes(norm(q)) || Q()[s - 1].t.toLowerCase().includes(q) || Q()[s - 1].e.toLowerCase().includes(q);
-      $('#sg1').innerHTML = kids.filter(f).map(card).join(''); $('#sg2').innerHTML = rest.filter(f).map(card).join('');
+      $('#sg1').innerHTML = kids.filter(f).map(card).join(''); let h = '';
+      for (let j = 1; j <= 29; j++) { const l = rest.filter(t => juzOf(t) === j && f(t)); if (l.length || !q) h += juzHead(j, q ? '' : contRow(j)) + `<div class="sgrid">${l.map(card).join('')}</div>`; }
+      $('#sg2').innerHTML = h;
     };
     $('#uq').oninput = draw; draw();
     view.onclick = e => { const b = e.target.closest('[data-s]'); if (b) { view.onclick = null; onPick(+b.dataset.s); } };
@@ -190,14 +198,23 @@
       view.innerHTML = `<h1>${x('read')}</h1>
         <div class="bar"><a class="btn pri" href="#page-${S.pg || 1}">${x('cont')}: ${x('page')} ${num(S.pg || 1)}</a>
           <label>${x('goPage')} <input type="number" id="gp" min="1" max="604" inputmode="numeric" style="width:90px"></label></div>
-        <h2>${x('juzs')}</h2><div class="jgrid">${Array.from({ length: 30 }, (_, i) => { const p = m.pj.indexOf(i + 1); return `<a class="btn" href="#page-${p}">${num(i + 1)}</a>`; }).join('')}</div>
+        <h2>${x('jumpJuz')}</h2><div class="jgrid">${Array.from({ length: 30 }, (_, i) => `<button type="button" class="btn" data-j="${i + 1}">${num(i + 1)}</button>`).join('')}</div>
         <h2>${x('surahs')}</h2><input type="search" id="uq" placeholder="${x('search')}"><div class="slist" id="sl"></div>`;
       $('#gp').onchange = e => { const p = +e.target.value; if (p >= 1 && p <= 604) C.go('page-' + p); };
       const draw = () => {
         const q = $('#uq').value.trim().toLowerCase(), norm = v => v.replace(/[ً-ٰٟۖ-ۭ]/g, '').replace(/[أإآٱ]/g, 'ا');
-        $('#sl').innerHTML = Q().map((s, i) => i + 1).filter(s => !q || String(s) === q || norm(Q()[s - 1].n).includes(norm(q)) || Q()[s - 1].t.toLowerCase().includes(q))
-          .map(s => `<a class="srow" href="#page-${m.sp[s]}"><span class="sn">${num(s)}</span><b>${esc(Q()[s - 1].n)}</b><small>${esc(Q()[s - 1].t)} · ${num(Q()[s - 1].v.length)} ${C.t('verses')}</small><span class="pg">${num(m.sp[s])}</span></a>`).join('');
+        const ok = s => !q || String(s) === q || norm(Q()[s - 1].n).includes(norm(q)) || Q()[s - 1].t.toLowerCase().includes(q);
+        const row = s => `<a class="srow" href="#page-${m.sp[s]}"><span class="sn">${num(s)}</span><b>${esc(Q()[s - 1].n)}</b><small>${esc(Q()[s - 1].t)} · ${num(Q()[s - 1].v.length)} ${C.t('verses')}</small><span class="pg">${num(m.sp[s])}</span></a>`;
+        let h = '';
+        for (let j = 1; j <= 30; j++) {
+          const l = Q().map((_, i) => i + 1).filter(s => juzOf(s) === j && ok(s)), key = JS[j][0] * 1000 + JS[j][1];
+          let jp = 1; for (let p = 1; p <= 604; p++) if (m.pf[p] <= key) jp = p;
+          if (q && !l.length) continue;
+          h += juzHead(j, `<a class="jpg" href="#page-${jp}">${x('page')} ${num(jp)}</a>`) + (q ? '' : contRow(j)) + l.map(row).join('');
+        }
+        $('#sl').innerHTML = h;
       };
+      view.querySelector('.jgrid').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; $('#uq').value = ''; draw(); const t = document.getElementById('j' + b.dataset.j); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       $('#uq').oninput = draw; draw();
     }).catch(e => { view.innerHTML = errMsg(e); });
   }
