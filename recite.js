@@ -155,7 +155,7 @@
       ${o.onCancel ? `<div class="rc-row"><button class="rc-btn rc-ghost" id="rcCancel">${T.cancel}</button></div>` : ''}
     </div></div>`;
     const $ = id => el.querySelector('#' + id);
-    const wide = () => matchMedia('(min-width: 900px)').matches; // two columns: text beside the controls and the result
+    const wide = () => getComputedStyle(el.querySelector('.rc')).display === 'grid'; // two columns: text beside the controls and the result
     // ---------- live correction while reciting: the words so far are checked every few seconds on this device ----------
     const WQ = /^[\u06D6-\u06DC\u06DE\u06E9]+$/, LW = [];
     disp.forEach((x, i) => { const u = x[0].split(/\s+/).filter(t => t && !WQ.test(t)), r = ref[i].text.split(/\s+/).filter(t => t && !WQ.test(t)); (u.length === r.length ? u : r).forEach((d, k) => LW.push({ d, r: r[k], ay: a + i, st: '' })); });
