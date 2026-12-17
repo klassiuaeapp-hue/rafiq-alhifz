@@ -26,8 +26,7 @@ window.RAFIQ_CONFIG = {
   // The app's home. A page opened on an old address (OLD_ORIGINS) goes straight here, with the same ?… and #…,
   // and from there sends nothing to Klassi and never calls KLASSI_URL.
   NEW_HOME: 'https://rafiq.klassi.school/',
-  // Turned off until rafiq.klassi.school is live. To turn on: OLD_ORIGINS: ['https://klassiuaeapp-hue.github.io'],
-  OLD_ORIGINS: [],
+  OLD_ORIGINS: ['https://klassiuaeapp-hue.github.io'],
 
   // Recitations kept for offline listening (everyayah.com, cdn.mp3quran.net). The oldest-used files are removed above this.
   AUDIO_CACHE_MB: 500,
