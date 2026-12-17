@@ -611,24 +611,42 @@ function poem(k, si = 0) {
 }
 
 // ---------- automatic correction ----------
-let SIMPLE = null, asrW = null, asrSeq = 0;
-const asrWait = {};
+let SIMPLE = null;
 const loadSimple = () => SIMPLE ? Promise.resolve(SIMPLE) : fetch('simple.json').then(r => r.json()).then(d => (SIMPLE = d));
 function refText(ref) { return ref.text || SIMPLE[ref.s - 1].slice(ref.a - 1, ref.b).join(' '); }
-function worker(onProg) {
-  if (!asrW) {
-    asrW = new Worker('asr-worker.js', { type: 'module' });
-    asrW.onmessage = e => {
+// One speech engine for the whole page (this screen and recite.js): the model takes ~550 MB of memory once loaded,
+// so it is never loaded twice. It also asks the browser to keep the model (~99 MB) instead of clearing it when space
+// runs low or after days without use (Safari). On a LOW_END device the engine is let go after a few idle minutes.
+window.RafiqASR = (() => {
+  const CFG = window.RAFIQ_CONFIG, IDLE_MS = 3 * 60 * 1000, waits = {};
+  let w = null, seq = 0, idle = 0, onprog = null, asked = false;
+  const busy = () => Object.keys(waits).length > 0;
+  function get() {
+    if (w) return w;
+    w = new Worker('asr-worker.js', { type: 'module' });
+    w.onmessage = e => {
       const m = e.data;
-      if (m.type === 'progress') { asrW.onprog && asrW.onprog(m); return; }
-      if (m.type === 'ready') { asrW.onprog && asrW.onprog(null); return; }
-      const w = asrWait[m.id]; if (!w) return; delete asrWait[m.id];
-      m.type === 'result' ? w[0](m.text) : w[1](new Error(m.message));
+      if (m.type === 'progress' || m.type === 'ready') { if (m.type === 'ready') keep(); onprog && onprog(m); return; }
+      const x = waits[m.id]; if (!x) return; delete waits[m.id];
+      m.type === 'result' ? x[0](m) : x[1](new Error(m.message));
     };
+    return w;
   }
-  asrW.onprog = onProg;
-  return asrW;
-}
+  function keep() {
+    if (asked || window.top !== window) return; asked = true; // inside Klassi's frame the parent page decides
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
+  }
+  function release() { if (w && !busy()) { w.terminate(); w = null; } }
+  function run(pcm, o = {}) {
+    clearTimeout(idle); onprog = o.onProg || null;
+    const id = ++seq, worker = get();
+    return new Promise((ok, no) => {
+      waits[id] = [ok, no];
+      worker.postMessage({ id, audio: pcm, model: CFG.MODEL_ID, dtype: CFG.MODEL_DTYPE, revision: CFG.MODEL_REVISION, live: !!o.live }, [pcm.buffer]);
+    }).finally(() => { if (CFG.LOW_END && !busy()) idle = setTimeout(release, IDLE_MS); });
+  }
+  return { run, release };
+})();
 async function toPCM(blob) {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   const ctx = new Ctx({ sampleRate: 16000 });
@@ -642,17 +660,13 @@ async function correct(blob, ref, box) {
   try {
     await loadSimple();
     const pcm = await toPCM(blob);
-    const id = ++asrSeq;
-    const text = await new Promise((ok, no) => {
-      asrWait[id] = [ok, no];
-      worker(p => {
-        if (!p) { box.innerHTML = `<p class="note">${t('analyzing')}</p>`; return; }
-        files[p.file] = [p.loaded, p.total];
-        const l = Object.values(files).reduce((a, x) => a + x[0], 0), tt = Object.values(files).reduce((a, x) => a + x[1], 0);
-        const pct = tt > l ? Math.round(100 * l / tt) : null;
-        box.innerHTML = `<p class="note">${t('modelDl', { p: pct === null ? num(Math.round(l / 1e6)) + ' MB' : num(pct) + '%' })}</p>${pct === null ? '' : `<div class="prog"><i style="width:${pct}%"></i></div>`}`;
-      }).postMessage({ id, audio: pcm, model: window.RAFIQ_CONFIG.MODEL_ID, dtype: window.RAFIQ_CONFIG.MODEL_DTYPE }, [pcm.buffer]);
-    });
+    const { text } = await window.RafiqASR.run(pcm, { onProg: p => {
+      if (p.type === 'ready') { box.innerHTML = `<p class="note">${t('analyzing')}</p>`; return; }
+      files[p.file] = [p.loaded, p.total];
+      const l = Object.values(files).reduce((a, x) => a + x[0], 0), tt = Object.values(files).reduce((a, x) => a + x[1], 0);
+      const pct = tt > l ? Math.round(100 * l / tt) : null;
+      box.innerHTML = `<p class="note">${t('modelDl', { p: pct === null ? num(Math.round(l / 1e6)) + ' MB' : num(pct) + '%' })}</p>${pct === null ? '' : `<div class="prog"><i style="width:${pct}%"></i></div>`}`;
+    } });
     const r = compareRecitation(refText(ref), text);
     showCorrection(r, text, box); box._result = { r, text };
   } catch (e) { box.innerHTML = `<p class="note">${t('asrErr')}</p>`; }

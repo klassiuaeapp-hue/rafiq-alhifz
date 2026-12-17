@@ -26,7 +26,7 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 ## ملفات التسميع والربط · Recite & Klassi files
 | الملف | الوظيفة |
 |---|---|
-| `config.js` | كل الإعدادات في مكان واحد: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID` (موديل التصحيح، مكانه هنا بس)، `MODEL_DTYPE`، `NEW_HOME` و`OLD_ORIGINS` (العنوان القديم بيحوّل للجديد)، `AUDIO_CACHE_MB`، `KLASSI_MODE` (المصادر التجارية بس جوه كلاسي)، حدود الوقت والآيات، `MOCK` |
+| `config.js` | كل الإعدادات في مكان واحد: `KLASSI_ORIGIN`، `KLASSI_URL`، `KLASSI_KEY`، `MODEL_ID` (موديل التصحيح، مكانه هنا بس)، `MODEL_REVISION` (نسخة الموديل المثبّتة)، `MODEL_DTYPE`، `LOW_END` (جهاز ضعيف: التصحيح الحي بيبدأ مقفول والموديل بيتشال من الذاكرة بعد ٣ دقايق من غير استخدام)، `NEW_HOME` و`OLD_ORIGINS` (العنوان القديم بيحوّل للجديد)، `AUDIO_CACHE_MB`، `KLASSI_MODE` (المصادر التجارية بس جوه كلاسي)، حدود الوقت والآيات، `MOCK` |
 | `hifz.js` | مقارنة ما سُمع بالنص وحساب درجة الحفظ |
 | `tajweed.js` | قائمة الأحكام، تحديد أماكنها، قراءة الـ rubric، حساب الدرجة |
 | `recite.js` + `recite.css` | شاشة التسميع: استماع، تسجيل (٥ دقائق كحد أقصى)، تصحيح، إعادة، إرسال |
@@ -112,7 +112,7 @@ integrity: { on, camera, tracking, face_pct, away_count, away_sec_total, multi_f
 
 ## الأمان والهيدرز · Headers
 العنوان الأساسي: **https://rafiq.klassi.school** على Cloudflare Pages، وملف `_headers` بيتطبّق هناك:
-- `Content-Security-Policy: frame-ancestors 'self' https://klassi.school https://www.klassi.school` (من غير X-Frame-Options عشان ما يتعارضش). ده بيأثر على العرض جوه مواقع تانية بس؛ فتح رفيق لوحده مش بيتأثر.
+- **مفيش `frame-ancestors` ولا `X-Frame-Options` عن قصد**: كلاسي بيعرض رفيق كمان من ملف `Klassi.html` على جهاز المعلم (`file://` ملوش origin ينفع يتكتب في `frame-ancestors`). يعني أي موقع يقدر يحط رفيق في إطار، بس النتائج بتروح لـ `https://klassi.school` بس، وأوامر وضع الصف من origin `null` بتتقبل بس لما المتصفح يقول إن الأب ملف فعلاً (`location.ancestorOrigins`، في Chrome وSafari).
 - `Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school")`: المايك والكاميرا شغالين لرفيق لوحده (self) وجوه كلاسي.
 - ملفات `.wasm` بـ `Content-Type: application/wasm`، والملفات التقيلة (wasm وموديل الوش) كاش سنة. لو اتغيّر واحد منهم، اديله اسم أو فولدر جديد.
 - `/reciters.json` بـ `Access-Control-Allow-Origin: *` عشان كلاسي يقراه.

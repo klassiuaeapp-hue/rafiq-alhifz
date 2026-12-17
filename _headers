@@ -34,3 +34,7 @@
 # Built data (Mushaf pages, tafsir, word timing): a day in the browser, then checked again.
 /data/*
   Cache-Control: public, max-age=86400
+
+# Test page that plays Klassi (see CLOUDFLARE-PAGES.md): kept online for checks after a deploy, never in search results.
+/test-embed*
+  X-Robots-Tag: noindex, nofollow

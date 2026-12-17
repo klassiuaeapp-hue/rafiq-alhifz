@@ -125,7 +125,8 @@
     function fit() {
       const w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
-      let lo = 12, hi = Math.min(360, h / 1.45); // a short ayah may fill the board
+      // a short ayah may fill the board; on a phone-sized frame a word is kept to about a sixth of the width
+      let lo = 12, hi = Math.min(360, h / 1.45, w < 700 ? w / 6 : Infinity);
       for (let k = 0; k < 14; k++) {
         const mid = (lo + hi) / 2; text.style.fontSize = mid + 'px';
         if (text.scrollHeight <= h && text.scrollWidth <= w) lo = mid; else hi = mid;
@@ -133,9 +134,14 @@
       text.style.fontSize = lo + 'px';
       kl.style.setProperty('--ui', Math.max(12, Math.min(18, Math.min(kl.clientWidth / 72, kl.clientHeight / 34))) + 'px');
     }
+    // fit() changes sizes, so it runs in the next frame: no "ResizeObserver loop" error (seen in Safari)
+    let roFrame = 0;
     const ro = new ResizeObserver(() => {
-      if (!document.documentElement.clientWidth || !document.documentElement.clientHeight) { hidden(); return; }
-      fit();
+      cancelAnimationFrame(roFrame);
+      roFrame = requestAnimationFrame(() => {
+        if (!document.documentElement.clientWidth || !document.documentElement.clientHeight) { hidden(); return; }
+        fit();
+      });
     });
     ro.observe(document.documentElement); ro.observe(stage);
     document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? hidden() : shown());
@@ -515,9 +521,13 @@
       search_open: m => { if (m && typeof m.q === 'string') side.q = m.q; openSide('search'); draw(); }, search_close: () => { if (side.mode === 'search') closeSide(); draw(); },
       word_on: () => { if (!(synced() || WORD_AUDIO)) return; st.words = true; replan(); }, word_off: () => { st.words = false; replan(); }
     };
+    // Display commands only: from Klassi's site, or from Klassi.html opened as a file on the teacher's computer
+    // (file:// pages have origin "null"). A sandboxed page also has origin "null", so "null" is taken only when the
+    // browser says the parent really is a file (location.ancestorOrigins, Chrome and Safari); Firefox cannot tell.
+    const ANC = location.ancestorOrigins;
+    const fileParent = !ANC || !ANC.length || ANC[0] === 'file://';
     addEventListener('message', e => {
-      // display commands only: also from Klassi opened as a file on the teacher's computer (file:// pages have origin "null")
-      if (!(io.ORIGINS.includes(e.origin) || e.origin === 'null') || e.source !== window.parent) return;
+      if (!(io.ORIGINS.includes(e.origin) || (e.origin === 'null' && fileParent)) || e.source !== window.parent) return;
       const m = e.data;
       if (!m || m.type !== 'klassi-cmd' || m.v !== 1 || !Object.prototype.hasOwnProperty.call(CMDS, m.cmd)) return;
       CMDS[m.cmd](m);

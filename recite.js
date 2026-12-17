@@ -41,27 +41,14 @@
     }
   };
 
-  let SIMPLE = null, UTH = null, worker = null, seq = 0;
-  const waits = {};
+  let SIMPLE = null, UTH = null;
   const loadJSON = (u) => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   async function data() {
     if (!SIMPLE) SIMPLE = await loadJSON('simple.json');
     if (!UTH) UTH = await loadJSON('uthmani.json');
   }
-  function asr(pcm, onProg, live) {
-    if (!worker) {
-      worker = new Worker('asr-worker.js', { type: 'module' });
-      worker.onmessage = e => {
-        const m = e.data;
-        if (m.type === 'progress' || m.type === 'ready') { worker.onprog && worker.onprog(m); return; }
-        const w = waits[m.id]; if (!w) return; delete waits[m.id];
-        m.type === 'result' ? w[0](m) : w[1](new Error(m.message));
-      };
-    }
-    worker.onprog = onProg;
-    const id = ++seq;
-    return new Promise((ok, no) => { waits[id] = [ok, no]; worker.postMessage({ id, audio: pcm, model: C.MODEL_ID, dtype: C.MODEL_DTYPE, live: !!live }, [pcm.buffer]); });
-  }
+  // the page's one speech engine (app.js): never a second copy of the model in memory
+  const asr = (pcm, onProg, live) => window.RafiqASR.run(pcm, { onProg, live });
   async function toPCM(blob) {
     const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const ab = await blob.arrayBuffer();
@@ -138,7 +125,7 @@
       <p class="rc-graded">${T.graded}${[T.hifz, ...present.map(k => RULES[k][lang === 'ar' ? 0 : 1])].join(' + ')}${notPresent.length ? `<br><small>${T.notPresent}${notPresent.map(k => RULES[k][lang === 'ar' ? 0 : 1]).join('، ')}</small>` : ''}</p>
       <div class="rc-text" id="rcText"></div>
       <div class="rc-row"><button class="rc-btn rc-ghost" id="rcShow"></button><button class="rc-btn rc-ghost" id="rcHelp">${T.help}</button></div>
-      <label class="rc-live" id="rcLiveL"><input type="checkbox" id="rcLive" checked> ${T.live}</label><p class="rc-note" id="rcLiveH">${T.liveHint}</p>
+      <label class="rc-live" id="rcLiveL"><input type="checkbox" id="rcLive"${C.LOW_END ? '' : ' checked'}> ${T.live}</label><p class="rc-note" id="rcLiveH">${T.liveHint}</p>
       </div><div class="rc-colB">
       <h2>${T.step1}</h2>
       <div class="rc-row"><button class="rc-btn" id="rcPlay">${T.listen}</button><select id="rcRep" aria-label="${T.times}">${[1, 2, 3, 5].map(n => `<option value="${n}">${R.num(n)} ${T.times}</option>`).join('')}</select><button class="rc-btn rc-ghost" id="rcStop">${T.stop}</button></div>

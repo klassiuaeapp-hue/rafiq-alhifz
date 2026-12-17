@@ -2,12 +2,14 @@
 // cached the first time they are used, so installing the app stays light.
 self.window = self; importScripts('config.js'); // AUDIO_CACHE_MB comes from config.js
 const CFG = self.RAFIQ_CONFIG || {};
-const C = 'rafiq-v30', CORE = ['./', 'index.html', 'style.css', 'config.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
+const C = 'rafiq-v31', CORE = ['./', 'index.html', 'style.css', 'config.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
   'asr-worker.js', 'hifz.js', 'tajweed.js', 'recite.js', 'recite.css', 'embed.js', 'proctor.js', 'class.js', 'class.css', 'reciters.js', 'reciters.json',
   'simple.json', 'uthmani.json', 'fonts/fonts.css', 'fonts/amiri-quran-arabic-400-normal.woff2', 'fonts/amiri-quran-latin-400-normal.woff2', 'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/cairo-arabic-wght-normal.woff2', 'fonts/cairo-latin-wght-normal.woff2', 'quran.json', 'manifest.webmanifest', 'icon.svg'];
 // one missing file (for example data/ when the site is published without it) must not stop the install
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => Promise.all(CORE.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rafiq-v$((+1))') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim()).then(() => trim())));
+// remove the app files kept by every older version (rafiq-v1 … rafiq-v30); rafiq-audio, rafiq-data and rafiq-lib stay
+const OLD_APP_CACHE = /^rafiq-v\d+$/;
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => OLD_APP_CACHE.test(x) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim()).then(() => trim())));
 const keep = (name, req, res) => { if (res.ok || res.type === 'opaque') caches.open(name).then(c => c.put(req, res)).catch(() => {}); };
 
 // ---------- recitations kept for offline listening ----------
