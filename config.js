@@ -5,12 +5,15 @@ window.RAFIQ_CONFIG = {
 
   // Klassi's Supabase project, used only when the app is linked with #klassi=<token>.
   KLASSI_URL: 'https://tbxsrftourezzdnuaimx.supabase.co',
-  KLASSI_KEY: 'sb_publishable_PUT_YOUR_KEY_HERE', // the public "publishable" key; Hussein adds it
+  KLASSI_KEY: 'sb_publishable_Am65prr-v9AeYr-TawYBFQ_VLqoWYW6', // the public "publishable" key (the same one Klassi.html uses)
 
   // Speech model (Whisper fine-tuned on Quran recitation, ONNX for the browser).
   // Make your own copy on Hugging Face (see README) and put its id here.
   MODEL_ID: 'nael239/tasme3-whisper-base-ar-quran-web',
   MODEL_DTYPE: 'q8',
+  // The exact copy of the model (a Hugging Face commit). A change on Hugging Face reaches the app only when this changes.
+  // Changing it makes every student download the model (~99 MB) again.
+  MODEL_REVISION: 'de82316c38fe2a9f03217aad7eb5865877cc0899',
   ENGINE: 'rafiq-asr-whisper-base-q8-1',
 
   // Face tracking for supervised recitation (MediaPipe Face Landmarker).
@@ -30,6 +33,10 @@ window.RAFIQ_CONFIG = {
 
   // Recitations kept for offline listening (everyayah.com, cdn.mp3quran.net). The oldest-used files are removed above this.
   AUDIO_CACHE_MB: 500,
+
+  // A phone or computer with little memory or few cores: live correction starts off, and the speech model (~550 MB of
+  // memory once loaded) is let go after a few idle minutes.
+  LOW_END: (() => { const n = navigator; return !!((n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4)); })(),
 
   MAX_VERSES: 40,
   MAX_SECONDS: 300,
