@@ -1,9 +1,8 @@
 # Cloudflare Pages reads this file (GitHub Pages ignores it).
-# Embedding: only Klassi (and this site itself) may show Rafiq in a frame. X-Frame-Options is NOT used on purpose:
-# it cannot list other sites and would clash with frame-ancestors. Standalone use is not affected by these lines.
+# Embedding: no frame-ancestors and no X-Frame-Options, so Klassi can show Rafiq also from a Klassi.html file on the
+# teacher's computer (file:// has no origin that frame-ancestors could name). Results still go to https://klassi.school only.
 # Microphone and camera: allowed for this site itself (self = standalone users) and for Klassi's frame.
 /*
-  Content-Security-Policy: frame-ancestors 'self' https://klassi.school https://www.klassi.school
   Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school"), fullscreen=(self "https://klassi.school")
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff

@@ -516,7 +516,8 @@
       word_on: () => { if (!(synced() || WORD_AUDIO)) return; st.words = true; replan(); }, word_off: () => { st.words = false; replan(); }
     };
     addEventListener('message', e => {
-      if (!io.ORIGINS.includes(e.origin) || e.source !== window.parent) return;
+      // display commands only: also from Klassi opened as a file on the teacher's computer (file:// pages have origin "null")
+      if (!(io.ORIGINS.includes(e.origin) || e.origin === 'null') || e.source !== window.parent) return;
       const m = e.data;
       if (!m || m.type !== 'klassi-cmd' || m.v !== 1 || !Object.prototype.hasOwnProperty.call(CMDS, m.cmd)) return;
       CMDS[m.cmd](m);
