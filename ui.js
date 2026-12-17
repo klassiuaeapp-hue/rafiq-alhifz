@@ -31,7 +31,7 @@
       seeAyah: 'الشرح مع الآية {a}', loading: 'جارٍ التحميل…', netErr: 'تعذّر التحميل. يحتاج إنترنت أول مرة.', noData: 'صفحات المصحف غير متاحة في هذه النسخة حاليًا. يمكنك الحفظ والتسميع من «احفظ» و«صحّح تلاوتك».', noDataT: 'التفسير والمعاني غير متاحة في هذه النسخة حاليًا.', optional: 'تقدر تقفل أو تفتح التفسير والشرح والمعاني من الإعدادات.',
       srch: 'البحث في القرآن', srchPh: 'اكتب كلمة أو أكتر، مثلاً: الصابرين', srchN: '{n} آية', srchNone: 'مفيش آيات فيها الكلمات دي.', srchMore: 'اعرض أكتر', srchHint: 'البحث في نص المصحف بالكلمات، من غير التشكيل.', srchShow: 'اعرض', srchTafsir: 'التفسير', srchSrc: 'نص المصحف: Tanzil · التفسير الميسّر: مجمع الملك فهد',
       pickSurah: 'اختار سورة', kidsFirst: 'جزء عمّ (مناسب للأطفال)', juz: 'الجزء', juzCont: 'يبدأ من {s} آية {a}', jumpJuz: 'روح لجزء', allSurahs: 'كل السور', from: 'من آية', to: 'إلى آية', start: 'ابدأ',
-      byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها',
+      byAyah: 'آية آية', byWord: 'كلمة كلمة', repeat: 'كرر', hearWord: 'اسمع الكلمة', reveal: 'اكشف الكلمة', hidden: 'الكلمة الجاية مخفية: قولها الأول وبعدين اكشفها', wTap: 'اضغط على أي كلمة تسمعها بصوت الشيخ، وقولها وراه', wPlay: 'اسمع كلمة كلمة', wQuiz: 'اختبر نفسك', wShow: 'اظهر الكلمات', wNoTiming: 'القارئ ده مفيش له توقيت كلمات. اختار قارئ زي الحصري أو العفاسي من الإعدادات.',
       levels: ['ظاهرة', 'نصها', 'أوائل الكلمات', 'مخفية'], hideLvl: 'إخفاء', recite: 'سمّع الآية', gotIt: 'حفظتها ⭐', prevA: 'السابقة', link: 'اربط من الأول',
       ayahOf: '{i} من {n}', range: 'الآيات {a}–{b}', recRange: 'سمّع الآيات {a}–{b}', nextA: 'التالية', recWhat: 'تسمّع إيه؟', recOne: 'الآية دي بس ({a})', recLink: 'من أول الورد لحد هنا ({a}–{b})', recAll: 'الورد كله ({a}–{b})',
       wird: 'ورد الحفظ التدريجي', wirdSub: 'كل يوم آيات قليلة: تحفظها آية آية، تربطها، وبعدين تسمّعها', wirdStart: 'ابدأ ورد يومي', wirdToday: 'ورد النهارده', wirdGo: 'ابدأ ورد النهارده', wirdCont: 'كمّل ورد النهارده',
@@ -64,7 +64,7 @@
       seeAyah: 'Explained with ayah {a}', loading: 'Loading…', netErr: 'Could not load. It needs internet the first time.', noData: 'The Mushaf pages are not available in this version yet. You can memorize and recite from «Memorize» and «Check your recitation».', noDataT: 'Tafsir and meanings are not available in this version yet.', optional: 'You can turn tafsir, explanation and meanings on or off in Settings.',
       srch: 'Search the Quran', srchPh: 'Type Arabic words, e.g. الصابرين', srchN: '{n} ayahs', srchNone: 'No ayah has these words.', srchMore: 'Show more', srchHint: 'Searches the Arabic text of the Mushaf by words, without vowel marks.', srchShow: 'Open', srchTafsir: 'Tafsir', srchSrc: 'Quran text: Tanzil · Tafsir al-Muyassar: King Fahd Complex',
       pickSurah: 'Pick a surah', kidsFirst: 'Juz Amma (good for children)', juz: 'Juz', juzCont: 'starts at {s} ayah {a}', jumpJuz: 'Jump to juz', allSurahs: 'All surahs', from: 'From ayah', to: 'To ayah', start: 'Start',
-      byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it',
+      byAyah: 'Ayah by ayah', byWord: 'Word by word', repeat: 'Repeat', hearWord: 'Hear the word', reveal: 'Reveal word', hidden: 'The next word is hidden: say it first, then reveal it', wTap: 'Tap any word to hear the reciter say it, then say it after him', wPlay: 'Hear word by word', wQuiz: 'Test yourself', wShow: 'Show the words', wNoTiming: 'This reciter has no word timing. Choose a reciter like Al-Husary or Alafasy in Settings.',
       levels: ['Shown', 'Half', 'First letters', 'Hidden'], hideLvl: 'Hide', recite: 'Recite the ayah', gotIt: 'I know it ⭐', prevA: 'Previous', link: 'Link from start',
       ayahOf: '{i} of {n}', range: 'Ayahs {a}–{b}', recRange: 'Recite ayahs {a}–{b}', nextA: 'Next', recWhat: 'What will you recite?', recOne: 'This ayah only ({a})', recLink: 'From the start to here ({a}–{b})', recAll: 'The whole portion ({a}–{b})',
       wird: 'Step-by-step daily portion', wirdSub: 'A few ayahs a day: memorize each, link them, then recite them all', wirdStart: 'Start a daily portion', wirdToday: "Today's portion", wirdGo: "Start today's portion", wirdCont: "Continue today's portion",
@@ -119,7 +119,7 @@
   // ---------- word audio ----------
   const wa = new Audio();
   function playWord(s, a, w, el) {
-    if (!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO)) { window.RafiqSync && window.RafiqSync.word(s, a, w, el); return; } // the reciter's own word, cut by real timing
+    if (!(window.RAFIQ_CONFIG && window.RAFIQ_CONFIG.WORD_AUDIO)) { return window.RafiqSync ? window.RafiqSync.word(s, a, w, el).then(ok => { if (!ok) C.toast(x('wNoTiming')); return ok; }) : Promise.resolve(false); } // the reciter's own word, cut by real timing
     C.stopAudio();
     wa.src = `https://audio.qurancdn.com/wbw/${pad(s)}_${pad(a)}_${pad(w)}.mp3`;
     wa.play().catch(e => { if (e && e.name !== 'AbortError') C.toast(C.t('audioErr')); });
@@ -502,7 +502,7 @@
     const q = Q()[s - 1];
     if (!q || !(a >= 1 && b >= a && b <= q.v.length)) return memPick();
     S.memLast = [s, a, b]; save();
-    let i = at >= a && at <= b ? at : a, lvl = 0, wi = 0, linking = false;
+    let i = at >= a && at <= b ? at : a, lvl = 0, wi = 0, linking = false, quiz = false, wseq = 0;
     view.innerHTML = `<p class="loading">${x('loading')}</p>`;
     const W = {};
     try { for (let k = a; k <= b; k++) W[k] = await ayahWords(s, k); } catch (e) { view.innerHTML = errMsg(e); return; }
@@ -526,10 +526,12 @@
       d.showModal();
     }
     const draw = () => {
+      wseq++; SY && SY.stop();
       const n = b - a + 1, k = i - a + 1, word = P.memMode === 'word' && !linking;
       const ws = W[i], wc = wird();
       let text;
-      if (word) {
+      if (word && !quiz) text = ws.map(w => `<span class="mw2 wtap" data-a="${i}" data-w="${w[3]}">${w[4]}</span>`).join(' ') + ` <span class="mark">﴿${num(i)}﴾</span>`;
+      else if (word) {
         text = ws.map((w, j) => j < wi ? `<span class="mw2" data-w="${w[3]}">${w[4]}</span>` : j === wi ? `<span class="mw2 nextw" data-w="${w[3]}">${'＿'.repeat(3)}</span>` : `<span class="mw2 hid">${'＿'.repeat(2)}</span>`).join(' ');
         if (wi >= ws.length) text = ws.map(w => `<span class="mw2" data-w="${w[3]}">${w[4]}</span>`).join(' ');
       } else {
@@ -539,7 +541,7 @@
           return `<span class="mw2 ${h ? 'hid' : ''} ${f ? 'first' : ''}" data-a="${y}" data-w="${w[3]}">${h ? '＿＿' : f ? esc(firstLetter(w[4])) + '…' : w[4]}</span>`;
         }).join(' ') + ` <span class="mark">﴿${num(y)}﴾</span> `;
       }
-      const done = word ? wi >= ws.length : true;
+      const done = word && quiz ? wi >= ws.length : true;
       const allStar = () => { for (let y = a; y <= b; y++) if (!S.stars[`${s}:${y}`]) return false; return true; };
       const step = !wc ? 0 : linking ? 2 : 1;
       view.innerHTML = `<div class="mtop"><b>${x('mem')}: ${esc(sname(s))}</b><span><bdi>${x('range', { a: num(a), b: num(b) })}</bdi></span></div>
@@ -549,10 +551,11 @@
         <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
         <p class="mpos note center">${linking ? x('range', { a: num(a), b: num(i) }) : `${x('ayah')} ${num(i)} <small>(${x('ayahOf', { i: num(k), n: num(n) })})</small>`}</p>
         <div class="prog"><i style="width:${100 * (done ? k : k - 1 + wi / Math.max(1, ws.length)) / n}%"></i></div>
-        ${word && !done ? `<p class="note center">${x('hidden')}</p>` : ''}
+        ${word && !done ? `<p class="note center">${x('hidden')}</p>` : word ? `<p class="note center">👆 ${x('wTap')}</p>` : ''}
         <div class="btns">
           ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
-          <button class="${word && !done ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
+          ${word && !quiz ? `<button class="pri" id="wp">▶ ${x('wPlay')}</button>` : ''}${word ? `<button id="wq">${quiz ? '👁 ' + x('wShow') : '🙈 ' + x('wQuiz')}</button>` : ''}
+          <button class="${word ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
           ${echoSel()}${hlSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
           <button id="rc">🎙️ ${linking ? x('recRange', { a: num(a), b: num(i) }) : x('recite')}</button>
           ${!word && b > a ? `<button id="ln" class="${linking ? 'on' : ''}">🔗 ${x('link')}</button>` : ''}
@@ -571,7 +574,7 @@
         if (z === 1) goAyah(a); if (z === 2) { stopAll(); i = b; linking = true; lvl = 2; wirdMark('linked'); draw(); } if (z === 3) { stopAll(); C.go(`check-${s}-${a}-${b}`); }
       });
       const on = view.querySelector('.achips .on'); on && on.scrollIntoView({ block: 'nearest', inline: 'center' });
-      $('#mc').onclick = e => { const el = e.target.closest('.mw2'); if (!el || el.classList.contains('hid') || el.classList.contains('nextw')) { if (el && !word) { el.classList.remove('hid', 'first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; } return; }
+      $('#mc').onclick = e => { wseq++; const el = e.target.closest('.mw2'); if (!el || el.classList.contains('hid') || el.classList.contains('nextw')) { if (el && !word) { el.classList.remove('hid', 'first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; } return; }
         if (el.classList.contains('first')) { el.classList.remove('first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; return; }
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
       $('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); };
@@ -580,6 +583,18 @@
       const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
       $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
       $('#rc').onclick = () => { if (linking) { stopAll(); C.go(`check-${s}-${a}-${i}`); } else reciteChoice(); };
+      $('#wq') && ($('#wq').onclick = () => { stopAll(); wseq++; quiz = !quiz; wi = 0; draw(); });
+      // word by word: the reciter says each word (cut by real timing), then a pause as long as the word to say it after him
+      $('#wp') && ($('#wp').onclick = async () => {
+        const my = ++wseq, els = [...$('#mc').querySelectorAll('.wtap')];
+        for (const el of els) {
+          if (my !== wseq || !document.body.contains(el)) return;
+          const t0 = performance.now(), ok = await playWord(s, i, +el.dataset.w, el);
+          if (!ok || my !== wseq) return;
+          el.classList.add('wsaid');
+          await new Promise(r => setTimeout(r, Math.max(700, (performance.now() - t0) * (P.echo || 1))));
+        }
+      });
       $('#hw') && ($('#hw').onclick = () => playWord(s, i, ws[wi][3], $('#mc .nextw')));
       $('#rw') && ($('#rw').onclick = () => { wi++; draw(); const prevW = ws[wi - 1]; playWord(s, i, prevW[3], null); });
       $('#ln') && ($('#ln').onclick = () => { stopAll(); linking = !linking; lvl = linking ? 2 : 0; if (linking && i === b && wird()) wirdMark('linked'); draw(); });

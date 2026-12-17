@@ -9,8 +9,8 @@ window.RafiqSync = (() => {
   let IDX = null; const TM = {};
   const idx = () => IDX ||= getJSON('data/timing/index.json').catch(() => ({}));
   const key = () => { const r = C.RECITERS.find(r => r[0] === C.P.reciter); return r && r[3]; };
-  async function timing(s) {
-    const k = key(), I = await idx(); if (!k || !I[k]) return null;
+  async function timing(s, k0) {
+    const k = k0 || key(), I = await idx(); if (!k || !I[k]) return null;
     const id = k + ':' + s; TM[id] ||= getJSON(`data/timing/${k}/${pad(s)}.json`).catch(() => null);
     const d = await TM[id]; return d ? { src: I[k] + pad(s) + '.mp3', a: d.a } : null;
   }
@@ -61,8 +61,13 @@ window.RafiqSync = (() => {
     if (g === gen) { H = null; h.onAyah && h.onAyah(null); }
   }
   // one word (w counted from 1), cut from the recording by its real timing. false when there is no timing
+  // a reciter without word timing (for example al-Husary's teaching recording) says single words with al-Husary's
+  // murattal recording, which has real timing. Never estimated timing.
+  const WORD_FALLBACK = 'husary';
   async function word(s, a, w, el) {
-    const T = await timing(s), t = T && T.a[a]; if (!t || !t[2].length) return false;
+    let T = await timing(s), t = T && T.a[a];
+    if (!t || !t[2].length) { T = await timing(s, WORD_FALLBACK); t = T && T.a[a]; }
+    if (!t || !t[2].length) return false;
     const wt = t[2]; let t0 = null, t1 = t[1];
     for (let q = 0; q < wt.length; q += 2) if (wt[q] === w) { t0 = wt[q + 1]; if (q + 3 < wt.length) t1 = wt[q + 3]; }
     if (t0 == null) return false;
