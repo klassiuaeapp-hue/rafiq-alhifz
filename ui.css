@@ -9,12 +9,45 @@ main{padding-bottom:96px}
 h1{font-size:clamp(24px,5vw,34px)}
 .center{text-align:center}
 
-/* bottom tabs */
-nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:6;display:flex;gap:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);flex-wrap:nowrap}
-nav.tabs a{flex:1;flex-direction:column;justify-content:center;padding:6px 0 8px;font-size:12px;color:var(--mute);border-radius:0;min-height:60px;text-decoration:none}
-nav.tabs a b{font-size:21px;line-height:1.2}
+/* navigation: bottom tabs on phones, fixed side bar on wider screens */
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:6;display:flex;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom);flex-wrap:nowrap;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+nav.tabs a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 0 8px;font-size:12px;color:var(--mute);border-radius:0;min-height:60px;text-decoration:none;background:none}
+nav.tabs a b{display:grid;place-items:center;width:52px;height:30px;border-radius:16px;transition:background .15s}
+nav.tabs svg,.hbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--deep2);font-weight:800;background:none}
-nav.tabs a.on b{transform:scale(1.12)}
+nav.tabs a.on b{background:color-mix(in srgb,var(--deep2) 16%,transparent)}
+.sb-logo{display:none}
+.hbtn{color:#fff}
+@media(min-width:760px){
+  body:not(.embed):not(.practice){padding-inline-start:88px}
+  body:not(.embed):not(.practice) nav.tabs{top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:88px;flex-direction:column;gap:4px;background:var(--deep);border:0;box-shadow:none;padding:0 8px 16px;overflow-y:auto;z-index:7}
+  body:not(.embed):not(.practice) .sb-logo{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;margin:0 -8px 10px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:18px;flex:none}
+  .sb-logo img{width:38px;height:38px;border-radius:10px;background:#fff}
+  .sb-logo span{display:none}
+  body:not(.embed):not(.practice) nav.tabs a{flex:none;color:rgba(255,255,255,.72);min-height:68px;border-radius:14px;font-size:12px}
+  body:not(.embed):not(.practice) nav.tabs a:hover{background:rgba(255,255,255,.08);color:#fff}
+  body:not(.embed):not(.practice) nav.tabs a.on{background:rgba(255,255,255,.16);color:#fff}
+  body:not(.embed):not(.practice) nav.tabs a.on b{background:none}
+  body:not(.embed):not(.practice) header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);min-height:64px;box-sizing:border-box}
+  body:not(.embed):not(.practice) header .hbtn,body:not(.embed):not(.practice) #lang,body:not(.embed):not(.practice) .hback{background:var(--card);color:var(--ink)}
+  main{padding-bottom:32px}
+  .u-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+  .u-acts .big{flex-direction:column;align-items:flex-start;margin:0;min-height:150px;justify-content:center;gap:10px}
+  .big{transition:transform .12s,box-shadow .12s}.big:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  body:not(.embed):not(.practice) .echo{bottom:28px}
+  body:not(.embed):not(.practice) .wtip{bottom:16px}
+}
+@media(min-width:1100px){
+  body:not(.embed):not(.practice){padding-inline-start:232px}
+  body:not(.embed):not(.practice) nav.tabs{width:232px;padding:0 14px 16px}
+  body:not(.embed):not(.practice) .sb-logo{justify-content:flex-start;padding-inline:18px;margin:0 -14px 14px}
+  .sb-logo span{display:inline}
+  body:not(.embed):not(.practice) header .brand{visibility:hidden}
+  body:not(.embed):not(.practice) nav.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 12px;font-size:16px;font-weight:600}
+  body:not(.embed):not(.practice) nav.tabs a b{width:28px;height:28px}
+  body:not(.embed):not(.practice) nav.tabs a.on{box-shadow:inset -4px 0 0 #ffd76a}
+  [dir=ltr] body:not(.embed):not(.practice) nav.tabs a.on{box-shadow:inset 4px 0 0 #ffd76a}
+}
 
 /* home */
 .u-hero{background:var(--deep);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:14px}

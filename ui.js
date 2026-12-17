@@ -269,9 +269,10 @@
         <div class="u-goal"><span>${x('goal')}: ${dToday >= g ? x('goalDone') : x('goalTxt', { d: num(dToday), g: num(g) })}</span><div class="prog"><i style="width:${Math.min(100, 100 * dToday / g)}%"></i></div></div>
       </section>
       ${wirdCard()}
+      <div class="u-acts">
       <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
       <a class="big" href="#mem"><span>🧠</span><div>${x('mem')}<small>${x('memSub')}</small></div></a>
-      <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a>
+      <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a></div>
       ${S.memLast ? `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>` : ''}
       ${due.length ? `<a class="u-cont" href="#rev">${x('due')}<b>${x('dueN', { n: num(due.length) })}</b></a>` : ''}
       <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>`;
