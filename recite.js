@@ -48,7 +48,7 @@
     if (!SIMPLE) SIMPLE = await loadJSON('simple.json');
     if (!UTH) UTH = await loadJSON('uthmani.json');
   }
-  function asr(pcm, onProg) {
+  function asr(pcm, onProg, live) {
     if (!worker) {
       worker = new Worker('asr-worker.js', { type: 'module' });
       worker.onmessage = e => {
@@ -60,7 +60,7 @@
     }
     worker.onprog = onProg;
     const id = ++seq;
-    return new Promise((ok, no) => { waits[id] = [ok, no]; worker.postMessage({ id, audio: pcm, model: C.MODEL_ID, dtype: C.MODEL_DTYPE }, [pcm.buffer]); });
+    return new Promise((ok, no) => { waits[id] = [ok, no]; worker.postMessage({ id, audio: pcm, model: C.MODEL_ID, dtype: C.MODEL_DTYPE, live: !!live }, [pcm.buffer]); });
   }
   async function toPCM(blob) {
     const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -133,12 +133,13 @@
     const task = !!o.onSubmit;
     let showText = !proctorOn || task, help = false, attempts = 0, practiceCount = 0, finalRec = false, last = null, mr = null, stream = null, timer = null, proctor = null, sending = false;
 
-    el.innerHTML = `<div class="rc">
+    el.innerHTML = `<div class="rc"><div class="rc-colA">
       <h1>${R.esc(R.sname(s))} <span>${R.num(a)}${b > a ? '–' + R.num(b) : ''}</span></h1>
       <p class="rc-graded">${T.graded}${[T.hifz, ...present.map(k => RULES[k][lang === 'ar' ? 0 : 1])].join(' + ')}${notPresent.length ? `<br><small>${T.notPresent}${notPresent.map(k => RULES[k][lang === 'ar' ? 0 : 1]).join('، ')}</small>` : ''}</p>
       <div class="rc-text" id="rcText"></div>
       <div class="rc-row"><button class="rc-btn rc-ghost" id="rcShow"></button><button class="rc-btn rc-ghost" id="rcHelp">${T.help}</button></div>
       <label class="rc-live" id="rcLiveL"><input type="checkbox" id="rcLive" checked> ${T.live}</label><p class="rc-note" id="rcLiveH">${T.liveHint}</p>
+      </div><div class="rc-colB">
       <h2>${T.step1}</h2>
       <div class="rc-row"><button class="rc-btn" id="rcPlay">${T.listen}</button><select id="rcRep" aria-label="${T.times}">${[1, 2, 3, 5].map(n => `<option value="${n}">${R.num(n)} ${T.times}</option>`).join('')}</select><button class="rc-btn rc-ghost" id="rcStop">${T.stop}</button></div>
       <h2>${T.step2}</h2>
@@ -152,8 +153,9 @@
       <p class="rc-status" id="rcStatus" role="status"></p>
       ${o.onSubmit ? `<p class="rc-note">${T.disclaimer}</p>` : ''}
       ${o.onCancel ? `<div class="rc-row"><button class="rc-btn rc-ghost" id="rcCancel">${T.cancel}</button></div>` : ''}
-    </div>`;
+    </div></div>`;
     const $ = id => el.querySelector('#' + id);
+    const wide = () => matchMedia('(min-width: 900px)').matches; // two columns: text beside the controls and the result
     // ---------- live correction while reciting: the words so far are checked every few seconds on this device ----------
     const WQ = /^[\u06D6-\u06DC\u06DE\u06E9]+$/, LW = [];
     disp.forEach((x, i) => { const u = x[0].split(/\s+/).filter(t => t && !WQ.test(t)), r = ref[i].text.split(/\s+/).filter(t => t && !WQ.test(t)); (u.length === r.length ? u : r).forEach((d, k) => LW.push({ d, r: r[k], ay: a + i, st: '' })); });
@@ -163,14 +165,17 @@
     function drawLive() {
       const hide = !showText; let nx = 0; LW.forEach((w, k) => { if (w.st === 'ok') nx = k + 1; });
       let html = '', ay = LW.length ? LW[0].ay : a;
+      // the ayah number turns green with a tick once every word of it was heard right, red when it has a mistake
+      const mk = n => { const ws = LW.filter(w => w.ay === n), bad = ws.some(w => w.st === 'wrong'), done = ws.every(w => w.st);
+        return ` <span class="mark ${done ? (bad ? 'ay-bad' : 'ay-ok') : ''}">﴿${R.num(n)}﴾${done ? (bad ? '✗' : '✓') : ''}</span>`; };
       LW.forEach((w, k) => {
-        if (w.ay !== ay) { html += ` <span class="mark">﴿${R.num(ay)}﴾</span></p><p class="rc-q">`; ay = w.ay; }
+        if (w.ay !== ay) { html += `${mk(ay)}</p><p class="rc-q">`; ay = w.ay; }
         const cls = w.st === 'ok' ? 'lv-ok' : w.st === 'wrong' ? 'lv-bad' : k === nx ? 'lv-next' : '';
         const txt = hide && !w.st ? '<span class="rc-mask">•••</span>' : R.esc(w.d);
         html += `<span class="lv ${cls}">${txt}${w.st === 'wrong' && w.said ? `<small>${R.esc(w.said)}</small>` : ''}</span> `;
       });
-      $('rcText').classList.remove('hidden');
-      $('rcText').innerHTML = `<p class="rc-q">${html} <span class="mark">﴿${R.num(ay)}﴾</span></p>`;
+      $('rcText').classList.remove('hidden', 'rc-marked');
+      $('rcText').innerHTML = `<p class="rc-q">${html}${mk(ay)}</p>`;
       const nx2 = $('rcText').querySelector('.lv-next'); if (nx2) { const r = nx2.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 140) nx2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     }
     function applyLive(text) {
@@ -202,11 +207,11 @@
         if (n >= 3) { w.gap = (w.gap || 0) + 1; if (w.gap >= 2) w.st = 'wrong'; }
       }
     }
-    // the microphone's samples, kept at 16 kHz while recording (the last 14 seconds: a longer window makes each check slower)
+    // the microphone's samples, kept at 16 kHz while recording (the last 10 seconds: a longer window makes each check slower)
     function liveCapture(me) {
       try {
         const ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaStreamSource(stream);
-        const sp = ac.createScriptProcessor(4096, 1, 1), ratio = ac.sampleRate / 16000, MAX = 16000 * 14;
+        const sp = ac.createScriptProcessor(4096, 1, 1), ratio = ac.sampleRate / 16000, MAX = 16000 * 10;
         me.buf = new Float32Array(MAX); me.n = 0; me.total = 0;
         sp.onaudioprocess = e => {
           const x = e.inputBuffer.getChannelData(0), m = Math.floor(x.length / ratio);
@@ -222,10 +227,10 @@
       try {
         let pcm;
         if (me.buf) { if (me.total === me.last) return; me.last = me.total; pcm = me.buf.slice(0, me.n); }
-        else { if (!me.chunks.length) return; pcm = await toPCM(new Blob(me.chunks, { type: me.mime })); const W = 16000 * 14; if (pcm.length > W) pcm = pcm.slice(pcm.length - W); }
+        else { if (!me.chunks.length) return; pcm = await toPCM(new Blob(me.chunks, { type: me.mime })); const W = 16000 * 10; if (pcm.length > W) pcm = pcm.slice(pcm.length - W); }
         if (pcm.length < 8000) return;
         if (!me.ready) $('rcStatus').textContent = T.liveLoad;
-        const t0 = performance.now(); const out = await asr(pcm, p => { if (p.type === 'ready') { me.ready = true; $('rcStatus').textContent = ''; } });
+        const t0 = performance.now(); const out = await asr(pcm, p => { if (p.type === 'ready') { me.ready = true; $('rcStatus').textContent = ''; } }, true);
         if (window.RAFIQ_DEBUG) console.log('live asr', pcm.length / 16000, Math.round(performance.now() - t0), out.text);
         me.ready = true; if ($('rcStatus').textContent === T.liveLoad) $('rcStatus').textContent = '';
         if (live !== me) return;
@@ -238,7 +243,7 @@
       const hide = !showText || (finalRec && proctorOn && mr && mr.state === 'recording');
       $('rcShow').textContent = showText ? T.hideText : T.showText;
       $('rcShow').hidden = finalRec && proctorOn && !!(mr && mr.state === 'recording');
-      $('rcText').classList.toggle('hidden', hide && !marks);
+      $('rcText').classList.toggle('hidden', hide && !marks); $('rcText').classList.remove('rc-marked');
       if (marks) { // after checking: the plain text with each word colored
         $('rcText').innerHTML = `<p class="rc-q">${marks.map(m => `<span class="rk ${m.kind}">${R.esc(m.text)}</span>`).join(' ')}</p>`;
         return;
@@ -298,10 +303,8 @@
         try { pcm0 = await toPCM(blob); $('rcAudio').src = URL.createObjectURL(wav(pcm0)); } catch (e) { $('rcAudio').src = URL.createObjectURL(blob); }
         $('rcMeL').textContent = tx('yourRec', { n: finalRec || !task ? attempts : practiceCount }); $('rcMe').hidden = false;
         if (task) { await check(blob, seconds, finalRec, pcm0); return; }
-        // self-study: the student decides when to correct, with a clear button (they can listen to themselves first)
-        $('rcRes').innerHTML = `<button class="rc-btn rc-check" id="rcCheck">${T.checkBtn}</button><p class="rc-note">${T.checkHint}</p>`;
-        $('rcCheck').onclick = () => check(blob, seconds, true, pcm0);
-        $('rcCheck').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // self-study: the check starts by itself as soon as the recording ends (the result card has its own player)
+        await check(blob, seconds, true, pcm0);
       };
       mr.start(1000);
       LW.forEach(w => { w.st = ''; w.said = ''; w.miss = 0; w.gap = 0; });
@@ -424,7 +427,9 @@
           : `<p class="rc-ok">✅ ${T.noErrors}</p>`}
         ${r.rules.length ? `<h3>${T.tajweedPct}</h3><ul class="rc-rules">${r.rules.map(x => `<li><b>${R.esc(RULES[x.rule][lang === 'ar' ? 0 : 1])}</b> (${R.num(x.total)} ${T.locations}) — ${T.needsTeacher}${o.lessonLink ? ` · <a href="${o.lessonLink(RULES[x.rule][2])}" target="_blank" rel="noopener">${T.openLesson}</a>` : ''}</li>`).join('')}</ul><p class="rc-note">${T.notAuto}</p>` : ''}
       </div>`;
-      const box = $('rs'), words = [...box.querySelectorAll('.rs-text .rs-w[data-t]')];
+      // wide screens: the colored text replaces the plain text in the first column, the score and mistakes stay beside it
+      if (wide()) { $('rcText').replaceChildren(...$('rs').querySelectorAll('.rs-legend, .rs-text')); $('rcText').classList.add('rc-marked'); }
+      const box = el.querySelector('.rc'), words = [...box.querySelectorAll('.rs-text .rs-w[data-t]')];
       const hl = w => { box.querySelectorAll('.rs-w.now').forEach(x => x.classList.remove('now')); if (w) w.classList.add('now'); };
       box.onclick = e => {
         const w = e.target.closest('.rs-text .rs-w');
@@ -439,7 +444,7 @@
           tick();
         }
       };
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (wide()) { box.querySelector('.rc-colA').scrollTop = 0; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } else $('rs').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     $('rcSend').onclick = async () => {
       if (!last || sending) return;

@@ -17,13 +17,15 @@ async function load(model, dtype) {
   return asr;
 }
 self.onmessage = async e => {
-  const { id, audio, model, dtype } = e.data;
+  const { id, audio, model, dtype, live } = e.data;
   try {
     if (!model) throw new Error('MODEL_ID is missing in config.js');
     const run = await load(model, dtype);
     self.postMessage({ type: 'ready' });
     // long recitations are cut into 30-second windows that overlap by 5 seconds
-    const r = await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
+    // live check while reciting: a few seconds only, text without word times (fewer tokens to write, so faster)
+    const r = live ? await run(audio, { language: 'arabic', task: 'transcribe' })
+      : await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
     self.postMessage({ type: 'result', id, text: r.text, chunks: (r.chunks || []).map(c => ({ text: c.text, start: c.timestamp ? c.timestamp[0] : null, end: c.timestamp ? c.timestamp[1] : null })) });
   } catch (err) {
     self.postMessage({ type: 'error', id, message: String((err && err.message) || err) });

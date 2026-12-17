@@ -85,3 +85,16 @@ button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin
 .lv.lv-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .lv.lv-bad{background:#b3261e;color:#fff}.lv.lv-bad small{color:#fff;opacity:.9}
 .lv.lv-next{outline:2px dashed var(--mute);outline-offset:2px}
+.rc-q .mark.ay-ok{color:var(--ok);font-weight:700}.rc-q .mark.ay-bad{color:#b3261e;font-weight:700}
+/* wide screens: the ayahs in one column, listening, recording and the result beside them (no long scrolling) */
+@media (min-width: 900px) {
+  main:has(> .rc), main:has(#rcw), main:has(#kRecite) { max-width: 1400px }
+  .rc { scroll-margin-top: 80px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start }
+  .rc-colA { position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto; padding-inline-end: 4px }
+  body.embed .rc-colA, body.practice .rc-colA { top: 8px; max-height: calc(100vh - 16px) }
+  .rc-colB > h2:first-child { margin-top: 8px }
+  .rc-colB .rs { margin-top: 12px }
+  .rc-text.rc-marked { background: var(--card) }
+  .rc-text.rc-marked .rs-text { background: var(--bg) }
+}
+.rc.rc-err { display: block }
