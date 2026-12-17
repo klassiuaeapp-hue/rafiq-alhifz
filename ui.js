@@ -591,7 +591,7 @@
       </div>
       <h2>📶 ${x('offline')}</h2><div class="set"><button id="dla">⬇️ ${x('dlAll')}</button></div>
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
-      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) ${C.KM ? '· mp3quran.net (التلاوات)' : '· alquran.cloud (التفسير الميسر) · tanzil.net (النطق اللاتيني، لغير التجاري) · everyayah.com و mp3quran.net (التلاوات)'} · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
+      <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) ${C.KM ? '· tanzil.net (النطق اللاتيني) · mp3quran.net (التلاوات)' : '· alquran.cloud (التفسير الميسر) · tanzil.net (النطق اللاتيني، لغير التجاري) · everyayah.com و mp3quran.net (التلاوات)'} · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };

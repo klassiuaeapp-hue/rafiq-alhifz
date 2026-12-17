@@ -229,7 +229,7 @@ function toolbar() {
     <label>${t('reciter')} <select id="rc">${RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
     <label>${t('repeat')} <select id="rp">${[1, 3, 5, 7, 10].map(n => `<option ${n == P.rep ? 'selected' : ''} value="${n}">${num(n)}×</option>`).join('')}</select></label>
     <label><input type="checkbox" id="ten" ${P.en ? 'checked' : ''}> ${t('showEn')}</label>
-    ${KM ? '' : `<label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>`}
+    <label><input type="checkbox" id="ttr" ${P.tr ? 'checked' : ''}> ${t('showTr')}</label>
   </div>`;
 }
 function bindToolbar(redraw) {
@@ -780,8 +780,8 @@ if (!EMBED && window.RafiqKlassi) RafiqKlassi.init(API);
 if (EMBED) { const l = QS.get('lang'); P.lang = l === 'en' ? 'en' : 'ar'; document.body.classList.add('embed'); loadEmbed(); }
 applyLang();
 
-// Inside Klassi the Latin transliteration (Tanzil, non-commercial only) is not shown: it is removed from the text here.
-fetch('quran.json').then(r => r.json()).then(d => { if (KM) d.forEach(q => q.v.forEach(v => { if (v[2]) v[2] = ''; })); Q = d; route(); })
+// The Latin transliteration (Tanzil, non-commercial) is shown everywhere, inside Klassi too: Rafiq is free there (hussein, 2026-12-17).
+fetch('quran.json').then(r => r.json()).then(d => { Q = d; route(); })
   .catch(() => { view.innerHTML = '<p class="empty">تعذّر تحميل المصحف · Could not load the Quran text.</p>'; });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

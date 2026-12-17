@@ -25,7 +25,7 @@ function serve(port) {
 }
 // the same config.js, but with the old/new addresses of this test (and optionally a Klassi key)
 const cfg = extra => fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8')
-  .replace(/NEW_HOME: '[^']*'/, `NEW_HOME: '${NEW}/'`).replace(/OLD_ORIGINS: \[[^\]]*\]/, `OLD_ORIGINS: ['${OLD}']`)
+  .replace(/NEW_HOME: '[^']*'/, `NEW_HOME: '${NEW}/'`).replace(/^  OLD_ORIGINS: \[[^\]]*\]/m, `  OLD_ORIGINS: ['${OLD}']`)
   .replace(/KLASSI_KEY: '[^']*'/, `KLASSI_KEY: '${extra && extra.key || 'sb_publishable_PUT_YOUR_KEY_HERE'}'`);
 
 let n = 0; const ok = (name) => { n++; console.log('✓', name); };
@@ -82,12 +82,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /▶|play/i.test(x.textContent) && x.offsetParent); b && b.click(); });
       await wait(1200);
       const tl = await p.$$eval('.kl-tl', els => els.map(e => e.textContent).join(''));
-      assert.strictEqual(tl, '', 'transliteration shown in class mode');
+      assert.ok(tl.length > 0, 'transliteration shown in class mode (Rafiq is free inside Klassi)');
     }
     if (mode === 'practice') {
       assert.ok(p.url().includes('practice=1'), 'practice opens the app with practice=1');
       const r = await p.evaluate(() => window.RafiqCore && [window.RafiqCore.KM, window.RafiqCore.P.reciter, window.RafiqCore.Q[0].v[0][2]]);
-      assert.deepStrictEqual(r, [true, 'Husary_128kbps', ''], 'practice: Klassi mode, husary_muallim played as husary, no transliteration');
+      assert.deepStrictEqual([r[0], r[1], r[2].length > 0], [true, 'Husary_128kbps', true], 'practice: Klassi mode, husary_muallim played as husary, transliteration kept');
       await p.evaluate(() => window.RafiqCore.playList([[112, 1]], null)); await wait(1500);
       assert.ok(!await p.$('#mvbar'), 'no moved bar in practice');
     }
@@ -99,7 +99,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const bad = reqs.filter(u => /everyayah\.com|alquran\.cloud|qurancdn\.com/.test(u));
     assert.deepStrictEqual(bad, [], mode + ': non-commercial source used inside Klassi: ' + bad.join(' '));
     assert.deepStrictEqual(errors, [], mode + ': page errors');
-    ok(`Klassi mode ${mode}: no supabase.co, no everyayah/alquran.cloud/qurancdn${mode === 'class' ? ', mp3quran only, no transliteration' : ''}`);
+    ok(`Klassi mode ${mode}: no supabase.co, no everyayah/alquran.cloud/qurancdn${mode === 'class' ? ', mp3quran only, with transliteration' : ''}`);
     await ctx.close();
   }
   {
