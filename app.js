@@ -658,7 +658,16 @@ window.RafiqASR = (() => {
     clearTimeout(idle);
     get().postMessage({ warm: true, model: CFG.MODEL_ID, dtype: CFG.MODEL_DTYPE, revision: CFG.MODEL_REVISION });
   }
-  return { run, release, warm };
+  // Listen again to doubtful words of the last recording: items [{ seg, words }] -> per item, a score per word (or null)
+  function verify(items) {
+    clearTimeout(idle);
+    const id = ++seq, worker = get();
+    return new Promise((ok, no) => {
+      waits[id] = [ok, no];
+      worker.postMessage({ id, verify: items, model: CFG.MODEL_ID, dtype: CFG.MODEL_DTYPE, revision: CFG.MODEL_REVISION });
+    }).then(m => m.scores).finally(() => { if (CFG.LOW_END && !busy()) idle = setTimeout(release, IDLE_MS); });
+  }
+  return { run, release, warm, verify };
 })();
 async function toPCM(blob) {
   const Ctx = window.AudioContext || window.webkitAudioContext;

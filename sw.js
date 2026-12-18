@@ -2,8 +2,8 @@
 // cached the first time they are used, so installing the app stays light.
 self.window = self; importScripts('config.js'); // AUDIO_CACHE_MB comes from config.js
 const CFG = self.RAFIQ_CONFIG || {};
-const C = 'rafiq-v41', CORE = ['./', 'index.html', 'style.css', 'config.js', 'i18n.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'murajaa.js', 'quiz.js', 'mutashabih.js', 'khatma.js', 'sheikh.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
-  'asr-worker.js', 'hifz.js', 'tajweed.js', 'recite.js', 'recite.css', 'embed.js', 'proctor.js', 'class.js', 'class.css', 'reciters.js', 'reciters.json',
+const C = 'rafiq-v42', CORE = ['./', 'index.html', 'style.css', 'config.js', 'i18n.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'murajaa.js', 'quiz.js', 'mutashabih.js', 'khatma.js', 'sheikh.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
+  'asr-worker.js', 'asr-core.js', 'hifz.js', 'tajweed.js', 'recite.js', 'recite.css', 'embed.js', 'proctor.js', 'class.js', 'class.css', 'reciters.js', 'reciters.json',
   'simple.json', 'uthmani.json', 'fonts/fonts.css', 'fonts/amiri-quran-arabic-400-normal.woff2', 'fonts/amiri-quran-latin-400-normal.woff2', 'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/cairo-arabic-wght-normal.woff2', 'fonts/cairo-latin-wght-normal.woff2', 'quran.json', 'manifest.webmanifest', 'icon.svg'];
 // one missing file (for example data/ when the site is published without it) must not stop the install;
 // cache: 'reload' skips the browser's HTTP cache, so a new version never keeps an older copy of a file

@@ -14,7 +14,8 @@ window.RAFIQ_CONFIG = {
   // The exact copy of the model (a Hugging Face commit). A change on Hugging Face reaches the app only when this changes.
   // Changing it makes every student download the model (~99 MB) again.
   MODEL_REVISION: 'de82316c38fe2a9f03217aad7eb5865877cc0899',
-  ENGINE: 'rafiq-asr-whisper-base-q8-1',
+  ENGINE: 'rafiq-asr-whisper-base-q8-2', // -2: pieces cut at pauses, no time stamps, doubtful words re-checked (UNSURE_SCORE)
+  UNSURE_SCORE: -8, // a wrong word the model still hears this likely (sum of log-probabilities) is «not sure», not a mistake
 
   // Face tracking for supervised recitation (MediaPipe Face Landmarker).
   FACE_MODEL_URL: 'vendor/mediapipe/face_landmarker.task',

@@ -14,10 +14,10 @@
       score: 'الدرجة', hifzPct: 'الحفظ', tajweedPct: 'التجويد', needsTeacher: 'يحتاج مراجعة المعلم', notAuto: 'لا يُصحَّح آلياً حالياً، والمعلم يراجعه من تسجيلك',
       disclaimer: 'التصحيح الآلي للحفظ، والمعلم يراجع عند الحاجة.', lowConf: 'ثقة التصحيح منخفضة: ', yourRec: 'تسجيلك (المحاولة {n})',
       sending: 'جارٍ الإرسال…', acked: '✓ وصل للمعلم', notAcked: 'لم يتأكد الإرسال، حاول مرة أخرى', queued: 'سيُرسل عند عودة الإنترنت', sentOk: '✓ تم الإرسال',
-      kinds: { word_missing: 'ناقصة', word_added: 'زائدة', word_wrong: 'خطأ', letter: 'خطأ حرف', order: 'ترتيب', skipped_ayah: 'آية متروكة' },
+      kinds: { word_missing: 'ناقصة', word_added: 'زائدة', word_wrong: 'خطأ', letter: 'خطأ حرف', order: 'ترتيب', skipped_ayah: 'آية متروكة', unsure: 'غير متأكد' },
       ayah: 'آية', word: 'كلمة', locations: 'موضع', noErrors: 'لا توجد أخطاء في الحفظ. أحسنت!', openLesson: 'شرح الحكم',
       reasons: { too_quiet: 'الصوت منخفض جداً', noisy: 'يوجد ضوضاء', clipping: 'الصوت مرتفع ومشوّش', too_short: 'التسجيل قصير مقارنة بالمطلوب', unclear_speech: 'كلمات كثيرة غير واضحة' },
-      rs: { great: 'ممتاز! ما شاء الله', good: 'كويس، راجع الأخطاء اللي تحت', low: 'محتاج تراجع الآيات دي تاني', errs: 'عدد الأخطاء: {n}', playAll: '▶️ اسمع تسجيلك', pause: '⏸ إيقاف مؤقت', tip: 'دوس على أي كلمة عشان تسمعها من تسجيلك', ok: 'صح', list: 'أخطاؤك', expected: 'الصح:', heard: 'اللي اتسمع:', mine: '▶️ اسمع نفسي', reciter: '🔊 اسمع القارئ' },
+      rs: { great: 'ممتاز! ما شاء الله', good: 'كويس، راجع الأخطاء اللي تحت', low: 'محتاج تراجع الآيات دي تاني', errs: 'عدد الأخطاء: {n}', playAll: '▶️ اسمع تسجيلك', pause: '⏸ إيقاف مؤقت', tip: 'دوس على أي كلمة عشان تسمعها من تسجيلك', ok: 'صح', list: 'أخطاؤك', expected: 'الصح:', heard: 'اللي اتسمع:', mine: '▶️ اسمع نفسي', reciter: '🔊 اسمع القارئ', unsureT: 'كلمات المصحّح مش متأكد منها', unsureNote: 'المصحّح مش متأكد من الكلمات دي، فمش محسوبة غلط. اسمعها من تسجيلك وقارنها بالقارئ، ولو التسجيل رايح للمعلم هو كمان هيسمعها.' },
       tooLong: 'وصلت للحد الأقصى، تم إيقاف التسجيل.',
       live: '⚡ صحّحني وأنا بقرأ', liveHint: 'الكلمة الصح بتنوّر أخضر، واللي غلطت فيها بتتلوّن أحمر وتحتها اللي اتسمع منك. التلوين بيتأخر ثواني ورا صوتك.', liveLoad: 'بيتجهّز التصحيح اللحظي…'
     },
@@ -32,10 +32,10 @@
       score: 'Score', hifzPct: 'Memorization', tajweedPct: 'Tajweed', needsTeacher: 'Teacher will review', notAuto: 'Not checked automatically yet; your teacher reviews it from your recording',
       disclaimer: 'Automatic check of memorization; your teacher reviews when needed.', lowConf: 'Low confidence: ', yourRec: 'Your recording (attempt {n})',
       sending: 'Sending…', acked: '✓ Received by your teacher', notAcked: 'Sending not confirmed, try again', queued: 'Will be sent when you are back online', sentOk: '✓ Sent',
-      kinds: { word_missing: 'missing', word_added: 'extra', word_wrong: 'wrong', letter: 'letter', order: 'order', skipped_ayah: 'skipped verse' },
+      kinds: { word_missing: 'missing', word_added: 'extra', word_wrong: 'wrong', letter: 'letter', order: 'order', skipped_ayah: 'skipped verse', unsure: 'not sure' },
       ayah: 'verse', word: 'word', locations: 'places', noErrors: 'No memorization mistakes. Well done!', openLesson: 'Lesson',
       reasons: { too_quiet: 'Very quiet', noisy: 'Background noise', clipping: 'Too loud and distorted', too_short: 'Recording is short for this passage', unclear_speech: 'Many words were unclear' },
-      rs: { great: 'Excellent!', good: 'Good, review the mistakes below', low: 'Review these verses again', errs: 'Mistakes: {n}', playAll: '▶️ Play my recording', pause: '⏸ Pause', tip: 'Tap any word to hear it from your recording', ok: 'correct', list: 'Your mistakes', expected: 'Correct:', heard: 'Heard:', mine: '▶️ Hear myself', reciter: '🔊 Hear the reciter' },
+      rs: { great: 'Excellent!', good: 'Good, review the mistakes below', low: 'Review these verses again', errs: 'Mistakes: {n}', playAll: '▶️ Play my recording', pause: '⏸ Pause', tip: 'Tap any word to hear it from your recording', ok: 'correct', list: 'Your mistakes', expected: 'Correct:', heard: 'Heard:', mine: '▶️ Hear myself', reciter: '🔊 Hear the reciter', unsureT: 'Words the checker is not sure about', unsureNote: 'The checker is not sure about these words, so they are not counted as mistakes. Hear them in your recording and compare with the reciter; if the recording goes to your teacher, they will listen too.' },
       tooLong: 'Time limit reached; recording stopped.',
       live: '⚡ Correct me while I read', liveHint: 'Right words turn green; a word you got wrong turns red with what was heard under it. Colors follow your voice by a few seconds.', liveLoad: 'Preparing live correction…'
     }
@@ -89,14 +89,31 @@
     if (hz.heard_words && hz.unclear > 0.4) { c -= 0.3; reasons.push('unclear_speech'); }
     return { confidence: Math.max(0, Math.min(1, Math.round(c * 100) / 100)), reasons };
   }
-  // word start times spread evenly inside each recognized segment
+  // word start times spread inside each piece the model read, by word length; and the piece of every word
   function wordTimes(chunks) {
-    const out = [];
-    for (const c of chunks || []) {
+    const times = [], segs = [];
+    (chunks || []).forEach((c, k) => {
       const ws = c.text.trim().split(/\s+/).filter(Boolean);
       const s = c.start || 0, e = c.end != null ? c.end : s + ws.length * 0.6;
-      ws.forEach((w, i) => out.push(s + (e - s) * i / Math.max(1, ws.length)));
-    }
+      const len = ws.map(w => Math.max(1, w.replace(/[\u064B-\u0652\u0670]/g, '').length)), all = len.reduce((x, y) => x + y, 0);
+      let at = 0;
+      ws.forEach((w, i) => { times.push(s + (e - s) * at / Math.max(1, all)); segs.push(k); at += len[i]; });
+    });
+    return { times, segs };
+  }
+  // Words marked wrong or missing are listened to again: the model is shown the expected word in that piece of the
+  // recording and says how likely it sounds (asr-core.js wordScores). A word that sounds likely is "not sure"
+  // (the teacher listens) instead of a mistake. Measured on 540 real recitations: real mistakes score far below
+  // UNSURE_SCORE, the model's own mishearings mostly above it (README, «Accuracy»).
+  async function doubtful(hz) {
+    if (!window.RafiqASR.verify) return null;
+    const bySeg = {}; let lastSeg = 0;
+    hz.marks.forEach(m => { if (m.ayah == null) return; const g = m.seg != null ? m.seg : lastSeg; lastSeg = g; (bySeg[g] ||= []).push(m); });
+    const items = Object.entries(bySeg).filter(([, ms]) => ms.some(m => m.kind !== 'ok')).map(([g, ms]) => ({ seg: +g, ms }));
+    if (!items.length) return null;
+    const scores = await window.RafiqASR.verify(items.map(it => ({ seg: it.seg, words: it.ms.map(m => m.text) })));
+    const out = new Set(), lim = C.UNSURE_SCORE != null ? C.UNSURE_SCORE : -8;
+    items.forEach((it, i) => (scores[i] || []).forEach((v, q) => { const m = it.ms[q]; if (v != null && m.kind !== 'ok' && v > lim) out.add(m.ayah + ':' + m.word); }));
     return out;
   }
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -335,20 +352,26 @@
           const p = t > l ? Math.round(100 * l / t) + '%' : Math.round(l / 1e6) + ' MB';
           box.innerHTML = `<p class="rc-note">${tx('preparing', { p: 0 }).replace(R.num(0), p)}</p>${t > l ? `<div class="prog"><i style="width:${100 * l / t}%"></i></div>` : ''}`;
         });
-        const hz = window.RafiqHifz.compare(ref, out.text, wordTimes(out.chunks));
+        const wt = wordTimes(out.chunks);
+        let hz = window.RafiqHifz.compare(ref, out.text, wt.times, { segs: wt.segs });
+        if (hz.errors.length) {
+          const unsure = await doubtful(hz).catch(e => { console.warn(e); return null; });
+          if (unsure && unsure.size) hz = window.RafiqHifz.compare(ref, out.text, wt.times, { segs: wt.segs, unsure });
+        }
         const cf = confidence(qa, hz);
         // Tajweed: rule places are known; the audio check per rule is not automatic yet, so the teacher reviews them.
         const rules = present.map(k => ({ rule: k, total: where[k].length, checked: 0, correct: 0, confidence: 0, mistakes: [], where: where[k].slice(0, 100) }));
         const sc = window.RafiqTajweed.score(rubric, hz, rules);
         const review = [];
         if (cf.confidence < 0.6) review.push('low_confidence:hifz');
+        if (hz.unsure.length) review.push('unsure_words');
         rules.forEach(r => { if (r.confidence < 0.6) review.push('low_confidence:' + r.rule); });
         if (rubric.pass != null && sc.score < rubric.pass) review.push('below_pass');
         res = {
           type: 'rafiq-result', v: 1, assignment: o.assignment, surah: s, from: a, to: b,
           score: sc.score, out_of: rubric.out_of, pct: sc.pct, hifz_pct: hz.hifz_pct, tajweed_pct: sc.tajweed_pct,
           confidence: cf.confidence, reasons: cf.reasons, engine: C.ENGINE,
-          words_total: hz.words_total, words_correct: hz.words_correct, errors: hz.errors,
+          words_total: hz.words_total, words_correct: hz.words_correct, errors: hz.errors, unsure: hz.unsure.slice(0, 100),
           rubric, rules, not_present: notPresent, needs_review: false, review_reasons: review,
           mime: blob.type, seconds, attempts, practice_count: practiceCount
         };
@@ -418,6 +441,10 @@
             <p class="rs-note">${R.esc(lang === 'ar' ? e.note_ar : e.note_en)}</p>
             <div class="rc-row">${e.t != null && e.kind !== 'skipped_ayah' && e.kind !== 'word_missing' ? `<button type="button" class="rc-btn rc-ghost" data-mine="${e.t}">${rs.mine}</button>` : ''}<button type="button" class="rc-btn rc-ghost" data-ay="${e.ayah}">${rs.reciter}</button></div></div>`).join('')}</div>`
           : `<p class="rc-ok">✅ ${T.noErrors}</p>`}
+        ${r.unsure && r.unsure.length ? `<h3>${rs.unsureT} (${R.num(r.unsure.length)})</h3><p class="rc-note">${rs.unsureNote}</p><div class="rs-errs">${r.unsure.map(u => `<div class="rs-err unsure">
+            <div class="rs-eh"><span class="rs-w unsure">${k.unsure}</span><span>${T.ayah} ${R.num(u.ayah)}</span></div>
+            <p class="rs-ex"><small>${rs.expected}</small> <b>${R.esc(u.text)}</b></p>
+            <div class="rc-row">${u.t != null ? `<button type="button" class="rc-btn rc-ghost" data-mine="${u.t}">${rs.mine}</button>` : ''}<button type="button" class="rc-btn rc-ghost" data-ay="${u.ayah}">${rs.reciter}</button></div></div>`).join('')}</div>` : ''}
         ${r.rules.length ? `<h3>${T.tajweedPct}</h3><ul class="rc-rules">${r.rules.map(x => `<li><b>${R.esc(RULES[x.rule][lang === 'ar' ? 0 : 1])}</b> (${R.num(x.total)} ${T.locations}) — ${T.needsTeacher}${o.lessonLink ? ` · <a href="${o.lessonLink(RULES[x.rule][2])}" target="_blank" rel="noopener">${T.openLesson}</a>` : ''}</li>`).join('')}</ul><p class="rc-note">${T.notAuto}</p>` : ''}
       </div>`;
       // wide screens: the colored text replaces the plain text in the first column, the score and mistakes stay beside it

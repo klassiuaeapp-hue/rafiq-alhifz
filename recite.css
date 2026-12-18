@@ -68,6 +68,7 @@ button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin
 .rs-w.word_missing, .rs-w.skipped_ayah { background: #fde2df; color: #8a1c15; box-shadow: inset 0 -3px 0 #b3261e }
 .rs-w.word_added { background: #7a4fd0; color: #fff }
 .rs-w.order { background: #f3c969; color: #14201e }
+.rs-w.unsure { background: #dfe3ea; color: #14201e; border: 1px dashed #6b7280 }
 .rs-w.now { outline: 3px solid var(--acc); outline-offset: 1px; background: color-mix(in srgb, var(--acc) 20%, transparent) }
 .rs-w.ok.now { color: var(--ink) }
 .rs-errs { display: grid; gap: 10px }
@@ -100,3 +101,4 @@ button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin
   body.embed .rc-colA, body.practice .rc-colA { top: 8px; max-height: calc(100vh - 16px) }
 }
 .rc.rc-err { display: block }
+.rs-err.unsure { border-inline-start-color: #6b7280 }

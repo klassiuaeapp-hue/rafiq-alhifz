@@ -62,4 +62,36 @@ ok('stopping early marks the rest missing at the end (not scattered)', () => {
   const r2 = compare(ref(112, 1, 4), 'قل هو الله احد الله الصمد ولم يكن له كفوا احد');
   assert.deepStrictEqual(r2.errors.map(e => e.ayah + ':' + e.kind), ['3:skipped_ayah']);
 });
+ok('two words heard as one, or one word in two pieces, are right', () => {
+  const r = compare(ref(15, 27, 27), 'وَالْجَانَّخَلَقْنَاهُ مِنْ قَبْلُ مِنْ نَارِ السَّمُومِ');
+  assert.strictEqual(r.errors.length, 0); assert.strictEqual(r.hifz_pct, 100);
+  const r2 = compare([{ ayah: 183, text: 'فَلِمَ قَتَلْتُمُوهُمْ إِنْ كُنْتُمْ صَادِقِينَ' }], 'فَلِمَقْتَلْتُمُوهُمْ إِنْ كُنْتُمْ صَادِقِينَ');
+  assert.strictEqual(r2.errors.length, 0);
+  const r3 = compare([{ ayah: 103, text: 'عَلَىٰ شَفَا حُفْرَةٍ مِنَ النَّارِ' }], 'عَلَى شَفَاحُ فْرَةٍ مِنَ النَّارِ');
+  assert.strictEqual(r3.errors.length, 0);
+});
+ok('final ت written for ة is the same word', () => {
+  const r = compare([{ ayah: 103, text: 'وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ' }], 'وَاذْكُرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ');
+  assert.strictEqual(r.errors.length, 0);
+});
+ok('repeating words (to correct oneself or restart) is not a mistake', () => {
+  const r = compare(ref(112, 1, 2), 'قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ');
+  assert.strictEqual(r.errors.length, 0); assert.strictEqual(r.repeats, 2);
+  const r2 = compare(ref(112, 1, 1), 'قُلْ هُوَ قُلْ هُوَ اللَّهُ أَحَدٌ');
+  assert.strictEqual(r2.errors.length, 0);
+  const r3 = compare(ref(112, 1, 1), 'قُلْ هُوَ اللَّهُ الْعَظِيمُ أَحَدٌ'); // a new word is still extra
+  assert.strictEqual(r3.errors[0].kind, 'word_added');
+});
+ok('words the model is not sure about are listed apart and not counted wrong', () => {
+  const r = compare(ref(1, 2, 2), 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمُونَ', null, { unsure: new Set(['2:4']) });
+  assert.strictEqual(r.errors.length, 0); assert.strictEqual(r.hifz_pct, 100);
+  assert.strictEqual(r.unsure.length, 1); assert.strictEqual(r.unsure[0].word, 4);
+  assert.strictEqual(r.marks[3].kind, 'unsure');
+  const r2 = compare(ref(1, 2, 2), 'الْحَمْدُ لِلَّهِ رَبِّ النَّاسِ'); // without the set it is a mistake
+  assert.strictEqual(r2.errors.length, 1); assert.deepStrictEqual(r2.unsure, []);
+});
+ok('piece numbers are kept on marks for the re-check', () => {
+  const r = compare(ref(112, 1, 2), 'قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَتُ', null, { segs: [0, 0, 0, 0, 1, 1] });
+  assert.deepStrictEqual(r.marks.map(m => m.seg), [0, 0, 0, 0, 1, 1]);
+});
 console.log(`${n} tests passed`);

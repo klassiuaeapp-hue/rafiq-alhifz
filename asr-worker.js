@@ -1,6 +1,7 @@
 // Speech recognition for Quran recitation, run inside the browser. The audio never leaves the device.
 // The model id and its revision come from MODEL_ID and MODEL_REVISION in config.js only (sent with every message).
 import { pipeline, env } from './vendor/transformers.min.js';
+import { segment, wordScores } from './asr-core.js';
 env.allowLocalModels = false;
 env.useBrowserCache = true; // the model is kept in the Cache API after the first download
 // the speech engine is served with the app, so it works offline and on school networks
@@ -41,19 +42,43 @@ async function dropOtherCopies(model, revision) {
     for (const k of await c.keys()) if (k.url.includes(mine) && !k.url.includes(mine + revision + '/')) await c.delete(k);
   } catch (e) {}
 }
+// the pieces of the last checked recording, kept so that doubtful words can be listened to again (verify)
+let last = null;
 self.onmessage = async e => {
-  const { id, audio, model, dtype, revision, live, warm } = e.data;
+  const { id, audio, model, dtype, revision, live, warm, verify } = e.data;
   try {
     if (!model) throw new Error('MODEL_ID is missing in config.js');
     // warm-up: load the model while the student is still reciting, so the check starts at once when they stop
     if (warm) { await load(model, dtype, revision); self.postMessage({ type: 'warm' }); return; }
     const run = await load(model, dtype, revision);
+    // verify: how clearly the model hears the expected words in each piece (see wordScores in asr-core.js)
+    if (verify) {
+      const scores = [];
+      for (const it of verify) {
+        const pcm = last && last.pieces[it.seg];
+        if (!pcm || !it.words.length) { scores.push(null); continue; }
+        const { input_features } = await run.processor(pcm);
+        scores.push(await wordScores(run.model, run.tokenizer, input_features, it.words));
+      }
+      self.postMessage({ type: 'result', id, scores });
+      return;
+    }
     self.postMessage({ type: 'ready' });
-    // long recitations are cut into 30-second windows that overlap by 5 seconds
-    // live check while reciting: a few seconds only, text without word times (fewer tokens to write, so faster)
-    const r = live ? await run(audio, { language: 'arabic', task: 'transcribe' })
-      : await run(audio, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
-    self.postMessage({ type: 'result', id, text: r.text, chunks: (r.chunks || []).map(c => ({ text: c.text, start: c.timestamp ? c.timestamp[0] : null, end: c.timestamp ? c.timestamp[1] : null })) });
+    // live check while reciting: a few seconds only, text only
+    if (live) { const r = await run(audio, { language: 'arabic', task: 'transcribe' }); self.postMessage({ type: 'result', id, text: r.text, chunks: [] }); return; }
+    // The final check: the recording is cut at the reciter's pauses into pieces of up to 28 seconds, and each piece is
+    // read on its own. A stretch longer than that without a pause is read in 30-second windows that overlap by 5.
+    // (No time stamps: this model was trained without them; asking for them made it drop whole ayahs or fail.)
+    const pieces = segment(audio), chunks = [];
+    last = { pieces: [] };
+    for (const g of pieces) {
+      const pcm = audio.slice(g.start, g.end);
+      const r = g.long ? await run(pcm, { language: 'arabic', task: 'transcribe', chunk_length_s: 30, stride_length_s: 5 })
+        : await run(pcm, { language: 'arabic', task: 'transcribe' });
+      chunks.push({ text: r.text.trim(), start: g.start / 16000, end: g.end / 16000 });
+      last.pieces.push(g.long ? null : pcm); // a long piece is longer than the model hears at once: not verified
+    }
+    self.postMessage({ type: 'result', id, text: chunks.map(c => c.text).join(' '), chunks });
   } catch (err) {
     if (warm) { self.postMessage({ type: 'warm', error: String((err && err.message) || err) }); return; }
     self.postMessage({ type: 'error', id, message: String((err && err.message) || err) });

@@ -34,7 +34,9 @@ A Quran memorization and review web app (PWA) for Arabic and non-Arabic speakers
 | `hifz.js` | مقارنة ما سُمع بالنص وحساب درجة الحفظ |
 | `tajweed.js` | قائمة الأحكام، تحديد أماكنها، قراءة الـ rubric، حساب الدرجة |
 | `recite.js` + `recite.css` | شاشة التسميع: استماع، تسجيل (٥ دقائق كحد أقصى)، تصحيح، إعادة، إرسال |
-| `asr-worker.js` | التعرف على التلاوة في Web Worker |
+| `asr-worker.js` | التعرف على التلاوة في Web Worker: بيقطع التسجيل عند الوقفات ويقرا كل قطعة لوحدها، وبيعيد سماع الكلمات المشكوك فيها |
+| `asr-core.js` | تقطيع التسجيل عند الوقفات (`segment`) وقياس وضوح كل كلمة متوقعة (`wordScores`)، مشترك بين الـ Worker واختبار الدقة |
+| `tools/accuracy/` | اختبار دقة التصحيح على تلاوات حقيقية (الطريقة والنتائج في README هناك) |
 | `embed.js` | وضع الدمج داخل كلاسي (يُحمّل فقط مع `embed=1`) |
 | `proctor.js` | التسميع المراقَب بالكاميرا (يُحمّل فقط لو المعلم فعّله) |
 | `klassi.js` | ربط الحساب `#klassi=` و«واجباتي من المعلم» وطابور الإرسال بدون نت |
@@ -67,9 +69,10 @@ https://rafiq.klassi.school/?embed=1&surah=112&from=1&to=4&assignment=ID&lang=ar
   engine, words_total, words_correct,
   errors: [{ ayah, word, text, kind, heard, rule, note_ar, note_en, t }],
       // kind: word_missing | word_added | word_wrong | letter | order | skipped_ayah ; t = الثانية التقريبية في التسجيل
+  unsure: [{ ayah, word, text, heard, t }],            // كلمات المصحّح مش متأكد منها: مش محسوبة غلط، والمعلم يسمعها (حتى ١٠٠)
   rubric, rules: [{ rule, total, checked, correct, confidence, mistakes: [], where: [{ ayah, word, text }] }],
   not_present,                                         // أحكام طلبها المعلم وغير موجودة في الآيات
-  needs_review, review_reasons,                        // low_confidence:hifz | low_confidence:<rule> | below_pass | proctor:*
+  needs_review, review_reasons,                        // low_confidence:hifz | low_confidence:<rule> | below_pass | unsure_words | proctor:*
   integrity,                                           // فقط مع التسميع المراقَب
   audio /* Blob أو null لو أكبر من 8MB */, mime, seconds, attempts }
 // من كلاسي إلى رفيق الحفظ
