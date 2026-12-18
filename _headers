@@ -4,11 +4,13 @@
 # Speed of the recitation check: the two Cross-Origin lines keep the page apart from other sites (crossOriginIsolated),
 # which lets the speech engine use several processor cores (2-3 times faster). "credentialless" still lets the page load
 # recitations and the speech model from other sites without their help; Safari ignores it and runs on one core as before.
-# Inside Klassi's frame the page is kept apart only if Klassi's own page sends the same two lines.
+# Inside Klassi's frame the page is kept apart only if Klassi's own page sends the same two lines (and its iframe has
+# allow="cross-origin-isolated"). Resource-Policy cross-origin lets Klassi's isolated page embed Rafiq's frame and files.
 # Microphone and camera: allowed for this site itself (self = standalone users) and for Klassi's frame.
 /*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: cross-origin
   Permissions-Policy: microphone=(self "https://klassi.school"), camera=(self "https://klassi.school"), fullscreen=(self "https://klassi.school")
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
