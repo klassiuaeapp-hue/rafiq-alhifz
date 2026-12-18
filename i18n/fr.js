@@ -39,6 +39,7 @@ window.RAFIQ_I18N = {
     zone: 'Zone', offline: 'Vous êtes hors ligne. La mémorisation, la révision, les leçons et l’enregistrement fonctionnent sans internet.',
   },
   ui: {
+    rdSet: "Réglages de lecture", rdTapRec: "Touchez pour changer de récitateur", rdRecQ: "Chercher un récitateur", rdView: "Affichage", vPage: "Page par page", vPageS: "Glissez sur le côté", vScroll: "Pages en colonne", vScrollS: "Faites défiler", vAyat: "Grands versets", vAyatS: "Un verset par bloc, pleine largeur", rdSize: "Taille du texte", rdPinch: "Pincez la page à deux doigts pour zoomer", rdTheme: "Couleur de la page", thCream: "Papier", thWhite: "Blanc", thNight: "Nuit", rdCont: "Écoute continue", rdContS: "À la fin d’une page, le récitateur continue sur la suivante et la page tourne toute seule",
     gateMsg: "La nouvelle portion s’ouvre quand vous récitez celle-ci correctement (90 % ou plus) et répondez à ses questions de tajwid, comme avec un maître",
     gateFail: "Il faut 90 % ou plus pour que la portion compte. Écoutez le récitateur et réessayez",
     gateSet: "Maître exigeant",

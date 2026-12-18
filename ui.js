@@ -19,6 +19,8 @@
 
   const X = {
     ar: {
+      rdSet: 'إعدادات القراءة', rdTapRec: 'اضغط هنا لتغيير القارئ', rdRecQ: 'ابحث عن قارئ', rdView: 'طريقة العرض', vPage: 'صفحة بصفحة', vPageS: 'تقلّب بالسحب للجنب', vScroll: 'صفحات تحت بعض', vScrollS: 'تنزل بالتمرير', vAyat: 'آيات كبيرة', vAyatS: 'آية آية بعرض الشاشة',
+      rdSize: 'حجم الخط', rdPinch: 'تقدر تكبّر وتصغّر بإصبعين على الصفحة', rdTheme: 'لون الصفحة', thCream: 'ورقي', thWhite: 'أبيض', thNight: 'ليلي', rdCont: 'استماع متواصل', rdContS: 'لما الصفحة تخلص الشيخ يكمّل الصفحة اللي بعدها، والصفحة تتقلب لوحدها',
       hello: 'السلام عليكم', read: 'اقرأ المصحف', readSub: 'صفحات المصحف ملوّنة بالأحكام', mem: 'احفظ', memSub: 'آية آية أو كلمة كلمة',
       check: 'صحّح تلاوتك', checkSub: 'سمّع والمصحح الآلي يطلعلك أخطاءك', cont: 'كمّل من حيث وقفت', page: 'صفحة', juz: 'الجزء',
       due: 'مراجعة النهارده', dueN: '{n} مقطع', streak: 'يوم متتالي', stars: 'نجمة', goal: 'هدف النهارده', goalTxt: '{d} من {g} آيات',
@@ -55,6 +57,8 @@
       welcome: 'أهلاً بيك في رفيق الحفظ', welcomeSub: 'تطبيق مجاني لحفظ القرآن: اقرأ، احفظ، وسمّع والتطبيق يصحّحلك. اختار لغتك:', go: 'ابدأ', trNote: 'المعنى بلغتك ترجمة وليس القرآن نفسه.', uiNote: 'الأزرار مترجمة، ودروس التجويد بالعربي والإنجليزي.',
     },
     en: {
+      rdSet: 'Reading settings', rdTapRec: 'Tap to change the reciter', rdRecQ: 'Find a reciter', rdView: 'Layout', vPage: 'Page by page', vPageS: 'Swipe sideways', vScroll: 'Pages in a column', vScrollS: 'Scroll down', vAyat: 'Big ayahs', vAyatS: 'One ayah per block, full width',
+      rdSize: 'Text size', rdPinch: 'Pinch the page with two fingers to zoom', rdTheme: 'Page color', thCream: 'Paper', thWhite: 'White', thNight: 'Night', rdCont: 'Keep listening', rdContS: 'When a page ends the reciter goes on to the next one and the page turns by itself',
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
       check: 'Check my recitation', checkSub: 'Recite and the auto-checker shows your mistakes', cont: 'Continue where you stopped', page: 'Page', juz: 'Juz',
       due: 'Review today', dueN: '{n} passages', streak: 'day streak', stars: 'stars', goal: "Today's goal", goalTxt: '{d} of {g} ayahs',
@@ -346,7 +350,6 @@
     }).catch(e => { view.innerHTML = errMsg(e); });
   }
 
-  function headerHTML(s) { return `<div class="msh"><span>${esc(Q()[s - 1].n)}</span></div>`; }
   const BASMALA = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
   // Lines with no words are surah headers and the basmala (Madani 15-line layout):
   // two free lines before ayah 1 = header + basmala; one free line before ayah 1 = basmala (header was on the previous page),
@@ -377,73 +380,285 @@
     }
     return lines;
   }
-  async function mushafPage(p) {
-    setTab(1);
-    p = Math.max(1, Math.min(604, p | 0 || 1)); S.pg = p; save();
-    view.innerHTML = `<p class="loading">${x('loading')}</p>`;
-    let d, m;
-    try { [d, m] = await Promise.all([page(p), meta()]); } catch (e) { view.innerHTML = errMsg(e); return; }
-    const first = d.w[0], s0 = first[1];
-    const lines = pageLines(d);
-    const lang = P.lang;
-    const html = lines.map(l => {
-      if (l.head) return headerHTML(l.head);
+  // ---------- mushaf reader: read or listen ----------
+  // three ways to read: a page at a time turned sideways (like a printed mushaf), pages one under the other,
+  // or big ayahs one under the other across the phone's width. Text size by pinching or A−/A+, three page colors,
+  // a reciter bar that keeps reading page after page and turns the pages by itself.
+  def('mview', 'page'); def('mz', 1); def('mtheme', 'cream'); def('mcont', true);
+  const AD = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); // the ayah mark always takes Arabic digits
+  const clampP = p => Math.max(1, Math.min(604, p | 0 || 1));
+  const ZMIN = .7, ZMAX = 2.6, clampZ = z => Math.round(Math.max(ZMIN, Math.min(ZMAX, z)) * 100) / 100;
+  const RD = { p: 1, gen: 0, playing: false, touched: 0, io: null, lo: 1, hi: 1, busy: false, cur: null };
+  const IC = {
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    aa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6"/><path d="M16 19l2.8-7h.6L22 19M17 16.6h4.2"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="13.4" y="6" width="3.6" height="12" rx="1" fill="currentColor"/></svg>',
+    page: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M2 12l1.5-1.5M2 12l1.5 1.5M22 12l-1.5-1.5M22 12l-1.5 1.5"/></svg>',
+    scroll: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="9" rx="1.5"/><rect x="5" y="13" width="14" height="9" rx="1.5"/><path d="M8 6h8M8 17h8"/></svg>',
+    ayat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/><circle cx="19" cy="18" r="2"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
+  };
+
+  const wordHTML = w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>` : `<span class="ae" data-a="${w[1]}:${w[2]}">۝${AD(w[2])}</span>`;
+  const surahHead = s => `<div class="rd-sh"><span>سورة ${esc(Q()[s - 1].n)}</span></div>`;
+  function pageBody(d) {
+    return pageLines(d).map(l => {
+      if (l.head) return surahHead(l.head);
       if (l.bas) return `<div class="mbas">${BASMALA}</div>`;
-      if (l.blank) return '<div class="ml"></div>';
-      if (l.flow) return `<div class="mflow">${l.words.map(w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>`
-        : `<span class="ae" data-a="${w[1]}:${w[2]}">${num(w[2])}</span>`).join(' ')}</div>`;
-      return `<div class="ml">${l.words.map(w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>`
-        : `<span class="ae" data-a="${w[1]}:${w[2]}">${num(w[2])}</span>`).join('')}</div>`;
+      if (l.blank) return '';
+      if (l.flow && P.mview === 'ayat') { // one block per ayah
+        const out = []; let cur = [];
+        l.words.forEach(w => { cur.push(w); if (!w[3]) { out.push(`<p class="rd-ay" data-ay="${w[1]}:${w[2]}">${cur.map(wordHTML).join(' ')}</p>`); cur = []; } });
+        if (cur.length) out.push(`<p class="rd-ay">${cur.map(wordHTML).join(' ')}</p>`);
+        return out.join('');
+      }
+      return `<div class="${l.flow ? 'mflow' : 'ml'}">${l.words.map(wordHTML).join(l.flow ? ' ' : '')}</div>`;
     }).join('');
-    view.innerHTML = `<div class="mtop"><b>${esc(sname(s0))}</b><span>${x('juz')} ${num(m.pj[p])} · ${x('page')} ${num(p)}${window.RafiqKH ? ' ' + window.RafiqKH.pageBtn(p) : ''}</span></div>
-      <div class="mpage ${P.colors ? '' : 'nocolor'} ${p <= 2 ? 'opening' : ''}" id="mp">${html}</div>
+  }
+  function pageSection(p, d, m) {
+    return `<section class="rd-pg ${p <= 2 ? 'opening' : ''}" data-p="${p}">
+      <div class="rd-ph"><span>${esc(sname(m.ps[p] || d.w[0][1]))}</span><span>${x('juz')} ${num(m.pj[p])}</span></div>
+      <div class="rd-txt">${pageBody(d)}</div>
+      <div class="rd-pn"><span>${AD(p)}</span></div></section>`;
+  }
+
+  async function mushafPage(p0) {
+    setTab(1);
+    const p = clampP(p0); S.pg = p; save();
+    let m; try { m = await meta(); await page(p); } catch (e) { view.innerHTML = errMsg(e); return; }
+    document.body.classList.add('reading'); document.body.dataset.rt = P.mtheme;
+    RD.p = p; RD.gen++; RD.playing = false;
+    view.innerHTML = `<div class="rd v-${P.mview}" id="rd" style="--z:${P.mz}">
+      <div class="rd-top"><a class="rd-b" href="#mushaf" aria-label="${x('surahs')}">${IC.menu}</a>
+        <a class="rd-title" href="#mushaf"><b id="rdS"></b><small id="rdJ"></small></a>
+        <button type="button" class="rd-b" id="rdSet" aria-label="${x('rdSet')}">${IC.aa}</button></div>
+      <button type="button" class="rd-side rd-next" id="rdNx" aria-label="${x('nextP')}">${IC.next}</button>
+      <button type="button" class="rd-side rd-prev" id="rdPv" aria-label="${x('prevP')}">${IC.prev}</button>
+      <div id="rdp" class="rd-pages ${P.colors ? '' : 'nocolor'}"></div>
       <div id="tip" class="wtip" hidden></div>
-      ${P.colors ? `<details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>` : ''}
-      <p class="note center">${x('tapWord')}</p>
-      <div class="mnav"><a class="btn" href="#page-${Math.min(604, p + 1)}">${P.lang === 'ar' ? '→' : '←'} ${x('nextP')}</a>
-        <span class="pgp"><button class="play" id="pp" aria-label="${x('playPage')}">▶</button>${echoSel()}${hlSel()}</span>
-        <a class="btn" href="#page-${Math.max(1, p - 1)}">${x('prevP')} ${P.lang === 'ar' ? '←' : '→'}</a></div>`;
-    const mp = $('#mp');
-    fitPage(mp); if (document.fonts) document.fonts.ready.then(() => fitPage(mp));
-    const ayahs = []; d.w.forEach(w => { if (!w[3]) ayahs.push([w[1], w[2]]); });
-    const mark = cur => { mp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur')); if (cur && hlMode() === 'ayah') mp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`).forEach(e => e.classList.add('cur')); if (!cur) $('#pp').textContent = '▶'; };
-    const lightW = (s, a, j) => { mp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = mp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); e && e.classList.add('won'); } };
-    $('#ech').onchange = e => { P.echo = +e.target.value; save(); }; hlBind();
-    $('#pp').onclick = () => { if ($('#pp').textContent === '■') { stopAll(); return; } $('#pp').textContent = '■'; SY ? SY.play(ayahs, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : C.playList(ayahs, mark); };
-    mp.onclick = e => {
-      const w = e.target.closest('.mw'), ae = e.target.closest('.ae');
+      <div class="rd-bot">
+        <div class="rd-player"><button type="button" class="rd-play" id="pp" aria-label="${x('playPage')}">${IC.play}</button>
+          <button type="button" class="rd-rec" id="rdRec"><b id="rdRecN"></b><small id="rdNow">${x('rdTapRec')}</small></button></div>
+        <div class="rd-nav"><a class="rd-b" href="#search" aria-label="${x('srch')}">${IC.search}</a>
+          <div class="rd-sl"><input type="range" id="rdR" min="1" max="604" step="1" dir="rtl" value="${p}" aria-label="${x('page')}"><output id="rdO"></output><span id="rdTipS" class="rd-sltip" hidden></span></div>
+          <span class="rd-bm" id="rdBm"></span></div>
+      </div></div>`;
+    const rd = $('#rd'), rdp = $('#rdp');
+    const recName = () => { const r = C.RECITERS.find(r => r[0] === P.reciter) || C.RECITERS[0]; return P.lang === 'ar' ? r[1] : r[2]; };
+    $('#rdRecN').textContent = recName();
+    syncNow();
+
+    // ----- which page is showing: title, slider, bookmark, address -----
+    const sliderPos = v => { const o = $('#rdO'), pct = (v - 1) / 603; o.textContent = AD(v); o.style.insetInlineStart = `calc(${pct} * (100% - 84px))`; };
+    function setPage(q) {
+      RD.p = q; S.pg = q; save();
+      $('#rdS').textContent = sname(m.ps[q]); $('#rdJ').textContent = `${x('juz')} ${num(m.pj[q])} · ${x('page')} ${num(q)}`;
+      $('#rdR').value = q; sliderPos(q);
+      $('#rdBm').innerHTML = window.RafiqKH ? window.RafiqKH.pageBtn(q) : '';
+      if (location.hash !== '#page-' + q) history.replaceState(null, '', '#page-' + q);
+      if (q < 604) page(q + 1).catch(() => {});
+    }
+
+    // ----- page at a time, turned sideways -----
+    async function showSingle(q, dir) {
+      q = clampP(q); const d = await page(q);
+      const old = rdp.firstElementChild, anim = dir && old && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (anim) { old.style.transition = 'transform .2s ease-in, opacity .2s'; old.style.transform = `translateX(${dir > 0 ? 110 : -110}%)`; old.style.opacity = '0'; await new Promise(r => setTimeout(r, 190)); }
+      rdp.innerHTML = pageSection(q, d, m); scrollTo(0, 0);
+      const sec = rdp.firstElementChild;
+      if (anim) { sec.style.transform = `translateX(${dir > 0 ? -40 : 40}%)`; sec.style.opacity = '0'; sec.offsetWidth; sec.style.transition = 'transform .24s ease-out, opacity .24s'; sec.style.transform = ''; sec.style.opacity = ''; }
+      setPage(q);
+    }
+    // ----- pages one under the other (and big ayahs): more pages load as you scroll, both ways -----
+    async function buildScroll(q) {
+      RD.io && RD.io.disconnect();
+      rdp.innerHTML = '<div class="rd-sent" id="rdTopS"></div><div class="rd-sent" id="rdEndS"></div>';
+      RD.lo = RD.hi = q;
+      $('#rdEndS').insertAdjacentHTML('beforebegin', pageSection(q, await page(q), m));
+      const sec = rdp.querySelector(`[data-p="${q}"]`);
+      scrollTo(0, q === 1 ? 0 : sec.getBoundingClientRect().top + scrollY - 70);
+      setPage(q);
+      RD.io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; if (e.target.id === 'rdEndS') more(1); else if (scrollY > 0 || RD.lo > 1) more(-1); }), { rootMargin: '1400px 0px' });
+      setTimeout(() => { if (RD.io) { RD.io.observe($('#rdEndS')); RD.io.observe($('#rdTopS')); } }, 400);
+    }
+    async function more(dir) {
+      if (RD.busy || !document.body.contains(rdp)) return;
+      const q = dir > 0 ? RD.hi + 1 : RD.lo - 1; if (q < 1 || q > 604) return;
+      RD.busy = true;
+      try {
+        const html = pageSection(q, await page(q), m);
+        if (dir > 0) { $('#rdEndS').insertAdjacentHTML('beforebegin', html); RD.hi = q; }
+        else { const h0 = document.documentElement.scrollHeight, y0 = scrollY; $('#rdTopS').insertAdjacentHTML('afterend', html); RD.lo = q; scrollTo(0, y0 + document.documentElement.scrollHeight - h0); } // keep the reader's place (Safari has no scroll anchoring)
+      } catch (e) {}
+      RD.busy = false;
+      // keep filling while the sentinel is still in view
+      const s = $(dir > 0 ? '#rdEndS' : '#rdTopS'); if (s) { const r = s.getBoundingClientRect(); if (r.top < innerHeight + 1400 && r.bottom > -1400) more(dir); }
+    }
+    async function ensure(q) { if (P.mview === 'page') return; while (RD.hi < q && RD.hi < 604) { const before = RD.hi; await more(1); if (RD.hi === before) break; } }
+    RD.onScroll = () => {
+      if (P.mview === 'page') return;
+      const line = innerHeight * .35;
+      for (const s of rdp.querySelectorAll('.rd-pg')) { const r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) { const q = +s.dataset.p; if (q !== RD.p) setPage(q); break; } }
+    };
+    const goPage = (q, dir = 0) => { q = clampP(q); if (q === RD.p && P.mview === 'page') return; if (RD.playing) stopPlay(); P.mview === 'page' ? showSingle(q, dir) : buildScroll(q); };
+    RD.go = goPage;
+
+    // ----- listen: page after page, the page turns by itself -----
+    const setIcon = () => { const b = $('#pp'); if (!b) return; b.innerHTML = RD.playing ? IC.stop : IC.play; b.classList.toggle('on', RD.playing); rd.classList.toggle('playing', RD.playing); };
+    const visible = el => { const r = el.getBoundingClientRect(); return r.top > 80 && r.bottom < innerHeight - 170; };
+    const follow = el => { if (el && !visible(el) && Date.now() - RD.touched > 3500) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+    const mark = cur => {
+      RD.cur = cur || RD.cur;
+      rdp.querySelectorAll('.cur').forEach(e => e.classList.remove('cur'));
+      if (!cur) return;
+      $('#rdNow').textContent = `${sname(cur[0])} · ${x('ayah')} ${num(cur[1])}`;
+      const ws = rdp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`);
+      if (hlMode() === 'ayah') ws.forEach(e => e.classList.add('cur'));
+      follow(ws[0]);
+    };
+    const lightW = (s, a, j) => { rdp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = rdp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); if (e) { e.classList.add('won'); follow(e); } } };
+    async function playFrom(q, from) {
+      const g = ++RD.gen; RD.playing = true; setIcon();
+      while (RD.playing && g === RD.gen) {
+        const d = await page(q);
+        if (g !== RD.gen) return;
+        if (P.mview === 'page' && RD.p !== q) await showSingle(q, q > RD.p ? 1 : -1); else await ensure(q);
+        let list = d.w.filter(w => !w[3]).map(w => [w[1], w[2]]);
+        if (from) { const i = list.findIndex(z => z[0] === from[0] && z[1] === from[1]); if (i > 0) list = list.slice(i); from = null; }
+        const done = SY ? await SY.play(list, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : await new Promise(r => C.playList(list, c => { mark(c); if (!c) r(false); }));
+        if (!done || g !== RD.gen || !P.mcont || q >= 604) break;
+        q++;
+      }
+      if (g === RD.gen) { RD.playing = false; setIcon(); $('#rdNow').textContent = x('rdTapRec'); }
+    }
+    function stopPlay() { RD.gen++; RD.playing = false; C.stopAudio(); setIcon(); mark(null); lightW(0, 0, -1); $('#rdNow').textContent = x('rdTapRec'); }
+    $('#pp').onclick = () => { if (RD.playing) { stopPlay(); return; } playFrom(RD.p); };
+    $('#rdRec').onclick = () => reciterSheet(() => { $('#rdRecN').textContent = recName(); syncNow(); if (RD.playing) { const c = RD.cur; stopPlay(); playFrom(RD.p, c); } });
+    $('#rdSet').onclick = () => readerSettings(changed => {
+      rd.style.setProperty('--z', P.mz); document.body.dataset.rt = P.mtheme; rdp.classList.toggle('nocolor', !P.colors);
+      if (changed === 'view') { rd.className = `rd v-${P.mview}`; stopPlay(); P.mview === 'page' ? showSingle(RD.p, 0) : buildScroll(RD.p); }
+    });
+
+    // ----- slider -----
+    const rr = $('#rdR'), tipS = $('#rdTipS');
+    rr.oninput = () => { const v = +rr.value; sliderPos(v); tipS.hidden = false; tipS.textContent = `${sname(m.ps[v])} · ${x('juz')} ${num(m.pj[v])}`; };
+    rr.onchange = () => { tipS.hidden = true; goPage(+rr.value); };
+    $('#rdNx').onclick = () => goPage(RD.p + 1, 1); $('#rdPv').onclick = () => goPage(RD.p - 1, -1);
+
+    // ----- taps: a word plays alone, the ayah number opens the ayah, anywhere else shows or hides the bars -----
+    rdp.onclick = e => {
+      const w = e.target.closest('.mw'), ae = e.target.closest('.ae'), tip = $('#tip');
+      if (!w && !ae) { if (!tip.hidden) { tip.hidden = true; return; } rd.classList.toggle('rd-min'); return; }
       if (w) {
         const [s, a, k] = w.dataset.k.split(':').map(Number);
+        if (RD.playing) stopPlay();
         playWord(s, a, k, w);
-        const ww = d.w.find(z => z[1] === s && z[2] === a && z[3] === k);
-        const tip = $('#tip');
         const tc = P.colors && e.target.closest('[class^="t-"]'), cls = tc && tc.className.slice(2), r = cls && TJ.find(z => z[0] === cls);
-        let tipH = P.meanings && P.lang === 'en' && ww && (ww[5] || ww[6]) ? `<b>${esc(ww[6])}</b> — ${esc(ww[5])}` : '';
-        if (r && RU && RU.sections(cls).length) tipH += `${tipH ? '<br>' : ''}<button type="button" class="tiprule" data-r="${cls}"><b class="t-${cls}">●</b> ${P.lang === 'ar' ? r[1] : r[2]} · 📜 ${x('ruleVerses')}</button>`;
+        const tipH = r ? `<button type="button" class="tiprule" data-r="${cls}"><b class="t-${cls}">●</b> ${P.lang === 'ar' ? r[1] : r[2]}${RU && RU.sections(cls).length ? ' · 📜 ' + x('ruleVerses') : ''}</button>` : '';
         tip.innerHTML = tipH; tip.hidden = !tipH;
-        const tb = tip.querySelector('.tiprule'); if (tb) tb.onclick = () => ruleSheet(tb.dataset.r);
+        const tb = tip.querySelector('.tiprule'); if (tb && RU && RU.sections(cls).length) tb.onclick = () => ruleSheet(tb.dataset.r);
       }
       if (ae) { const [s, a] = ae.dataset.a.split(':').map(Number); ayahSheet(s, a); }
     };
-    // swipe: in an Arabic mushaf the next page is on the left, so swiping right shows it
-    let x0 = null;
-    mp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    mp.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) C.go('page-' + Math.max(1, Math.min(604, p + (dx > 0 ? 1 : -1)))); });
-    if (p < 604) page(p + 1).catch(() => {});
+
+    // ----- fingers: swipe sideways to turn the page (page mode), pinch to change the text size (every mode) -----
+    let t0 = null, pinch = null, raf = 0;
+    const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    rdp.addEventListener('touchstart', e => {
+      RD.touched = Date.now();
+      if (e.touches.length === 2) { pinch = { d0: dist(e.touches), z0: P.mz }; t0 = null; resetDrag(); return; }
+      if (e.touches.length === 1 && !pinch) t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), h: null };
+    }, { passive: true });
+    const resetDrag = () => { const s = rdp.firstElementChild; if (s && P.mview === 'page') { s.style.transition = 'transform .2s'; s.style.transform = ''; } };
+    rdp.addEventListener('touchmove', e => {
+      RD.touched = Date.now();
+      if (pinch && e.touches.length === 2) {
+        e.preventDefault();
+        const z = clampZ(pinch.z0 * dist(e.touches) / pinch.d0);
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { P.mz = z; rd.style.setProperty('--z', z); });
+        return;
+      }
+      if (!t0 || P.mview !== 'page') return;
+      const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+      if (t0.h === null && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) t0.h = Math.abs(dx) > Math.abs(dy) * 1.2;
+      if (t0.h) { const s = rdp.firstElementChild; if (s) { s.style.transition = 'none'; s.style.transform = `translateX(${dx}px)`; } }
+    }, { passive: false });
+    rdp.addEventListener('touchend', e => {
+      if (pinch) { if (e.touches.length < 2) { pinch = null; save(); } return; }
+      if (!t0) return;
+      const dx = e.changedTouches[0].clientX - t0.x, fast = Math.abs(dx) / Math.max(1, Date.now() - t0.t) > .45, h = t0.h; t0 = null;
+      if (!h) return;
+      // in an Arabic mushaf the next page lies on the left: pulling the page to the right shows it
+      const q = RD.p + (dx > 0 ? 1 : -1);
+      if ((Math.abs(dx) > 70 || (fast && Math.abs(dx) > 30)) && q >= 1 && q <= 604) goPage(q, dx > 0 ? 1 : -1); else resetDrag();
+    });
+
+    P.mview === 'page' ? await showSingle(p, 0) : await buildScroll(p);
+  }
+  // one listener for the whole app: page keys, scroll position, and the reader's state when leaving it
+  addEventListener('keydown', e => {
+    if (!document.body.classList.contains('reading') || !RD.go || e.target.closest('input,select,textarea,dialog')) return;
+    if (e.key === 'ArrowLeft') RD.go(RD.p + 1, 1); if (e.key === 'ArrowRight') RD.go(RD.p - 1, -1);
+  });
+  let scT = 0;
+  addEventListener('scroll', () => { if (!document.body.classList.contains('reading') || !RD.onScroll) return; cancelAnimationFrame(scT); scT = requestAnimationFrame(RD.onScroll); }, { passive: true });
+  addEventListener('wheel', () => { RD.touched = Date.now(); }, { passive: true });
+  function leaveReader() { RD.gen++; RD.playing = false; RD.go = RD.onScroll = null; RD.io && RD.io.disconnect(); RD.io = null; document.body.classList.remove('reading'); delete document.body.dataset.rt; }
+
+  // ----- the reciter list -----
+  function reciterSheet(done) {
+    const d = document.createElement('dialog'); d.className = 'sheet rd-sheet';
+    d.innerHTML = `<div class="sh-head"><b>🎧 ${x('reciter')}</b><button type="button" class="x" aria-label="close">✕</button></div>
+      <input type="search" id="rq" placeholder="${x('rdRecQ')}"><p class="note">✨ ${x('howTimed')}</p><div class="rd-recs" id="rl"></div>`;
+    document.body.append(d);
+    const close = () => { d.close(); d.remove(); };
+    d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); });
+    const draw = () => {
+      const q = d.querySelector('#rq').value.trim().toLowerCase();
+      const list = [...C.RECITERS].sort((p, r) => (TIMED && TIMED.has(r[3]) ? 1 : 0) - (TIMED && TIMED.has(p[3]) ? 1 : 0)).filter(r => !q || r[1].includes(q) || r[2].toLowerCase().includes(q));
+      d.querySelector('#rl').innerHTML = list.map(r => { const nm = P.lang === 'ar' ? r[1] : r[2], on = r[0] === P.reciter;
+        return `<button type="button" data-r="${esc(r[0])}" class="${on ? 'on' : ''}"><span class="av">${esc([...nm.replace(/^(ال|Al-|Ash-|As-|Ar-)/, '')][0] || '•')}</span><b>${esc(nm)}</b>${TIMED && TIMED.has(r[3]) ? '<i>✨</i>' : ''}${on ? '<em>✓</em>' : ''}</button>`; }).join('');
+    };
+    d.querySelector('#rq').oninput = draw;
+    d.querySelector('#rl').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; P.reciter = b.dataset.r; save(); close(); done(); };
+    timedKeys().then(draw); draw(); d.showModal();
+    const on = d.querySelector('.on'); on && on.scrollIntoView({ block: 'center' });
   }
 
-  // shrink the font until the longest line fits the screen width (every line keeps the mushaf's own words)
-  function fitPage(mp) {
-    mp.style.fontSize = '';
-    let size = parseFloat(getComputedStyle(mp).fontSize);
-    for (let k = 0; k < 4; k++) {
-      let worst = 1;
-      mp.querySelectorAll('.ml').forEach(l => { const r = l.scrollWidth / Math.max(1, l.clientWidth); if (r > worst) worst = r; });
-      if (worst <= 1.005) break;
-      size = Math.max(11, size / worst * 0.985); mp.style.fontSize = size + 'px';
-    }
+  // ----- reading settings: layout, text size, page color, tajweed colors, listening -----
+  function readerSettings(apply) {
+    const d = document.createElement('dialog'); d.className = 'sheet rd-sheet';
+    const V = [['page', IC.page, 'vPage', 'vPageS'], ['scroll', IC.scroll, 'vScroll', 'vScrollS'], ['ayat', IC.ayat, 'vAyat', 'vAyatS']];
+    const T = [['cream', 'thCream'], ['white', 'thWhite'], ['night', 'thNight']];
+    d.innerHTML = `<div class="sh-head"><b>${x('rdSet')}</b><button type="button" class="x" aria-label="close">✕</button></div>
+      <h4>${x('rdView')}</h4><div class="rd-views">${V.map(v => `<button type="button" data-v="${v[0]}" class="${P.mview === v[0] ? 'on' : ''}">${v[1]}<b>${x(v[2])}</b><small>${x(v[3])}</small></button>`).join('')}</div>
+      <h4>${x('rdSize')}</h4><div class="rd-zoom"><button type="button" data-z="-1" aria-label="A−">A<sub>−</sub></button><input type="range" id="rdZ" min="${ZMIN * 100}" max="${ZMAX * 100}" step="5" value="${Math.round(P.mz * 100)}" dir="rtl"><button type="button" data-z="1" aria-label="A+">A<sup>+</sup></button><output id="rdZo">${num(Math.round(P.mz * 100))}٪</output></div>
+      <p class="note">🤏 ${x('rdPinch')}</p>
+      <h4>${x('rdTheme')}</h4><div class="rd-themes">${T.map(t => `<button type="button" data-t="${t[0]}" class="th-${t[0]} ${P.mtheme === t[0] ? 'on' : ''}"><i></i>${x(t[1])}</button>`).join('')}</div>
+      <div class="set">
+        <label class="tgl"><span>🎨 ${x('colors')}</span><input type="checkbox" id="rdC" ${P.colors ? 'checked' : ''}></label>
+        <label class="tgl"><span>🎧 ${x('rdCont')}<small>${x('rdContS')}</small></span><input type="checkbox" id="rdK" ${P.mcont ? 'checked' : ''}></label>
+        <label class="tgl"><span>${x('hl')}</span>${hlSel()}</label>
+        <label class="tgl"><span>${x('echo')}</span>${echoSel()}</label>
+      </div>
+      <details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${P.lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>`;
+    document.body.append(d);
+    const close = () => { d.close(); d.remove(); };
+    d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); });
+    const zo = d.querySelector('#rdZo'), zr = d.querySelector('#rdZ');
+    const setZ = z => { P.mz = clampZ(z); zr.value = Math.round(P.mz * 100); zo.textContent = num(Math.round(P.mz * 100)) + '٪'; save(); apply(); };
+    zr.oninput = () => setZ(zr.value / 100);
+    d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => setZ(P.mz + .1 * b.dataset.z));
+    d.querySelector('.rd-views').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || P.mview === b.dataset.v) return; P.mview = b.dataset.v; save(); d.querySelectorAll('[data-v]').forEach(z => z.classList.toggle('on', z === b)); apply('view'); };
+    d.querySelector('.rd-themes').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; P.mtheme = b.dataset.t; save(); d.querySelectorAll('[data-t]').forEach(z => z.classList.toggle('on', z === b)); apply(); };
+    d.querySelector('#rdC').onchange = e => { P.colors = e.target.checked; save(); apply(); };
+    d.querySelector('#rdK').onchange = e => { P.mcont = e.target.checked; save(); };
+    d.querySelector('#ech').onchange = e => { P.echo = +e.target.value; save(); }; hlBind();
+    d.showModal();
   }
-  addEventListener('resize', () => { const mp = document.getElementById('mp'); if (mp) fitPage(mp); });
 
   // ---------- search: real ayahs only, with al-Muyassar under each (nothing is written by the app) ----------
   function searchScreen(q0) {
@@ -835,7 +1050,7 @@
     return false;
   }
   const origRoute = route;
-  window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord, wirdCard, wirdBind, wirdToday, wirdMark, isWird, strict, flash, celebrate };
+  window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); leaveReader(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord, wirdCard, wirdBind, wirdToday, wirdMark, isWird, strict, flash, celebrate };
 
   // tabs text + kid mode + reminders
   document.querySelectorAll('nav.tabs a span').forEach((sp, i) => { sp.textContent = xs('tabs')[i]; });

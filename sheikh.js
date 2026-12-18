@@ -104,7 +104,7 @@
   const markOnly = (h, k) => { const t = document.createElement('span'); t.innerHTML = h;
     t.querySelectorAll('b[class^="t-"]').forEach(b => { if (b.className === 't-' + k) b.className = 'tjhl'; else b.replaceWith(...b.childNodes); });
     t.querySelectorAll('span.wq').forEach(z => z.remove());
-    return t.innerHTML; };
+    return t.innerHTML.replace(/[ۖ-ۜ]/g, ''); }; // pause marks are plain text on the word now (tools/fix_joins.py)
   async function wordsOf(s, a, b) {
     const m = await MJ.meta(), pages = new Set();
     for (let p = 1; p <= 604; p++) if (MJ.pageParts(m, p).some(([t, x0, x1]) => t === s && x1 >= a && x0 <= b)) pages.add(p);

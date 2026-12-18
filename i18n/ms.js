@@ -39,6 +39,7 @@ window.RAFIQ_I18N = {
     zone: 'Kawasan', offline: 'Anda di luar talian. Hafazan, ulang kaji, pelajaran dan rakaman berfungsi tanpa internet.',
   },
   ui: {
+    rdSet: "Tetapan bacaan", rdTapRec: "Ketik untuk tukar qari", rdRecQ: "Cari qari", rdView: "Paparan", vPage: "Halaman demi halaman", vPageS: "Leret ke tepi", vScroll: "Halaman bersusun", vScrollS: "Tatal ke bawah", vAyat: "Ayat besar", vAyatS: "Satu ayat setiap blok, selebar skrin", rdSize: "Saiz teks", rdPinch: "Cubit halaman dengan dua jari untuk zum", rdTheme: "Warna halaman", thCream: "Kertas", thWhite: "Putih", thNight: "Malam", rdCont: "Dengar berterusan", rdContS: "Apabila halaman tamat, qari terus ke halaman seterusnya dan halaman bertukar sendiri",
     gateMsg: "Bahagian baharu dibuka selepas anda membaca bahagian ini dengan betul (90% atau lebih) dan menjawab soalan tajwidnya, sama seperti guru",
     gateFail: "Perlu 90% atau lebih untuk bahagian dikira. Dengar qari dan cuba lagi",
     gateSet: "Guru yang tegas",

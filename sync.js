@@ -39,12 +39,12 @@ window.RafiqSync = (() => {
     await new Promise(res => { au.onended = res; const chk = () => { if (g !== gen) return res(); tmo = setTimeout(chk, 200); }; chk(); });
     au.onended = null; return (performance.now() - start) / 1000;
   }
-  // list: [[s, a], …]. h: { onAyah([s,a] | null), onWord(s, a, j) with j counted from 0 or -1, echo: 0 | x (pause = x × the ayah's time), onEcho(ms | 0) }
+  // list: [[s, a], …]. Resolves true when the whole list was played, false when it was stopped. h: { onAyah([s,a] | null), onWord(s, a, j) with j counted from 0 or -1, echo: 0 | x (pause = x × the ayah's time), onEcho(ms | 0) }
   async function play(list, h = {}) {
     C.stopAudio(); stop(); const g = ++gen; H = h;
     try {
       for (const [s, a] of list) {
-        if (g !== gen) return;
+        if (g !== gen) return false;
         h.onAyah && h.onAyah([s, a]);
         const T = await timing(s), t = T && T.a[a];
         let secs;
@@ -53,12 +53,13 @@ window.RafiqSync = (() => {
           secs = await seg(g, T.src, t[0], t[1], ms => { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== cur) { cur = j; h.onWord && h.onWord(s, a, j); } });
         } else if (C.KM) secs = 0; // inside Klassi: never the everyayah file (one ayah of one reciter has no timing)
         else secs = await file(g, C.url(s, a));
-        if (g !== gen) return;
+        if (g !== gen) return false;
         h.onWord && h.onWord(s, a, -1);
-        if (h.echo && secs > 0) { const ms = secs * 1000 * h.echo; h.onEcho && h.onEcho(ms); await sleep(g, ms); if (g !== gen) return; h.onEcho && h.onEcho(0); }
+        if (h.echo && secs > 0) { const ms = secs * 1000 * h.echo; h.onEcho && h.onEcho(ms); await sleep(g, ms); if (g !== gen) return false; h.onEcho && h.onEcho(0); }
       }
-    } catch (e) { if (g === gen && (!e || e.name !== 'AbortError')) C.toast(C.t(e && e.name === 'NotAllowedError' ? 'audioTap' : 'audioErr')); }
-    if (g === gen) { H = null; h.onAyah && h.onAyah(null); }
+    } catch (e) { if (g === gen && (!e || e.name !== 'AbortError')) C.toast(C.t(e && e.name === 'NotAllowedError' ? 'audioTap' : 'audioErr')); if (g === gen) { H = null; h.onAyah && h.onAyah(null); } return false; }
+    if (g === gen) { H = null; h.onAyah && h.onAyah(null); return true; } // true: played to the end (not stopped)
+    return false;
   }
   // one word (w counted from 1), cut from the recording by its real timing. false when there is no timing
   // a reciter without word timing (for example al-Husary's teaching recording) says single words with al-Husary's
