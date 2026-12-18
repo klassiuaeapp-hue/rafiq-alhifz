@@ -450,10 +450,14 @@ body.reading main{max-width:none;padding:0}
 .rd-sltip{position:absolute;bottom:60px;inset-inline:0;margin:auto;width:max-content;max-width:100%;background:var(--ink);color:var(--paper);border-radius:12px;padding:6px 14px;font-size:14px}
 .rd-bm{flex:none}.rd-bm .bmb{opacity:1;width:52px;height:52px;border-radius:50%;font-size:20px;padding:0;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 6px 22px rgba(20,30,25,.12)}
 .rd-bm:empty{display:none}
-/* tap the page: the bars step aside (the player stays while it plays) */
+/* tap the page: the bars step aside (while playing only the pause button stays) */
 .rd.rd-min .rd-top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .rd.rd-min .rd-bot .rd-nav{opacity:0;pointer-events:none;height:0;overflow:hidden}
 .rd.rd-min:not(.playing) .rd-bot{transform:translateY(130%);opacity:0;pointer-events:none}
+/* while it plays, only a small round pause button stays, in the corner */
+.rd.rd-min.playing .rd-bot{inset-inline-start:auto;pointer-events:none}
+.rd.rd-min.playing .rd-player{pointer-events:auto;padding:4px;gap:0;width:max-content;margin-inline-start:auto}
+.rd.rd-min.playing .rd-rec{display:none}
 .rd.rd-min{padding-bottom:40px}
 /* page buttons at the sides on big screens (page mode) */
 .rd-side{display:none}
