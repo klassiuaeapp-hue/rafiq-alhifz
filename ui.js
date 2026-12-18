@@ -49,7 +49,7 @@
       pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
       sources: 'المصادر',
-      howT: 'هتحفظ إزاي؟', howRec: 'الشيخ', howTimed: '✨ الكلمة بتنوّر وهو بيقرا', howNoTimed: 'مع الشيخ ده الآية كلها بتنوّر، مش كلمة كلمة. لو عاوز الكلمة تنوّر اختار شيخ عليه ✨.', mEcho: 'ردّد ورا الشيخ', mEchoS: 'الشيخ يقرا الآية والكلمات بتنوّر، وبعدين يسكت عشان تعيدها وراه', mWord: 'كلمة كلمة', mWordS: 'الشيخ يقول كل كلمة لوحدها وتعيدها وراه', mSelf: 'أقرا بنفسي', mSelfS: 'من غير صوت. ولو مش عارف كلمة دوس عليها تسمعها لوحدها', howGo: 'يلا نبدأ', howBtn: 'طريقة الحفظ', tapAny: '👆 دوس على أي كلمة تسمعها لوحدها', howStart: '▶ ابدأ',
+      howT: 'هتحفظ إزاي؟', howRec: 'الشيخ', howTimed: '✨ الكلمة بتنوّر وهو بيقرا', howNoTimed: 'مع الشيخ ده الآية كلها بتنوّر، مش كلمة كلمة. لو عاوز الكلمة تنوّر اختار شيخ عليه ✨.', mEcho: 'ردّد ورا الشيخ', mEchoS: 'الشيخ يقرا الآية والكلمات بتنوّر، وبعدين يسكت عشان تعيدها وراه', mWord: 'كلمة بكلمة', mWordS: 'الشيخ يقول كل كلمة لوحدها وتعيدها وراه', mSelf: 'احفظ بنفسك', mSelfS: 'تقرا وتحفظ لوحدك من غير صوت الشيخ. ولو مش عارف كلمة دوس عليها تسمعها لوحدها', howGo: 'يلا نبدأ', howBtn: 'طريقة الحفظ', tapAny: '👆 دوس على أي كلمة تسمعها لوحدها', howStart: '▶ ابدأ',
       enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)',
       welcome: 'أهلاً بيك في رفيق الحفظ', welcomeSub: 'تطبيق مجاني لحفظ القرآن: اقرأ، احفظ، وسمّع والتطبيق يصحّحلك. اختار لغتك:', go: 'ابدأ', trNote: 'المعنى بلغتك ترجمة وليس القرآن نفسه.', uiNote: 'الأزرار مترجمة، ودروس التجويد بالعربي والإنجليزي.',
     },
@@ -84,7 +84,7 @@
       pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
       sources: 'Sources',
-      howT: 'How will you memorize?', howRec: 'Reciter', howTimed: '✨ each word lights up as he reads', howNoTimed: 'With this reciter the whole ayah lights up, not word by word. For word by word choose a reciter marked ✨.', mEcho: 'Repeat after the reciter', mEchoS: 'The reciter reads the ayah with each word lit, then pauses for you to repeat it', mWord: 'Word by word', mWordS: 'The reciter says each word alone and you repeat it', mSelf: 'Read by myself', mSelfS: 'No sound. If you do not know a word, tap it to hear it alone', howGo: "Let's start", howBtn: 'How to memorize', tapAny: '👆 Tap any word to hear it alone', howStart: '▶ Start',
+      howT: 'How will you memorize?', howRec: 'Reciter', howTimed: '✨ each word lights up as he reads', howNoTimed: 'With this reciter the whole ayah lights up, not word by word. For word by word choose a reciter marked ✨.', mEcho: 'Repeat after the reciter', mEchoS: 'The reciter reads the ayah with each word lit, then pauses for you to repeat it', mWord: 'Word by word', mWordS: 'The reciter says each word alone and you repeat it', mSelf: 'By myself', mSelfS: 'No sound. If you do not know a word, tap it to hear it alone', howGo: "Let's start", howBtn: 'How to memorize', tapAny: '👆 Tap any word to hear it alone', howStart: '▶ Start',
       enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)', welcome: 'Welcome to Rafiq al-Hifz', welcomeSub: 'Free Quran memorization: read, memorize, and get your recitation checked. Choose your language:', go: 'Start', trNote: 'The meaning in your language is a translation, not the Quran itself.', uiNote: 'Buttons are translated. Tajweed lessons are in Arabic and English.'
     }
   };
@@ -531,7 +531,6 @@
     setTab(2);
     const q = Q()[s - 1];
     if (!q || !(a >= 1 && b >= a && b <= q.v.length)) return memPick();
-    const fresh = !(S.memLast && S.memLast[0] === s && S.memLast[1] === a && S.memLast[2] === b) || !sessionStorage.getItem('rafiq-how');
     S.memLast = [s, a, b]; save();
     let i = at >= a && at <= b ? at : a, lvl = 0, wi = 0, linking = false, quiz = false, wseq = 0;
     view.innerHTML = `<p class="loading">${x('loading')}</p>`;
@@ -575,12 +574,16 @@
       const done = word && quiz ? wi >= ws.length : true;
       const allStar = () => { for (let y = a; y <= b; y++) if (!S.stars[`${s}:${y}`]) return false; return true; };
       const step = !wc ? 0 : linking ? 2 : 1;
-      const how = P.memHow || 'echo', rc = C.RECITERS.find(r => r[0] === P.reciter) || C.RECITERS[0];
+      const how = curHow(), rc = C.RECITERS.find(r => r[0] === P.reciter) || C.RECITERS[0], timed = TIMED && TIMED.has(rc[3]);
       view.innerHTML = `<div class="mtop"><b>${x('mem')}: ${esc(sname(s))}</b><span><bdi>${x('range', { a: num(a), b: num(b) })}</bdi></span></div>
-        <button class="howchip" id="howc">${{ echo: '🔁', word: '🗣️', self: '📖' }[how]} ${x({ echo: 'mEcho', word: 'mWord', self: 'mSelf' }[how])} · 🎧 ${esc(P.lang === 'ar' ? rc[1] : rc[2])} <u>${x('howBtn')}</u></button>
+
         ${wc ? `<ol class="steps wsteps">${[x('st1'), x('st2'), x('st3')].map((t, z) => `<li data-st="${z + 1}" class="${(z === 0 ? wc.done || allStar() : z === 1 ? wc.linked : wc.checked) ? 'ok' : ''} ${step === z + 1 ? 'cur' : ''}">${t}</li>`).join('')}</ol>` : ''}
         ${n > 1 ? `<div class="achips" role="tablist">${Array.from({ length: n }, (_, z) => a + z).map(y => `<button data-y="${y}" class="${y === i && !linking ? 'on' : ''} ${linking && y <= i ? 'lk' : ''} ${S.stars[`${s}:${y}`] ? 'got' : ''}" aria-label="${x('ayah')} ${num(y)}">${num(y)}</button>`).join('')}</div>` : ''}
-        <div class="seg"><button data-m="ayah" class="${P.memMode !== 'word' ? 'on' : ''}">${x('byAyah')}</button><button data-m="word" class="${P.memMode === 'word' ? 'on' : ''}">${x('byWord')}</button></div>
+        <div class="howbar">${[['word', '🗣️', 'mWord'], ['echo', '🔁', 'mEcho'], ['self', '📖', 'mSelf']].map(([k, ic, t]) => `<button data-how="${k}" class="${how === k ? 'on' : ''}"><span>${ic}</span>${x(t)}</button>`).join('')}</div>
+        <div class="howopts">
+          ${how !== 'self' ? `<label class="tgl"><span>🎧 ${x('howRec')}</span><select id="mrec">${recOpts()}</select></label><p class="note">${timed ? x('howTimed') : x('howNoTimed')}</p>` : `<p class="note">${x('mSelfS')}</p>`}
+          ${how === 'echo' ? `<div class="howrow">${echoSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>${hlSel()}</div>` : ''}
+        </div>
         <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
         ${P.lang !== 'ar' && P.en !== false && !linking && q.v[i - 1] ? `<p class="mmean" dir="auto">${esc(q.v[i - 1][4] || q.v[i - 1][1] || '')}</p>` : ''}
         <p class="mpos note center">${linking ? x('range', { a: num(a), b: num(i) }) : `${x('ayah')} ${num(i)} <small>(${x('ayahOf', { i: num(k), n: num(n) })})</small>`}</p>
@@ -589,9 +592,8 @@
         <div class="btns">
           ${word && !done ? `<button class="pri" id="hw">▶ ${x('hearWord')}</button><button id="rw">👁 ${x('reveal')}</button>` : ''}
           ${word && !quiz ? `<button class="pri" id="wp">▶ ${x('wPlay')}</button>` : ''}${word ? `<button id="wq">${quiz ? '👁 ' + x('wShow') : '🙈 ' + x('wQuiz')}</button>` : ''}
-          <button class="${word ? '' : 'pri'}" id="rp">🔁 ${x('repeat')} ×${num(P.rep)}</button>
-          ${echoSel()}${hlSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>
-          <button id="rc">🎙️ ${linking ? x('recRange', { a: num(a), b: num(i) }) : x('recite')}</button>
+          ${how === 'echo' ? `<button class="pri" id="rp">▶ ${linking ? x('listen') : x('mEcho') + ' ×' + num(P.rep)}</button>` : `<button id="rp">▶ ${x('listen')}</button>`}
+          <button id="rc" class="${how === 'self' ? 'pri' : ''}">🎙️ ${linking ? x('recRange', { a: num(a), b: num(i) }) : x('recite')}</button>
           ${!word && b > a ? `<button id="ln" class="${linking ? 'on' : ''}">🔗 ${x('link')}</button>` : ''}
         </div>
         ${!word ? `<div class="lvl"><span class="note">${x('hideLvl')}:</span>${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${xs('levels')[l]}</button>`).join('')}</div>` : ''}
@@ -601,8 +603,8 @@
           <button id="nx" ${i === b || linking ? 'disabled' : ''}>${x('nextA')}</button>
         </div>`;
       if (document.body.classList.contains('practice')) view.insertAdjacentHTML('afterbegin', `<div class="bar"><a class="btn" href="#mem">📖 ${P.lang === 'ar' ? 'اختر سورة أخرى' : 'Choose another surah'}</a></div>`);
-      $('#howc').onclick = () => { stopAll(); howSheet(() => { applyHow(); wi = 0; linking = false; draw(); startHow(); }); };
-      view.querySelector('.seg').onclick = e => { const m = e.target.dataset.m; if (m) { P.memMode = m; save(); wi = 0; linking = false; draw(); } };
+      view.querySelector('.howbar').onclick = e => { const t = e.target.closest('[data-how]'); if (!t) return; stopAll(); P.memHow = t.dataset.how; applyHow(); wi = 0; quiz = false; if (P.memHow === 'word') linking = false; draw(); };
+      $('#mrec') && ($('#mrec').onchange = e => { stopAll(); P.reciter = e.target.value; save(); syncNow(); draw(); });
       const chips = view.querySelector('.achips'); chips && (chips.onclick = e => { const t = e.target.closest('[data-y]'); if (t) goAyah(+t.dataset.y); });
       const steps = view.querySelector('.wsteps'); steps && (steps.onclick = e => {
         const t = e.target.closest('[data-st]'); if (!t) return; const z = +t.dataset.st;
@@ -612,11 +614,11 @@
       $('#mc').onclick = e => { wseq++; const el = e.target.closest('.mw2'); if (!el || el.classList.contains('hid') || el.classList.contains('nextw')) { if (el && !word) { el.classList.remove('hid', 'first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; } return; }
         if (el.classList.contains('first')) { el.classList.remove('first'); const w = W[+el.dataset.a].find(z => z[3] === +el.dataset.w); el.innerHTML = w[4]; return; }
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
-      $('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); };
-      $('#ech').onchange = e => { P.echo = +e.target.value; save(); };
-      hlBind();
+      $('#rn') && ($('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); });
+      $('#ech') && ($('#ech').onchange = e => { P.echo = +e.target.value; save(); });
+      $('#hlm') && hlBind();
       const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
-      $('#rp').onclick = () => { const l = linking ? C.repeated(s, a, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: P.echo, onEcho: echoBar }) : C.playList(l, null); };
+      $('#rp').onclick = () => { const l = linking || curHow() !== 'echo' ? C.repeated(s, linking ? a : i, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: curHow() === 'echo' ? P.echo : 0, onEcho: echoBar }) : C.playList(l, null); };
       $('#rc').onclick = () => { if (linking) { stopAll(); C.go(`check-${s}-${a}-${i}`); } else reciteChoice(); };
       $('#wq') && ($('#wq').onclick = () => { stopAll(); wseq++; quiz = !quiz; wi = 0; draw(); });
       // word by word: the reciter says each word (cut by real timing), then a pause as long as the word to say it after him
@@ -651,42 +653,17 @@
         C.go('home');
       });
     };
-    // start the chosen way: the reciter reads with a pause to repeat, or says the words one by one; "by myself" plays nothing
-    function startHow() {
-      const h = P.memHow || 'echo';
-      if (h === 'echo') { const b2 = $('#rp'); b2 && b2.click(); }
-      if (h === 'word') { const b2 = $('#wp'); b2 && b2.click(); }
-    }
+    await timedKeys();
+    if (curHow() === 'echo' && P.echo === undefined) { P.echo = 1; save(); } // repeat after the reciter: a pause as long as the ayah
     draw();
-    // a new passage (or the first one in this visit): ask how first
-    if (fresh) { sessionStorage.setItem('rafiq-how', '1'); howSheet(() => { applyHow(); wi = 0; draw(); startHow(); }); }
   }
-  // ---------- how to memorize: the reciter, and repeat after him / word by word / read by myself ----------
+  // ---------- how to memorize: three fixed choices on the memorize screen (word by word / repeat after the reciter / by myself) ----------
   let TIMED = null;
   const timedKeys = () => TIMED ? Promise.resolve(TIMED) : getJSON('data/timing/index.json').then(d => (TIMED = new Set(Object.keys(d)))).catch(() => (TIMED = new Set()));
-  async function howSheet(onGo) {
-    const tk = await timedKeys();
-    const recs = [...C.RECITERS].sort((p, q) => (tk.has(q[3]) ? 1 : 0) - (tk.has(p[3]) ? 1 : 0));
-    const name = r => (P.lang === 'ar' ? r[1] : r[2]) + (tk.has(r[3]) ? ' ✨' : '');
-    const d = document.createElement('dialog'); d.className = 'sheet how';
-    const cur = () => C.RECITERS.find(r => r[0] === P.reciter) || C.RECITERS[0];
-    const ways = [['echo', '🔁', 'mEcho', 'mEchoS'], ['word', '🗣️', 'mWord', 'mWordS'], ['self', '📖', 'mSelf', 'mSelfS']];
-    d.innerHTML = `<div class="sh-head"><b>${x('howT')}</b><button type="button" class="x" aria-label="close">✕</button></div>
-      <label class="tgl"><span>🎧 ${x('howRec')}</span><select id="hwr">${recs.map(r => `<option value="${r[0]}" ${r[0] === cur()[0] ? 'selected' : ''}>${esc(name(r))}</option>`).join('')}</select></label>
-      <p class="note" id="hwn"></p>
-      <div class="qzmode">${ways.map(([k, i, t, sub]) => `<button data-w="${k}" class="${(P.memHow || 'echo') === k ? 'on' : ''}"><span>${i}</span><b>${x(t)}</b><small>${x(sub)}</small></button>`).join('')}</div>
-      <p class="note">${x('tapAny')}</p>
-      <div class="bar" style="justify-content:center"><button class="pri big2" id="hwgo">${x('howGo')}</button></div>`;
-    document.body.append(d);
-    const note = () => { d.querySelector('#hwn').textContent = tk.has(cur()[3]) ? x('howTimed') : x('howNoTimed'); };
-    note();
-    d.querySelector('#hwr').onchange = e => { P.reciter = e.target.value; save(); note(); syncNow(); };
-    d.querySelector('.qzmode').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; P.memHow = b.dataset.w; save(); d.querySelectorAll('.qzmode button').forEach(z => z.classList.toggle('on', z === b)); };
-    const close = go => { d.close(); d.remove(); if (go) { P.memHow ||= 'echo'; save(); onGo(); } };
-    d.querySelector('.x').onclick = () => close(false);
-    d.querySelector('#hwgo').onclick = () => close(true);
-    d.showModal();
-  }
+  const curHow = () => P.memHow || (P.memMode === 'word' ? 'word' : 'echo');
+  // reciters whose words light up (real timing) first, marked ✨
+  const recOpts = () => [...C.RECITERS].sort((p, q) => (TIMED && TIMED.has(q[3]) ? 1 : 0) - (TIMED && TIMED.has(p[3]) ? 1 : 0))
+    .map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${esc(P.lang === 'ar' ? r[1] : r[2])}${TIMED && TIMED.has(r[3]) ? ' ✨' : ''}</option>`).join('');
   // the chosen way sets the screen up: echo on and words lit / word mode / no sound
   function applyHow() {
     const h = P.memHow || 'echo';
