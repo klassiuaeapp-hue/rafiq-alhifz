@@ -39,6 +39,7 @@ window.RAFIQ_I18N = {
     zone: 'Area', offline: 'Anda sedang offline. Hafalan, murajaah, pelajaran, dan rekaman tetap berjalan tanpa internet.',
   },
   ui: {
+    repT: "Ulangi", repOff: "Tanpa pengulangan", repAyah: "Ulangi setiap ayat", repPage: "Ulangi halaman", repRange: "Ulangi ayat dari… sampai…", repN: "Berapa kali?", repWhich: "Ayat", repGo: "Mulai mendengarkan",
     rdSet: "Pengaturan membaca", rdTapRec: "Ketuk untuk mengganti qari", rdRecQ: "Cari qari", rdView: "Tampilan", vPage: "Halaman per halaman", vPageS: "Geser ke samping", vScroll: "Halaman bersusun", vScrollS: "Gulir ke bawah", vAyat: "Ayat besar", vAyatS: "Satu ayat per blok, selebar layar", rdSize: "Ukuran teks", rdPinch: "Cubit halaman dengan dua jari untuk zoom", rdTheme: "Warna halaman", thCream: "Kertas", thWhite: "Putih", thNight: "Malam", rdCont: "Dengarkan terus", rdContS: "Saat halaman selesai, qari lanjut ke halaman berikutnya dan halaman berganti sendiri",
     gateMsg: "Porsi baru terbuka setelah Anda menyetorkan porsi ini dengan benar (90% atau lebih) dan menjawab soal tajwidnya, persis seperti guru",
     gateFail: "Perlu 90% atau lebih agar porsi dihitung. Dengarkan qari dan coba lagi",

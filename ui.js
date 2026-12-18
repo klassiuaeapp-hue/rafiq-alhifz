@@ -19,6 +19,7 @@
 
   const X = {
     ar: {
+      repT: 'التكرار', repOff: 'بدون تكرار', repAyah: 'كرر كل آية', repPage: 'كرر الصفحة', repRange: 'كرر من آية لآية', repN: 'كام مرة؟', repWhich: 'الآيات', repGo: 'ابدأ الاستماع',
       rdSet: 'إعدادات القراءة', rdTapRec: 'اضغط هنا لتغيير القارئ', rdRecQ: 'ابحث عن قارئ', rdView: 'طريقة العرض', vPage: 'صفحة بصفحة', vPageS: 'تقلّب بالسحب للجنب', vScroll: 'صفحات تحت بعض', vScrollS: 'تنزل بالتمرير', vAyat: 'آيات كبيرة', vAyatS: 'آية آية بعرض الشاشة',
       rdSize: 'حجم الخط', rdPinch: 'تقدر تكبّر وتصغّر بإصبعين على الصفحة', rdTheme: 'لون الصفحة', thCream: 'ورقي', thWhite: 'أبيض', thNight: 'ليلي', rdCont: 'استماع متواصل', rdContS: 'لما الصفحة تخلص الشيخ يكمّل الصفحة اللي بعدها، والصفحة تتقلب لوحدها',
       hello: 'السلام عليكم', read: 'اقرأ المصحف', readSub: 'صفحات المصحف ملوّنة بالأحكام', mem: 'احفظ', memSub: 'آية آية أو كلمة كلمة',
@@ -57,6 +58,7 @@
       welcome: 'أهلاً بيك في رفيق الحفظ', welcomeSub: 'تطبيق مجاني لحفظ القرآن: اقرأ، احفظ، وسمّع والتطبيق يصحّحلك. اختار لغتك:', go: 'ابدأ', trNote: 'المعنى بلغتك ترجمة وليس القرآن نفسه.', uiNote: 'الأزرار مترجمة، ودروس التجويد بالعربي والإنجليزي.',
     },
     en: {
+      repT: 'Repeat', repOff: 'No repeat', repAyah: 'Repeat each ayah', repPage: 'Repeat the page', repRange: 'Repeat ayahs from… to…', repN: 'How many times?', repWhich: 'Ayahs', repGo: 'Start listening',
       rdSet: 'Reading settings', rdTapRec: 'Tap to change the reciter', rdRecQ: 'Find a reciter', rdView: 'Layout', vPage: 'Page by page', vPageS: 'Swipe sideways', vScroll: 'Pages in a column', vScrollS: 'Scroll down', vAyat: 'Big ayahs', vAyatS: 'One ayah per block, full width',
       rdSize: 'Text size', rdPinch: 'Pinch the page with two fingers to zoom', rdTheme: 'Page color', thCream: 'Paper', thWhite: 'White', thNight: 'Night', rdCont: 'Keep listening', rdContS: 'When a page ends the reciter goes on to the next one and the page turns by itself',
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
@@ -384,7 +386,7 @@
   // three ways to read: a page at a time turned sideways (like a printed mushaf), pages one under the other,
   // or big ayahs one under the other across the phone's width. Text size by pinching or A−/A+, three page colors,
   // a reciter bar that keeps reading page after page and turns the pages by itself.
-  def('mview', 'page'); def('mz', 1); def('mtheme', 'cream'); def('mcont', true);
+  def('mview', 'page'); def('mz', 1); def('mtheme', 'cream'); def('mcont', true); def('mrep', { m: 'off', n: 3 });
   const AD = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); // the ayah mark always takes Arabic digits
   const clampP = p => Math.max(1, Math.min(604, p | 0 || 1));
   const ZMIN = .7, ZMAX = 2.6, clampZ = z => Math.round(Math.max(ZMIN, Math.min(ZMAX, z)) * 100) / 100;
@@ -399,7 +401,8 @@
     scroll: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="9" rx="1.5"/><rect x="5" y="13" width="14" height="9" rx="1.5"/><path d="M8 6h8M8 17h8"/></svg>',
     ayat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/><circle cx="19" cy="18" r="2"/></svg>',
     prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+    rep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>'
   };
 
   const wordHTML = w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>` : `<span class="ae" data-a="${w[1]}:${w[2]}">۝${AD(w[2])}</span>`;
@@ -420,9 +423,9 @@
   }
   function pageSection(p, d, m) {
     return `<section class="rd-pg ${p <= 2 ? 'opening' : ''}" data-p="${p}">
-      <div class="rd-ph"><span>${esc(sname(m.ps[p] || d.w[0][1]))}</span><span>${x('juz')} ${num(m.pj[p])}</span></div>
+      <div class="rd-ph"><span>${esc(sname(m.ps[p] || d.w[0][1]))}</span><span>${x('juz')} ${m.pj[p]}</span></div>
       <div class="rd-txt">${pageBody(d)}</div>
-      <div class="rd-pn"><span>${AD(p)}</span></div></section>`;
+      <div class="rd-pn"><span>${p}</span></div></section>`;
   }
 
   async function mushafPage(p0) {
@@ -441,7 +444,8 @@
       <div id="tip" class="wtip" hidden></div>
       <div class="rd-bot">
         <div class="rd-player"><button type="button" class="rd-play" id="pp" aria-label="${x('playPage')}">${IC.play}</button>
-          <button type="button" class="rd-rec" id="rdRec"><b id="rdRecN"></b><small id="rdNow">${x('rdTapRec')}</small></button></div>
+          <button type="button" class="rd-rec" id="rdRec"><b id="rdRecN"></b><small id="rdNow">${x('rdTapRec')}</small></button>
+          <button type="button" class="rd-rep" id="rdRep" aria-label="${x('repT')}">${IC.rep}<i id="rdRepN"></i></button></div>
         <div class="rd-nav"><a class="rd-b" href="#search" aria-label="${x('srch')}">${IC.search}</a>
           <div class="rd-sl"><input type="range" id="rdR" min="1" max="604" step="1" dir="rtl" value="${p}" aria-label="${x('page')}"><output id="rdO"></output><span id="rdTipS" class="rd-sltip" hidden></span></div>
           <span class="rd-bm" id="rdBm"></span></div>
@@ -452,10 +456,10 @@
     syncNow();
 
     // ----- which page is showing: title, slider, bookmark, address -----
-    const sliderPos = v => { const o = $('#rdO'), pct = (v - 1) / 603; o.textContent = AD(v); o.style.insetInlineStart = `calc(${pct} * (100% - 84px))`; };
+    const sliderPos = v => { const o = $('#rdO'), pct = (v - 1) / 603; o.textContent = v; o.style.insetInlineStart = `calc(${pct} * (100% - 84px))`; };
     function setPage(q) {
       RD.p = q; S.pg = q; save();
-      $('#rdS').textContent = sname(m.ps[q]); $('#rdJ').textContent = `${x('juz')} ${num(m.pj[q])} · ${x('page')} ${num(q)}`;
+      $('#rdS').textContent = sname(m.ps[q]); $('#rdJ').textContent = `${x('juz')} ${m.pj[q]} · ${x('page')} ${q}`;
       $('#rdR').value = q; sliderPos(q);
       $('#rdBm').innerHTML = window.RafiqKH ? window.RafiqKH.pageBtn(q) : '';
       if (location.hash !== '#page-' + q) history.replaceState(null, '', '#page-' + q);
@@ -516,26 +520,42 @@
       if (!cur) return;
       $('#rdNow').textContent = `${sname(cur[0])} · ${x('ayah')} ${num(cur[1])}`;
       const ws = rdp.querySelectorAll(`[data-k^="${cur[0]}:${cur[1]}:"]`);
+      if (!ws.length && P.mview === 'page') pageOf(cur[0], cur[1]).then(q => { if (RD.playing && q !== RD.p) showSingle(q, q > RD.p ? 1 : -1).then(() => mark(cur)); });
       if (hlMode() === 'ayah') ws.forEach(e => e.classList.add('cur'));
       follow(ws[0]);
     };
     const lightW = (s, a, j) => { rdp.querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = rdp.querySelector(`[data-k="${s}:${a}:${j + 1}"]`); if (e) { e.classList.add('won'); follow(e); } } };
+    // repeat (P.mrep): off, each ayah n times, the page n times, or ayahs a–b of a surah n times; n = 0 is without end
+    const repLabel = () => { const r = P.mrep; $('#rdRepN').textContent = r.m === 'off' ? '' : r.n ? '×' + r.n : '∞'; $('#rdRep').classList.toggle('on', r.m !== 'off'); };
+    repLabel();
     async function playFrom(q, from) {
       const g = ++RD.gen; RD.playing = true; setIcon();
-      while (RD.playing && g === RD.gen) {
+      const rp = P.mrep, N = rp.m === 'off' ? 1 : rp.n || Infinity;
+      const live = () => RD.playing && g === RD.gen;
+      const play = list => SY ? SY.play(list, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : new Promise(r => C.playList(list, c => { mark(c); if (!c) r(false); }));
+      if (rp.m === 'range') {
+        const list = C.repeated(rp.s, rp.a, rp.b, 1);
+        for (let k = 0; k < N && live(); k++) if (!(await play(list))) break;
+      } else while (live()) {
         const d = await page(q);
         if (g !== RD.gen) return;
         if (P.mview === 'page' && RD.p !== q) await showSingle(q, q > RD.p ? 1 : -1); else await ensure(q);
         let list = d.w.filter(w => !w[3]).map(w => [w[1], w[2]]);
         if (from) { const i = list.findIndex(z => z[0] === from[0] && z[1] === from[1]); if (i > 0) list = list.slice(i); from = null; }
-        const done = SY ? await SY.play(list, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : await new Promise(r => C.playList(list, c => { mark(c); if (!c) r(false); }));
-        if (!done || g !== RD.gen || !P.mcont || q >= 604) break;
+        let done = true;
+        if (rp.m === 'ayah') {
+          for (const z of list) { for (let k = 0; k < N && live(); k++) if (!(done = await play([z]))) break; if (!done || !live()) break; }
+        } else if (rp.m === 'page') {
+          for (let k = 0; k < N && live(); k++) { if (!(done = await play(list))) break; list = d.w.filter(w => !w[3]).map(w => [w[1], w[2]]); }
+        } else done = await play(list);
+        if (!done || g !== RD.gen || !P.mcont || q >= 604 || N === Infinity) break;
         q++;
       }
       if (g === RD.gen) { RD.playing = false; setIcon(); $('#rdNow').textContent = x('rdTapRec'); }
     }
     function stopPlay() { RD.gen++; RD.playing = false; C.stopAudio(); setIcon(); mark(null); lightW(0, 0, -1); $('#rdNow').textContent = x('rdTapRec'); }
     $('#pp').onclick = () => { if (RD.playing) { stopPlay(); return; } playFrom(RD.p); };
+    $('#rdRep').onclick = () => repeatSheet(RD.cur || (() => { const w = rdp.querySelector(`[data-p="${RD.p}"] .mw`); return w ? w.dataset.k.split(':').map(Number) : [m.ps[RD.p], 1]; })(), go => { repLabel(); if (go || RD.playing) { const c = RD.cur; if (RD.playing) stopPlay(); playFrom(RD.p, go ? null : c); } });
     $('#rdRec').onclick = () => reciterSheet(() => { $('#rdRecN').textContent = recName(); syncNow(); if (RD.playing) { const c = RD.cur; stopPlay(); playFrom(RD.p, c); } });
     $('#rdSet').onclick = () => readerSettings(changed => {
       rd.style.setProperty('--z', P.mz); document.body.dataset.rt = P.mtheme; rdp.classList.toggle('nocolor', !P.colors);
@@ -544,7 +564,7 @@
 
     // ----- slider -----
     const rr = $('#rdR'), tipS = $('#rdTipS');
-    rr.oninput = () => { const v = +rr.value; sliderPos(v); tipS.hidden = false; tipS.textContent = `${sname(m.ps[v])} · ${x('juz')} ${num(m.pj[v])}`; };
+    rr.oninput = () => { const v = +rr.value; sliderPos(v); tipS.hidden = false; tipS.textContent = `${sname(m.ps[v])} · ${x('juz')} ${m.pj[v]}`; };
     rr.onchange = () => { tipS.hidden = true; goPage(+rr.value); };
     $('#rdNx').onclick = () => goPage(RD.p + 1, 1); $('#rdPv').onclick = () => goPage(RD.p - 1, -1);
 
@@ -626,6 +646,33 @@
     d.querySelector('#rl').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; P.reciter = b.dataset.r; save(); close(); done(); };
     timedKeys().then(draw); draw(); d.showModal();
     const on = d.querySelector('.on'); on && on.scrollIntoView({ block: 'center' });
+  }
+
+  // ----- repeat: each ayah, the page, or a range of ayahs, a number of times or without end -----
+  function repeatSheet(cur, done) {
+    const d = document.createElement('dialog'); d.className = 'sheet rd-sheet';
+    const r = { ...P.mrep }; if (!r.s) { r.s = cur[0]; r.a = cur[1]; r.b = Math.min(Q()[cur[0] - 1].v.length, cur[1] + 4); }
+    const M = [['off', 'repOff'], ['ayah', 'repAyah'], ['page', 'repPage'], ['range', 'repRange']];
+    const opts = (n, v) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}" ${i + 1 === v ? 'selected' : ''}>${num(i + 1)}</option>`).join('');
+    const draw = () => {
+      const nv = Q()[r.s - 1].v.length; r.a = Math.min(r.a, nv); r.b = Math.max(r.a, Math.min(r.b, nv));
+      d.innerHTML = `<div class="sh-head"><b>🔁 ${x('repT')}</b><button type="button" class="x" aria-label="close">✕</button></div>
+        <div class="rd-repm">${M.map(z => `<button type="button" data-m="${z[0]}" class="${r.m === z[0] ? 'on' : ''}">${x(z[1])}</button>`).join('')}</div>
+        ${r.m === 'off' ? '' : `<h4>${x('repN')}</h4><div class="rd-repn">${[2, 3, 5, 7, 10, 0].map(n => `<button type="button" data-n="${n}" class="${(r.n || 0) === n ? 'on' : ''}">${n ? '×' + num(n) : '∞'}</button>`).join('')}</div>`}
+        ${r.m === 'range' ? `<h4>${x('repWhich')}</h4><div class="rd-repr"><select id="rs">${Q().map((q, i) => `<option value="${i + 1}" ${i + 1 === r.s ? 'selected' : ''}>${num(i + 1)}. ${esc(sname(i + 1))}</option>`).join('')}</select>
+          <label>${x('from')} <select id="ra">${opts(nv, r.a)}</select></label><label>${x('to')} <select id="rb">${opts(nv, r.b)}</select></label></div>` : ''}
+        <button type="button" class="pri rd-repgo" id="rgo">▶ ${x('repGo')}</button>`;
+      d.querySelector('.x').onclick = () => { save1(); close(); done(false); };
+      d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { r.m = b.dataset.m; draw(); });
+      d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { r.n = +b.dataset.n; draw(); });
+      const rs = d.querySelector('#rs'); if (rs) { rs.onchange = () => { r.s = +rs.value; r.a = 1; r.b = Q()[r.s - 1].v.length; draw(); }; d.querySelector('#ra').onchange = e => { r.a = +e.target.value; if (r.b < r.a) r.b = r.a; draw(); }; d.querySelector('#rb').onchange = e => { r.b = +e.target.value; if (r.a > r.b) r.a = r.b; draw(); }; }
+      d.querySelector('#rgo').onclick = () => { save1(); close(); done(true); };
+    };
+    const save1 = () => { P.mrep = r; save(); };
+    const close = () => { if (d.open) { d.close(); d.remove(); } };
+    d.addEventListener('click', e => { if (e.target === d) { save1(); close(); done(false); } });
+    d.addEventListener('cancel', () => { save1(); done(false); });
+    document.body.append(d); draw(); d.showModal();
   }
 
   // ----- reading settings: layout, text size, page color, tajweed colors, listening -----

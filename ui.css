@@ -501,3 +501,18 @@ body.reading main{max-width:none;padding:0}
   .rd-player{padding:3px;padding-inline-end:12px}.rd-play{width:38px;height:38px}.rd-rec small{display:none}
   .rd .wtip{bottom:64px}
 }
+/* repeat */
+.rd-rep{position:relative;flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;background:none;color:var(--mute)}
+.rd-rep svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rd-rep.on{color:var(--deep2);background:color-mix(in srgb,var(--deep2) 12%,transparent)}
+.rd-rep i{position:absolute;bottom:0;inset-inline-end:-2px;font:800 11px/1 Cairo,sans-serif;font-style:normal;background:var(--deep2);color:var(--bg);border-radius:8px;padding:2px 4px}
+.rd-rep i:empty{display:none}
+.rd-player{padding-inline-end:8px}
+.rd.rd-min.playing .rd-rep{display:none}
+.rd-repm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.rd-repm button,.rd-repn button{border-radius:14px;min-height:50px;background:var(--card);color:var(--ink);border:2px solid transparent;font-weight:700}
+.rd-repm button.on,.rd-repn button.on{border-color:var(--deep2);background:color-mix(in srgb,var(--deep2) 10%,var(--card))}
+.rd-repn{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rd-repr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rd-repr select{min-height:44px;font-size:16px}
+.rd-repr #rs{flex:1 1 100%}
+.rd-repgo{width:100%;margin-top:16px;min-height:52px;font-size:17px}

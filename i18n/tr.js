@@ -39,6 +39,7 @@ window.RAFIQ_I18N = {
     zone: 'Bölge', offline: 'Çevrimdışısınız. Ezber, tekrar, dersler ve kayıt internetsiz çalışır.',
   },
   ui: {
+    repT: "Tekrar", repOff: "Tekrar yok", repAyah: "Her ayeti tekrarla", repPage: "Sayfayı tekrarla", repRange: "Ayetleri tekrarla (…den …e)", repN: "Kaç kez?", repWhich: "Ayetler", repGo: "Dinlemeye başla",
     rdSet: "Okuma ayarları", rdTapRec: "Kâriyi değiştirmek için dokunun", rdRecQ: "Kâri ara", rdView: "Görünüm", vPage: "Sayfa sayfa", vPageS: "Yana kaydırın", vScroll: "Alt alta sayfalar", vScrollS: "Aşağı kaydırın", vAyat: "Büyük ayetler", vAyatS: "Her blokta bir ayet, tam genişlik", rdSize: "Yazı boyutu", rdPinch: "Yakınlaştırmak için sayfayı iki parmakla sıkıştırın", rdTheme: "Sayfa rengi", thCream: "Kâğıt", thWhite: "Beyaz", thNight: "Gece", rdCont: "Kesintisiz dinle", rdContS: "Sayfa bitince kâri sonraki sayfaya geçer ve sayfa kendiliğinden çevrilir",
     gateMsg: "Yeni bölüm, bu bölümü doğru okuyup (%90 veya üstü) tecvit sorularını cevaplayınca açılır, tıpkı bir hoca gibi",
     gateFail: "Bölümün sayılması için %90 veya üstü gerekir. Kariyi dinleyip tekrar deneyin",
