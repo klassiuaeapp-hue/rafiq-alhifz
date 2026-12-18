@@ -362,3 +362,8 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .qza .qzt{flex:1;font-family:"Amiri Quran",serif;font-size:clamp(19px,5vw,24px);line-height:1.9;direction:rtl;background:none;border:0;text-align:center;padding:4px 8px}
 .qzrec{margin-top:10px}
 .qzwb{display:flex;gap:6px;flex:none}
+/* how to memorize (ui.js howSheet) */
+.howchip{display:block;width:100%;text-align:start;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;margin:4px 0 8px;font-size:14px;min-height:0}
+.howchip u{color:var(--deep2);margin-inline-start:6px}
+.sheet.how .qzmode{margin:10px 0}
+.sheet.how select{max-width:60%}
