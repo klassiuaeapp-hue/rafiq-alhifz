@@ -632,6 +632,7 @@ window.RafiqASR = (() => {
     w = new Worker('asr-worker.js', { type: 'module' });
     w.onmessage = e => {
       const m = e.data;
+      if (m.type === 'warm') { if (!m.error) keep(); return; }
       if (m.type === 'progress' || m.type === 'ready') { if (m.type === 'ready') keep(); onprog && onprog(m); return; }
       const x = waits[m.id]; if (!x) return; delete waits[m.id];
       m.type === 'result' ? x[0](m) : x[1](new Error(m.message));
@@ -651,7 +652,13 @@ window.RafiqASR = (() => {
       worker.postMessage({ id, audio: pcm, model: CFG.MODEL_ID, dtype: CFG.MODEL_DTYPE, revision: CFG.MODEL_REVISION, live: !!o.live }, [pcm.buffer]);
     }).finally(() => { if (CFG.LOW_END && !busy()) idle = setTimeout(release, IDLE_MS); });
   }
-  return { run, release };
+  // Load the model (and run it once) while the student is still reciting, so the check starts at once when they stop.
+  // Called when a recording starts, never just on opening a page: the first time it downloads ~99 MB.
+  function warm() {
+    clearTimeout(idle);
+    get().postMessage({ warm: true, model: CFG.MODEL_ID, dtype: CFG.MODEL_DTYPE, revision: CFG.MODEL_REVISION });
+  }
+  return { run, release, warm };
 })();
 async function toPCM(blob) {
   const Ctx = window.AudioContext || window.webkitAudioContext;

@@ -298,6 +298,8 @@
         await check(blob, seconds, true, pcm0);
       };
       mr.start(1000);
+      // the check follows every recording: get the speech engine ready while the student recites
+      if (window.RafiqASR.warm) window.RafiqASR.warm();
       LW.forEach(w => { w.st = ''; w.said = ''; w.miss = 0; w.gap = 0; });
       if (liveWanted()) { live = { chunks, mime: want }; liveCapture(live); clearInterval(liveTimer); liveTimer = setInterval(liveTick, 300); } else live = null;
       if (proctor && finalRec) proctor.startRecording();
