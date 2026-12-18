@@ -316,3 +316,16 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .qzscore b{display:block;font-size:44px;color:var(--deep2)}
 .qzw{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 12px}
 .qzt{font-family:"Amiri Quran",serif;font-size:20px;line-height:1.9;direction:rtl}
+/* similar ayahs (mutashabih.js) */
+.mtc{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}
+.mtt{font-family:"Amiri Quran",serif;font-size:clamp(19px,5vw,25px);line-height:2;direction:rtl}
+.mtd{font-weight:400;color:#c0392b;background:color-mix(in srgb,#f0b429 28%,transparent);border-radius:6px;padding:0 2px}
+.mtf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mtf small{color:var(--mute)}.mtf span{display:flex;gap:6px}.mtf button,.mtf .btn{min-height:38px;padding:4px 10px;font-size:14px}
+.mtg{border:1.5px solid var(--line);border-radius:16px;padding:2px 8px;margin:8px 0}
+.mtg summary{list-style:none;cursor:pointer;position:relative}.mtg summary::-webkit-details-marker{display:none}
+.mtg .mtn{position:absolute;top:8px;inset-inline-end:10px;font-size:13px;font-weight:800;color:var(--deep2)}
+.mtg[open]{background:light-dark(#f7faf8,#161c19)}
+.mtch button small{display:block;font-family:Cairo,system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.mtbtn{grid-column:1/-1;background:color-mix(in srgb,#f0b429 22%,var(--card))}
+.sheet hr{border:0;border-top:1.5px solid var(--line);margin:10px 0}
