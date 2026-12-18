@@ -264,3 +264,5 @@ html[lang=en] .steps li::before{content:counter(st)}
 .mmean { margin: 8px 4px 0; font-size: .95rem; line-height: 1.6; color: var(--mute); text-align: center; }
 /* Urdu / Persian interface: lessons that exist only in English still read left to right */
 html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, label, summary) { unicode-bidi: plaintext; }
+/* longer words in other languages: buttons wrap instead of running off the screen */
+.btn, button { max-width: 100%; }

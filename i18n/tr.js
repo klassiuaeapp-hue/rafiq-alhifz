@@ -15,7 +15,7 @@ window.RAFIQ_I18N = {
     allUnits: 'Ezberlediğiniz her şey', dueOn: 'Tekrar {d}', today: 'bugün', inDays: '{n} gün sonra', overdue: 'gecikmiş',
     reciteNow: 'Bölümü ezberden okuyun, sonra açıp kendinizi değerlendirin.', reveal: 'Hepsini aç', hint: 'İpucu',
     g0: 'Unuttum', g1: 'Zor', g2: 'İyi', g3: 'Kolay', remove: 'Kaldır', doneReview: 'Bugünün tekrarı bitti. Allah razı olsun!',
-    back: 'Geri', audioErr: 'Ses çalınamadı. İnternet bağlantınızı kontrol edin.', audioTap: 'Sesi başlatmak için tekrar dinle’ye dokunun.',
+    back: 'Geri', audioErr: 'Ses çalınamadı. İnternet bağlantınızı kontrol edin.', audioTap: 'Sesi başlatmak için «Dinle» düğmesine tekrar dokunun.',
     of: '/', review: 'Tekrar', navLearn: 'Tecvid ve mahreçler', learnTitle: 'Tecvid öğren', tajweed: 'Tecvid kuralları',
     makharij: 'Harflerin mahreçleri', listenExpl: 'Açıklamayı dinle', stopExpl: 'Açıklamayı durdur',
     noVoice: 'Cihazınızda bu dil için ses yok. Yazılı açıklama her zaman mevcut.',
