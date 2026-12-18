@@ -280,6 +280,7 @@
     return true;
   };
   window.RafiqQuiz = {
+    pool, loadUth, txt, uniquePrefix, shuffle,
     card: () => `<a class="u-cont" href="#quiz">📝 ${x('title')}<b>${x('start')}</b></a>`,
     mini: () => `<a class="u-mini" href="#quiz">📝 ${x('title')}</a>`
   };

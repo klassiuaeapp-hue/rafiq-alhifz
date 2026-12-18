@@ -36,6 +36,7 @@
       ayahOf: '{i} من {n}', range: 'الآيات {a}–{b}', recRange: 'سمّع الآيات {a}–{b}', nextA: 'التالية', recWhat: 'تسمّع إيه؟', recOne: 'الآية دي بس ({a})', recLink: 'من أول الورد لحد هنا ({a}–{b})', recAll: 'الورد كله ({a}–{b})',
       wird: 'ورد الحفظ التدريجي', wirdSub: 'كل يوم آيات قليلة: تحفظها آية آية، تربطها، وبعدين تسمّعها', wirdStart: 'ابدأ ورد يومي', wirdToday: 'ورد النهارده', wirdGo: 'ابدأ ورد النهارده', wirdCont: 'كمّل ورد النهارده',
       wirdDone: 'خلصت ورد النهارده ✓ الورد الجاي بكره', wirdEdit: 'غيّر الورد', wirdPer: 'كام آية كل يوم؟', wirdFrom: 'ابدأ من آية', wirdNext: 'بعده: {s} {a}', wirdLast: 'ختمت السور المختارة 🎉',
+      gateMsg: 'الورد الجديد بيفتح لما تسمّع الورد ده صح (٩٠٪ أو أكتر) وتجاوب أسئلة أحكامه، زي الشيخ بالظبط', gateFail: 'لازم ٩٠٪ أو أكتر عشان الورد يتحسب. اسمع الشيخ وجرّب تاني', gateSet: 'شيخ حازم', gateSetSub: 'مفيش ورد جديد غير بعد تسميع صح وأسئلة أحكام الورد', stTj: 'أسئلة أحكام الورد', tjNext: 'أحسنت! فاضل أسئلة أحكام الورد',
       st1: 'احفظ آية آية', st2: 'اربط الآيات', st3: 'سمّع الورد كله', st4: 'راجع القديم', linkNow: 'دلوقتي اربط الآيات مع بعض، وبعدين سمّع الورد كله',
       ckPrev: 'السابقة', ckNext: 'التالية', ckBack: 'رجوع للحفظ', ckRange: 'بتسمّع', star: 'أخدت نجمة ⭐', badge: 'مبروك! حفظت سورة {s} كاملة 🏅', finish: 'خلصت! ضفتها للمراجعة',
       checkTitle: 'صحّح تلاوتك', checkPick: 'اختار اللي هتسمّعه', checkGo: 'ابدأ التسميع',
@@ -71,6 +72,7 @@
       ayahOf: '{i} of {n}', range: 'Ayahs {a}–{b}', recRange: 'Recite ayahs {a}–{b}', nextA: 'Next', recWhat: 'What will you recite?', recOne: 'This ayah only ({a})', recLink: 'From the start to here ({a}–{b})', recAll: 'The whole portion ({a}–{b})',
       wird: 'Step-by-step daily portion', wirdSub: 'A few ayahs a day: memorize each, link them, then recite them all', wirdStart: 'Start a daily portion', wirdToday: "Today's portion", wirdGo: "Start today's portion", wirdCont: "Continue today's portion",
       wirdDone: "Today's portion is done ✓ The next one comes tomorrow", wirdEdit: 'Change', wirdPer: 'Ayahs per day?', wirdFrom: 'Start from ayah', wirdNext: 'Next: {s} {a}', wirdLast: 'You finished the chosen surahs 🎉',
+      gateMsg: 'The new portion opens once you recite this one right (90% or more) and answer its tajweed questions, just like a teacher', gateFail: 'You need 90% or more for the portion to count. Listen to the reciter and try again', gateSet: 'Strict teacher', gateSetSub: 'No new portion before a right recitation and the tajweed questions of the portion', stTj: 'Tajweed questions on the portion', tjNext: 'Well done! The tajweed questions of the portion are left',
       st1: 'Memorize ayah by ayah', st2: 'Link the ayahs', st3: 'Recite the whole portion', st4: 'Review older ones', linkNow: 'Now link the ayahs together, then recite the whole portion',
       ckPrev: 'Previous', ckNext: 'Next', ckBack: 'Back to memorizing', ckRange: 'Reciting', star: 'You earned a star ⭐', badge: 'Congratulations! You memorized Surah {s} 🏅', finish: 'Done! Added to your review',
       checkTitle: 'Check my recitation', checkPick: 'Choose what to recite', checkGo: 'Start reciting',
@@ -168,6 +170,7 @@
   function giveStar(s, a) {
     if (S.stars[`${s}:${a}`]) return false;
     S.stars[`${s}:${a}`] = today(); C.logToday(1);
+    if (window.RafiqMJ && window.RafiqMJ.learned) window.RafiqMJ.learned(s, a); // a fully memorized page joins the revision
     if (surahStars(s) === Q()[s - 1].v.length && !S.badges[s]) { S.badges[s] = today(); save(); celebrate(x('badge', { s: sname(s) }), '🏅'); return true; }
     save(); return true;
   }
@@ -216,10 +219,14 @@
   // ---------- step-by-step daily portion (wird) ----------
   // S.wird = { s, at, n, dir, cur: { s, a, b, day, done, linked, checked } }: a few ayahs every day, in order,
   // through the surah and on to the next one (backwards through Juz Amma for children, forwards otherwise).
+  // inside Klassi the teacher sets the work, so Rafiq only corrects; on its own Rafiq is a strict teacher unless the student turns it off
+  const strict = () => !C.KM && P.gate !== false;
+  const passed = c => !strict() || (c.checked && c.tj);
   const nextSurah = (s, dir) => { const t = s + dir; return t >= 1 && t <= 114 ? t : 0; };
   function wirdToday() {
     const w = S.wird; if (!w || !w.s) return null;
-    if (w.cur && !(w.cur.done && w.cur.day !== today())) return w.cur;
+    // strict teacher (outside Klassi): the next portion comes only after this one was recited right and its tajweed questions answered
+    if (w.cur && !(w.cur.done && passed(w.cur) && w.cur.day !== today())) return w.cur;
     let s = w.s, at = w.at;
     if (at > Q()[s - 1].v.length) { s = nextSurah(s, w.dir || 1); at = 1; if (!s) return null; w.s = s; w.at = 1; }
     w.cur = { s, a: at, b: Math.min(Q()[s - 1].v.length, at + w.n - 1), day: today(), done: false };
@@ -235,13 +242,14 @@
   function wirdCard() {
     const c = wirdToday();
     if (!c) return `<section class="wird"><div class="wh"><b>📅 ${x('wird')}</b></div><p class="note">${S.wird ? x('wirdLast') : x('wirdSub')}</p><button class="pri" id="wset">${x('wirdStart')}</button></section>`;
-    const st = [true, c.linked, c.checked], doneAll = c.done && c.linked && c.checked;
+    const st = [true, c.linked, c.checked, c.tj], doneAll = c.done && c.linked && c.checked && passed(c);
     const nx = c.b < Q()[c.s - 1].v.length ? [c.s, c.b + 1] : nextSurah(c.s, S.wird.dir || 1) ? [nextSurah(c.s, S.wird.dir || 1), 1] : null;
     return `<section class="wird ${c.done ? 'ok' : ''}"><div class="wh"><b>📅 ${x('wirdToday')}</b><button class="lnk" id="wset">${x('wirdEdit')}</button></div>
       <div class="wname"><b>${esc(sname(c.s))}</b> <span>${x('range', { a: num(c.a), b: num(c.b) })}</span></div>
-      <ol class="steps">${[x('st1'), x('st2'), x('st3')].map((t, k) => `<li class="${(k ? st[k] : c.done) ? 'ok' : ''}">${t}</li>`).join('')}</ol>
+      <ol class="steps">${[x('st1'), x('st2'), x('st3'), ...(strict() ? [x('stTj')] : [])].map((t, k) => `<li class="${(k ? st[k] : c.done) ? 'ok' : ''}">${t}</li>`).join('')}</ol>
+      ${strict() && c.day !== today() && !doneAll ? `<p class="note gate">🔒 ${x('gateMsg')}</p>` : ''}
       ${c.done ? `<p class="note">${x('wirdDone')}${nx ? ' · ' + x('wirdNext', { s: esc(sname(nx[0])), a: num(nx[1]) }) : ''}</p>` : ''}
-      ${doneAll ? '' : c.done && !c.checked ? `<a class="btn pri big2 wgo" href="#check-${c.s}-${c.a}-${c.b}">🎙️ ${x('st3')}</a>` : `<a class="btn ${c.done ? '' : 'pri'} big2 wgo" href="#mem-${c.s}-${c.a}-${c.b}">${c.done ? x('wirdCont') : x('wirdGo')}</a>`}</section>`;
+      ${doneAll ? '' : c.done && c.checked && strict() && !c.tj ? `<a class="btn pri big2 wgo" href="#tjq-${c.s}-${c.a}-${c.b}">🧩 ${x('stTj')}</a>` : c.done && !c.checked ? `<a class="btn pri big2 wgo" href="#check-${c.s}-${c.a}-${c.b}">🎙️ ${x('st3')}</a>` : `<a class="btn ${c.done ? '' : 'pri'} big2 wgo" href="#mem-${c.s}-${c.a}-${c.b}">${c.done ? x('wirdCont') : x('wirdGo')}</a>`}</section>`;
   }
   function wirdBind(root) { const b = root.querySelector('#wset'); if (b) b.onclick = wirdSetup; }
   function wirdSetup() {
@@ -292,8 +300,7 @@
         <div class="u-stats"><span>⭐ <b>${num(starsCount())}</b> ${x('stars')}</span><span>🔥 <b>${num(C.streak())}</b> ${x('streak')}</span><span>🏅 <b>${num(Object.keys(S.badges).length)}</b></span></div>
         <div class="u-goal"><span>${x('goal')}: ${dToday >= g ? x('goalDone') : x('goalTxt', { d: num(dToday), g: num(g) })}</span><div class="prog"><i style="width:${Math.min(100, 100 * dToday / g)}%"></i></div></div>
       </section>
-      ${wirdCard()}
-      ${window.RafiqMJ ? window.RafiqMJ.card() : ''}
+      ${window.RafiqDay ? window.RafiqDay.card() : wirdCard() + (window.RafiqMJ ? window.RafiqMJ.card() : '')}
       ${window.RafiqKH ? window.RafiqKH.card() || window.RafiqKH.setup() : ''}
       <div class="u-acts">
       <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
@@ -704,7 +711,8 @@
       onResult: res => {
         S.checks.unshift({ s, a, b, score: res.score, out_of: res.out_of, pct: res.hifz_pct, at: today() }); S.checks = S.checks.slice(0, 40);
         res.errors.forEach(e => { if (e.ayah && e.word && e.kind !== 'word_added') { const k = `${s}:${e.ayah}:${e.word}`; const o = S.slips[k] || { n: 0, text: e.text }; o.n++; S.slips[k] = o; } });
-        if (isWird(s, a, b)) wirdMark('checked');
+        // the daily portion counts as recited only with 90% of the words right
+        if (isWird(s, a, b)) { if (!strict()) wirdMark('checked'); else if (res.hifz_pct >= 90) { wirdMark('checked'); if (!S.wird.cur.tj) setTimeout(() => flash(x('tjNext')), 400); } else setTimeout(() => flash(x('gateFail')), 400); }
         if (res.hifz_pct === 100 && res.confidence >= 0.6) { let got = 0; for (let y = a; y <= b; y++) got += giveStar(s, y) ? 1 : 0; if (got) flash(x('star')); }
         save();
         setTimeout(() => { const sc = document.querySelector('.rc-score'); sc && sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
@@ -756,6 +764,7 @@
         <label class="tgl"><span>🌐 ${x('lang')}</span><select id="slang">${(C.LG ? C.LG.list : [['ar', 'العربية'], ['en', 'English']]).map(l => `<option value="${l[0]}" ${l[0] === (P.ui || P.lang) ? 'selected' : ''}>${l[1]}</option>`).join('')}</select></label>
         <label class="tgl"><span>${x('reciter')}</span><select id="srec">${C.RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
         ${tg('kid', '🧒 ' + x('kid'), x('kidSub'))}
+        ${C.KM ? '' : `<label class="tgl"><span>🔒 ${x('gateSet')}<small>${x('gateSetSub')}</small></span><input type="checkbox" id="sgate" ${P.gate !== false ? 'checked' : ''}></label>`}
         ${tg('colors', '🎨 ' + x('colors'))}
         ${tg('tafsir', '📘 ' + x('showTafsir'))}${tg('meanings', '📙 ' + x('showMeanings'))}
       </div>
@@ -773,6 +782,7 @@
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
     $('#slang').onchange = e => { P.ui = e.target.value; P.lang = P.ui === 'ar' ? 'ar' : 'en'; P.en = P.ui !== 'ar'; save(); location.replace(location.pathname + '#settings'); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
+    $('#sgate') && ($('#sgate').onchange = e => { P.gate = e.target.checked; save(); });
     $('#sgoal').onchange = e => { P.goal = +e.target.value; save(); };
     $('#stime').onchange = e => { P.remindAt = e.target.value || '17:00'; save(); scheduleNotify(); };
     $('#ics').onclick = downloadICS;
@@ -825,7 +835,7 @@
     return false;
   }
   const origRoute = route;
-  window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord };
+  window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord, wirdCard, wirdBind, wirdToday, wirdMark, isWird, strict, flash, celebrate };
 
   // tabs text + kid mode + reminders
   document.querySelectorAll('nav.tabs a span').forEach((sp, i) => { sp.textContent = xs('tabs')[i]; });

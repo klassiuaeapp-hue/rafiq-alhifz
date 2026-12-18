@@ -376,3 +376,14 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .howopts .tgl select{max-width:62%}
 .howopts .note{margin:2px 0}
 .howrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.howrow select{flex:1;min-width:0}
+/* the daily teacher plan (sheikh.js) */
+.daysteps{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.4rem}
+.daysteps li{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:12px;background:var(--bg2,#f5f3ee)}
+.daysteps li>div{flex:1;display:flex;flex-direction:column;min-width:0}
+.daysteps li small{color:#777;font-size:.85em}
+.daysteps .dn{width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #c9a227;font-weight:700;flex:none}
+.daysteps li.ok{opacity:.75}.daysteps li.ok .dn{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.dayc .u-mini{margin-top:.3rem;display:inline-block}
+.mjchips span.rc{outline:2px solid #3b82f6}.mjrc{color:#3b82f6}
+.tjay{font-family:'Amiri Quran','Amiri',serif;font-size:1.5rem;line-height:2.4}
+.tjw{display:inline-block;white-space:nowrap;background:#fff6d6;border-radius:8px;padding:0 .2rem}.tjhl{color:#c0392b;background:#ffd9d2;border-radius:4px}

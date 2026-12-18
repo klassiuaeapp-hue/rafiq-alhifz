@@ -22,7 +22,7 @@
       listen: 'اسمع الصفحة', stop: 'إيقاف', recite: 'سمّع وصحّح', open: 'افتحها في المصحف', how: 'سمّعت الصفحة دي إزاي؟',
       g2: 'متقنة', g1: 'أخطاء بسيطة', g0: 'محتاجة تثبيت', again: 'هترجعلك {w}', tomorrow: 'بكرة', in3: 'بعد ٣ أيام', inRound: 'في الدورة الجاية',
       weakTag: 'تثبيت', mapSub: 'كل مربع صفحة من المصحف. دوس على أي صفحة تفتحها.', lNot: 'مش محفوظة', lNew: 'محفوظة، لسه متراجعتش', mem: 'صفحة محفوظة',
-      units: 'المقاطع اللي حفظتها في رفيق', unitsN: '{n} مقطع جاي ميعاده', back: 'رجوع لمراجعة المحفوظ', recWhich: 'تسمّع أنهي جزء من الصفحة؟', noData: 'الصفحات مش متاحة دلوقتي. جرّب تاني لما يكون فيه إنترنت.'
+      units: 'المقاطع اللي حفظتها في رفيق', unitsN: '{n} مقطع جاي ميعاده', back: 'رجوع لمراجعة المحفوظ', recWhich: 'تسمّع أنهي جزء من الصفحة؟', noData: 'الصفحات مش متاحة دلوقتي. جرّب تاني لما يكون فيه إنترنت.', recentTag: 'حفظ قريب'
     },
     en: {
       title: 'Revise what you know', sub: 'Tell Rafiq what you have memorized. It splits it into a daily revision portion, and pages where you slip come back more often.',
@@ -34,7 +34,7 @@
       listen: 'Listen to the page', stop: 'Stop', recite: 'Recite and check', open: 'Open in the Mushaf', how: 'How did you recite this page?',
       g2: 'Perfect', g1: 'A few slips', g0: 'Needs work', again: 'Comes back {w}', tomorrow: 'tomorrow', in3: 'in 3 days', inRound: 'next round',
       weakTag: 'weak', mapSub: 'Each square is a Mushaf page. Tap a page to open it.', lNot: 'Not memorized', lNew: 'Memorized, not revised yet', mem: 'pages memorized',
-      units: 'Passages you memorized in Rafiq', unitsN: '{n} due', back: 'Back to revision', recWhich: 'Which part of the page will you recite?', noData: 'Pages are not available right now. Try again when you are online.'
+      units: 'Passages you memorized in Rafiq', unitsN: '{n} due', back: 'Back to revision', recWhich: 'Which part of the page will you recite?', noData: 'Pages are not available right now. Try again when you are online.', recentTag: 'recent'
     }
   };
   const PK = (C.PACK && C.PACK.mj) || {};
@@ -71,13 +71,33 @@
     const M = mj(); if (!M || !M.pages.length) return null;
     if (M.day && M.day.d === today()) return M.day;
     const per = Math.min(M.per, M.pages.length), r = M.r || {};
-    // weak pages first (red after one day, yellow after three), at most a third of the portion
-    const weak = M.pages.filter(p => r[p] && ((r[p].g === 0 && since(r[p].d) >= 1) || (r[p].g === 1 && since(r[p].d) >= 3)))
+    // like a teacher: what was memorized in the last 30 days comes back every day (recent review, up to half the portion)
+    const recent = recentPages().slice(0, Math.max(1, Math.ceil(per / 2)));
+    // then weak pages (red after one day, yellow after three), at most a third of the portion
+    const weak = M.pages.filter(p => !recent.includes(p) && r[p] && ((r[p].g === 0 && since(r[p].d) >= 1) || (r[p].g === 1 && since(r[p].d) >= 3)))
       .sort((a, b) => r[a].g - r[b].g || r[a].d.localeCompare(r[b].d)).slice(0, Math.ceil(per / 3));
-    const list = [...weak]; let k = (M.at || 0) % M.pages.length, guard = 0;
-    while (list.length < per && guard++ < M.pages.length) { const p = M.pages[k]; if (!list.includes(p)) list.push(p); k = (k + 1) % M.pages.length; }
-    M.day = { d: today(), list, weak, done: {} }; save();
+    const list = [...recent, ...weak]; let k = (M.at || 0) % M.pages.length, guard = 0;
+    while (list.length < per + recent.length && guard++ < M.pages.length) { const p = M.pages[k]; if (!list.includes(p)) list.push(p); k = (k + 1) % M.pages.length; }
+    M.day = { d: today(), list, weak: [...recent, ...weak], recent, done: {} }; save();
     return M.day;
+  }
+  // pages memorized in Rafiq within the last 30 days, newest first
+  const recentPages = () => { const A = (mj() && mj().added) || {}; return Object.keys(A).map(Number).filter(p => since(A[p]) <= 30).sort((a, b) => A[b].localeCompare(A[a]) || b - a); };
+  // a star on an ayah: when every ayah of its page has a star, the page joins the revision by itself (recent review)
+  async function learned(s, a) {
+    let m; try { m = await meta(); } catch (e) { return; }
+    let lo = 1, hi = 604; const key = s * 1000 + a;
+    while (lo < hi) { const md = (lo + hi + 1) >> 1; if (m.pf[md] <= key) lo = md; else hi = md - 1; }
+    const p = lo;
+    const all = pageParts(m, p).every(([t, x0, x1]) => { for (let y = x0; y <= x1; y++) if (!S.stars[`${t}:${y}`]) return false; return true; });
+    if (!all) return;
+    S.mj ||= { pages: [], per: 5, at: 0, round: 1, r: {}, day: null };
+    const M = S.mj; M.added ||= {};
+    if (!M.pages.includes(p)) { M.pages.push(p); M.pages.sort((u, v) => u - v); }
+    if (!M.added[p]) M.added[p] = today();
+    // today's portion is rebuilt so the new page shows up at once
+    if (M.day && M.day.d === today() && !M.day.list.includes(p) && !Object.keys(M.day.done).length) M.day = null;
+    save();
   }
   function rate(p, g) {
     const M = mj(), D = portion(); M.r ||= {};
@@ -96,7 +116,7 @@
     if (!M || !M.pages || !M.pages.length) return `<a class="u-cont" href="#mj-setup">🔁 ${x('title')}<b>${x('setup')}</b></a>`;
     const D = portion(), d = D.list.filter(p => p in D.done).length, n = D.list.length, all = d >= n;
     return `<section class="wird mjc ${all ? 'ok' : ''}"><div class="wh"><b>🔁 ${x('today')}</b><a class="lnk" href="#mj">${x('map')}</a></div>
-      <div class="mjchips">${D.list.map(p => `<span class="${p in D.done ? 'd' + D.done[p] : ''} ${D.weak.includes(p) ? 'wk' : ''}">${num(p)}</span>`).join('')}</div>
+      <div class="mjchips">${D.list.map(p => `<span class="${p in D.done ? 'd' + D.done[p] : ''} ${(D.recent || []).includes(p) ? 'rc' : D.weak.includes(p) ? 'wk' : ''}">${num(p)}</span>`).join('')}</div>
       <div class="prog"><i style="width:${100 * d / Math.max(1, n)}%"></i></div>
       <p class="note">${all ? x('doneDay') : x('todayN', { d: num(d), n: num(n) })}</p>
       ${all ? '' : `<a class="btn pri big2 wgo" href="#mj-go">${d ? x('cont') : x('go')}</a>`}</section>`;
@@ -160,7 +180,7 @@
       $('#msave').onclick = () => {
         if (!sel.size) return C.toast(x('none'));
         const pages = [...sel].sort((a, b) => a - b), old = mj();
-        S.mj = { pages, per, at: old && old.pages.length ? Math.max(0, pages.findIndex(p => p >= old.pages[(old.at || 0) % old.pages.length])) : 0, round: old ? old.round || 1 : 1, r: old ? old.r || {} : {}, day: null };
+        S.mj = { pages, per, at: old && old.pages.length ? Math.max(0, pages.findIndex(p => p >= old.pages[(old.at || 0) % old.pages.length])) : 0, round: old ? old.round || 1 : 1, r: old ? old.r || {} : {}, added: old ? old.added || {} : {}, day: null };
         save(); C.go('mj');
       };
     };
@@ -191,7 +211,7 @@
       last = [s, a]; });
       return h + (last ? `<span class="mark">﴿${num(last[1])}﴾</span>` : ''); };
     const done = D.list.filter(z => z in D.done).length;
-    view.innerHTML = `<div class="mtop"><b>🔁 ${x('page', { p: num(p) })} · ${x('juz', { j: num(m.pj[p]) })}</b><span>${num(i + 1)} / ${num(D.list.length)}${D.weak.includes(p) ? ` <b class="mjweak">${x('weakTag')}</b>` : ''}</span></div>
+    view.innerHTML = `<div class="mtop"><b>🔁 ${x('page', { p: num(p) })} · ${x('juz', { j: num(m.pj[p]) })}</b><span>${num(i + 1)} / ${num(D.list.length)}${(D.recent || []).includes(p) ? ` <b class="mjrc">${x('recentTag')}</b>` : D.weak.includes(p) ? ` <b class="mjweak">${x('weakTag')}</b>` : ''}</span></div>
       <div class="mjchips nav">${D.list.map((z, k) => `<button data-i="${k}" class="${k === i ? 'on' : ''} ${z in D.done ? 'd' + D.done[z] : ''}">${num(z)}</button>`).join('')}</div>
       <div class="prog"><i style="width:${100 * done / D.list.length}%"></i></div>
       <div class="lvl"><span class="note">${x('hide')}:</span>${[[2, 'hAll'], [1, 'hFirst'], [0, 'hNone']].map(([v, k]) => `<button data-h="${v}" class="${P.mjHide === v ? 'on' : ''}">${x(k)}</button>`).join('')}</div>
@@ -243,5 +263,5 @@
     } else if (v !== 'check') S.mjBack = null;
     return r;
   };
-  window.RafiqMJ = { card, meta, pageParts, juzPages, surahPages };
+  window.RafiqMJ = { card, meta, pageParts, juzPages, surahPages, learned, portion, x };
 })();
