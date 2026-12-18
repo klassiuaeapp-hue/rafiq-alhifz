@@ -106,7 +106,10 @@
    * opts: { R (app API), s, a, b, rubric, lang, assignment, onSubmit(result, blob) → Promise<'acked'|'timeout'|'queued'|'sent'>, onCancel() }
    */
   async function mount(el, o) {
-    const R = o.R, lang = o.lang === 'en' ? 'en' : 'ar', T = TX[lang];
+    const R = o.R, lang = o.lang === 'en' ? 'en' : 'ar', T = { ...TX[lang] };
+    // standalone in another interface language (i18n/<code>.js): its words over the English ones
+    const PK = lang === 'en' && window.RafiqCore && window.RafiqCore.PACK && window.RafiqCore.PACK.recite;
+    if (PK) for (const k in PK) T[k] = PK[k] && typeof PK[k] === 'object' && !Array.isArray(PK[k]) ? { ...T[k], ...PK[k] } : PK[k];
     const tx = (k, p = {}) => String(T[k]).replace(/\{(\w+)\}/g, (_, x) => R.num(p[x]));
     const RULES = window.RafiqTajweed.RULES;
     await data();

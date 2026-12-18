@@ -92,6 +92,11 @@ const P = S.prefs;
 const STANDALONE_RECITER = P.reciter; // inside Klassi the reciter may be swapped; the standalone choice is saved unchanged
 P.lang ||= 'ar'; P.reciter ||= RECITERS[0][0]; P.rep ||= 3;
 { const l = new URLSearchParams(location.search).get('lang'); if (l === 'ar' || l === 'en') P.lang = l; }
+// Standalone: the interface can be in any language of i18n.js; texts that exist only in Arabic and English
+// (lessons, rules, tafsir notes) use English for every language except Arabic.
+const LG = window.RAFIQ_LANG || null;
+if (LG) { P.ui = LG.code; P.lang = LG.code === 'ar' ? 'ar' : 'en'; }
+const PACK = LG && window.RAFIQ_I18N && window.RAFIQ_I18N.lang === LG.code ? window.RAFIQ_I18N : null;
 { // ?reciter=<key> from Klassi chooses the reciter (see reciters.json)
   let rk = new URLSearchParams(location.search).get('reciter');
   if (KM) { const o = RECITERS_ALL.find(x => x.key === rk) || (!rk && RECITERS_ALL.find(x => x.folder === P.reciter)); if (o && o.in_klassi) rk = o.in_klassi; }
@@ -106,7 +111,7 @@ let Q = null;
 const $ = s => document.querySelector(s);
 const view = $('#view');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const t = (k, o = {}) => (T[P.lang][k] || k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const t = (k, o = {}) => String((PACK && PACK.app && PACK.app[k]) || T[P.lang][k] || k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
 const num = n => P.lang === 'ar' ? Number(n).toLocaleString('ar-EG') : String(n);
 const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); };
@@ -239,7 +244,8 @@ function bindToolbar(redraw) {
   if ($('#ttr')) $('#ttr').onchange = e => { P.tr = e.target.checked; save(); redraw(); };
 }
 // English: Rowwad Translation Center (QuranEnc.com) with its footnotes, exactly as published
-const enHTML = v => `${esc(v[1])}${v[3] ? `<small class="fn">${esc(v[3])}</small>` : ''}`;
+// v[4], v[5]: the translation (and its notes) in the user's language when it is not Arabic or English (data/tr/)
+const enHTML = v => v[4] ? `<span dir="auto">${esc(v[4])}</span>${v[5] ? `<small class="fn" dir="auto">${esc(v[5])}</small>` : ''}` : `${esc(v[1])}${v[3] ? `<small class="fn">${esc(v[3])}</small>` : ''}`;
 function verseExtras(v) { return (P.tr && v[2] ? `<div class="tr">${esc(v[2])}</div>` : '') + (P.en ? `<div class="en">${enHTML(v)}</div>` : ''); }
 
 function read(s) {
@@ -703,7 +709,7 @@ function loadEmbed() {
 }
 // what embed.js may use from the app
 // what ui.js (the new screens) may use from the core
-window.RafiqCore = { KM, get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
+window.RafiqCore = { KM, LG, PACK, get Q() { return Q; }, S, P, save, t, esc, num, sname, playList, repeated, stopAudio, audio, toast, go, view, $, recorder, showTafsir,
   loadRecite, loadScripts, enHTML, dueUnits, streak, logToday, addDays, dayStr, daysUntil, unitName, RECITERS, url, nextInt, grade, chooseRange, downloadSurah, wordsHTML, stopRec, route: () => route(), T };
 const API = { get Q() { return Q; }, P, t, esc, num, sname, playList, repeated, stopAudio, correct, toast, getMr: () => mr, setMr: m => { mr = m; }, stopRec, loadRecite, loadScripts, RECITERS };
 // ---------- letters and their qualities ----------
@@ -746,10 +752,10 @@ function letterPage(i) {
 // ---------- router ----------
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 function applyLang() {
-  document.documentElement.lang = P.lang; document.documentElement.dir = P.lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = LG && !EMBED ? LG.code : P.lang; document.documentElement.dir = LG && !EMBED ? LG.dir : P.lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t('app');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('#lang').textContent = P.lang === 'ar' ? 'EN' : 'عربي';
+  $('#lang').textContent = LG && !EMBED ? LG.code.toUpperCase() : P.lang === 'ar' ? 'EN' : 'عربي';
 }
 function route() {
   if (!Q) return;
@@ -777,14 +783,14 @@ function route() {
   else home();
   scrollTo(0, 0);
 }
-$('#lang').onclick = () => { P.lang = P.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); route(); updateBack(); };
+$('#lang').onclick = () => { if (LG && window.RafiqUI) { go('lang'); return; } P.lang = P.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); route(); updateBack(); };
 // Back button: goes to the previous step. If the app was opened straight on this screen, it goes to the screen above it.
 let navDepth = 0;
 const PARENT = { page: 'mushaf', read: 'mushaf', mem: 'mem', check: 'check', poem: 'matn', lesson: 'learn', makharij: 'learn', matn: 'learn', sifat: 'learn', letter: 'makharij', rev: 'review', recs: 'settings', task: 'home' };
 function parentOf(h) { const [v, ...a] = h.split('-'); if ((v === 'mem' || v === 'check') && !a.length) return 'home'; return PARENT[v] || 'home'; }
 function updateBack() {
   const h = location.hash.slice(1) || 'home', b = $('#back'); if (!b) return;
-  b.hidden = h === 'home'; b.textContent = P.lang === 'ar' ? '→' : '←'; b.setAttribute('aria-label', t('back'));
+  b.hidden = h === 'home'; b.textContent = document.documentElement.dir === 'rtl' ? '→' : '←'; b.setAttribute('aria-label', t('back'));
 }
 $('#back').onclick = () => { if (navDepth > 0) { navDepth -= 2; history.back(); } else { navDepth--; location.replace('#' + parentOf(location.hash.slice(1) || 'home')); } };
 addEventListener('hashchange', () => { navDepth++; route(); updateBack(); });
@@ -795,7 +801,12 @@ if (EMBED) { const l = QS.get('lang'); P.lang = l === 'en' ? 'en' : 'ar'; docume
 applyLang();
 
 // The Latin transliteration (Tanzil, non-commercial) is shown everywhere, inside Klassi too: Rafiq is free there (hussein, 2026-12-17).
-fetch('quran.json').then(r => r.json()).then(d => { Q = d; route(); })
+// the meaning in the user's language (not Arabic or English) goes into v[4] (and its notes into v[5]); if it fails, English is shown
+const trFile = LG && LG.trSrc && !EMBED ? fetch(`data/tr/${LG.code}.json`).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+Promise.all([fetch('quran.json').then(r => r.json()), trFile]).then(([d, tr]) => {
+  if (tr) d.forEach((su, i) => su.v.forEach((v, j) => { const x = tr[i] && tr[i][j]; if (!x) return; v[4] = x[0]; v[5] = x[1] || ''; }));
+  Q = d; route();
+})
   .catch(() => { view.innerHTML = '<p class="empty">تعذّر تحميل المصحف · Could not load the Quran text.</p>'; });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

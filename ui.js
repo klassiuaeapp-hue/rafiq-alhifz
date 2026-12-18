@@ -49,7 +49,8 @@
       pProgress: 'الحفظ في كل سورة', pSlips: 'كلمات اتلخبط فيها', pLapses: 'مقاطع نسيها في المراجعة', pChecks: 'آخر تسميعات',
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
       sources: 'المصادر',
-      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)'
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)',
+      welcome: 'أهلاً بيك في رفيق الحفظ', welcomeSub: 'تطبيق مجاني لحفظ القرآن: اقرأ، احفظ، وسمّع والتطبيق يصحّحلك. اختار لغتك:', go: 'ابدأ', trNote: 'المعنى بلغتك ترجمة وليس القرآن نفسه.', uiNote: 'الأزرار مترجمة، ودروس التجويد بالعربي والإنجليزي.',
     },
     en: {
       hello: 'Assalamu alaikum', read: 'Read the Mushaf', readSub: 'Mushaf pages colored by tajweed', mem: 'Memorize', memSub: 'Ayah by ayah or word by word',
@@ -82,10 +83,12 @@
       pProgress: 'Progress in each surah', pSlips: 'Words they stumbled on', pLapses: 'Passages forgotten in review', pChecks: 'Recent recitations',
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
       sources: 'Sources',
-      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)'
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)', welcome: 'Welcome to Rafiq al-Hifz', welcomeSub: 'Free Quran memorization: read, memorize, and get your recitation checked. Choose your language:', go: 'Start', trNote: 'The meaning in your language is a translation, not the Quran itself.', uiNote: 'Buttons are translated. Tajweed lessons are in Arabic and English.'
     }
   };
-  const x = (k, o = {}) => String((X[P.lang] || X.ar)[k] ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
+  const PK = (C.PACK && C.PACK.ui) || {};
+  const xs = k => PK[k] ?? (X[P.lang] || X.ar)[k];
+  const x = (k, o = {}) => String(xs(k) ?? k).replace(/\{(\w+)\}/g, (_, y) => o[y]);
   const num = C.num, Q = () => C.Q, sname = C.sname;
   const pad = n => String(n).padStart(3, '0');
   const today = C.dayStr;
@@ -259,7 +262,26 @@
   }
 
   // ---------- home ----------
+  // ---------- language: chosen on the first visit, changed from the header button or settings ----------
+  function langScreen(first) {
+    setTab(-1);
+    const LG = C.LG; if (!LG) { C.go('settings'); return; }
+    view.innerHTML = `<section class="u-hero welcome"><img src="icon.svg" alt="" width="64" height="64"><h1>${x('welcome')}</h1><p>${x('welcomeSub')}</p></section>
+      <div class="langs">${LG.list.map(l => `<button type="button" data-l="${l[0]}" lang="${l[0]}" dir="${l[2]}" class="${l[0] === LG.code ? 'on' : ''}">${l[1]}</button>`).join('')}</div>
+      ${first ? `<p><button type="button" class="pri big1" id="lgo">${x('go')} ›</button></p>` : ''}
+      <p class="note">${x('uiNote')}</p>`;
+    view.querySelectorAll('.langs button').forEach(b => b.onclick = () => {
+      if (b.dataset.l === LG.code) { P.ui = LG.code; save(); C.go('home'); if (first) home(); return; }
+      P.ui = b.dataset.l; P.lang = P.ui === 'ar' ? 'ar' : 'en'; P.en = P.ui !== 'ar'; save();
+      location.replace(location.pathname + location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') + '#home'); location.reload();
+    });
+    const g = $('#lgo'); if (g) g.onclick = () => { P.ui = LG.code; save(); home(); };
+  }
+
   function home() {
+    // first visit only (and never for a student who came from a Klassi link: Klassi already set the language)
+    let linked = false; try { linked = !!localStorage.getItem('rafiq-klassi'); } catch (e) {}
+    if (C.LG && !C.LG.chosen && !P.welcomed && !linked) { P.welcomed = 1; save(); langScreen(true); return; }
     setTab(0);
     const due = C.dueUnits(), dToday = todayStars(), g = P.goal;
     const last = S.pg || 1;
@@ -458,7 +480,7 @@
     const tabs = [P.tafsir && !C.KM && ['tf', x('tafsir')], P.tafsir && ['mk', x('mukhtasar')], P.meanings && ['mn', x('meanings')], RU && ['rl', '📜 ' + x('rules')]].filter(Boolean);
     d.innerHTML = `<div class="sh-head"><b>${esc(sname(s))} · ${x('ayah')} ${num(a)}</b><button type="button" class="x" aria-label="close">✕</button></div>
       <p class="q sh-q">${esc(Q()[s - 1].v[a - 1][0])}</p>
-      ${P.lang === 'en' ? `${Q()[s - 1].v[a - 1][2] ? `<p class="sh-tr" dir="ltr">${esc(Q()[s - 1].v[a - 1][2])}</p>` : ''}<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>` : ''}
+      ${P.lang === 'en' ? `${Q()[s - 1].v[a - 1][2] ? `<p class="sh-tr" dir="ltr">${esc(Q()[s - 1].v[a - 1][2])}</p>` : ''}<p class="sh-en">${C.enHTML(Q()[s - 1].v[a - 1])}</p>${Q()[s - 1].v[a - 1][4] && C.LG ? `<p class="note">${esc(C.LG.trSrc)} · ${x('trNote')}</p>` : ''}` : ''}
       <div class="bar"><button class="deep" id="shp">▶ ${x('listen')}</button><select id="shr">${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === P.rep ? 'selected' : ''}>${num(n)} ${x('times')}</option>`).join('')}</select>
         <button id="shm">🧠 ${x('memHere')}</button><button id="shc">🎙️ ${x('checkHere')}</button></div>
       ${tabs.length ? `<div class="seg" id="sht">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div id="shb" class="sh-body"></div>` : ''}
@@ -476,7 +498,7 @@
       try {
         if (k === 'rl') { const ws = await ayahWordsPaged(s, a); body.innerHTML = rulesHTML(ws.map(w => w[4]).join(' ')); return; }
         const T = await tafsir(s);
-        const enN = () => { const v = Q()[s - 1].v[a - 1]; return v && v[1] ? `<div class="sh-ennote" dir="ltr" lang="en"><b>${x('enNotes')}</b><p>${C.enHTML(v)}</p></div>` : ''; };
+        const enN = () => { const v = Q()[s - 1].v[a - 1]; return v && v[1] && !v[4] ? `<div class="sh-ennote" dir="ltr" lang="en"><b>${x('enNotes')}</b><p>${C.enHTML(v)}</p></div>` : ''; }; // another language: its translation is already at the top
         if (k === 'tf') body.innerHTML = `<p dir="rtl">${esc(T.m[a - 1])}</p>${enN()}`;
         if (k === 'mk') body.innerHTML = T.k ? `<p dir="rtl">${esc(T.k[a - 1])}</p><p class="note">${x('mukhtasarSrc')}</p>${enN()}` : `<p class="note">${x('noDataT')}</p>`;
         if (k === 'sh') { const v = T.x[a - 1] || ''; body.innerHTML = v.startsWith('@') ? `<p class="note">${x('seeAyah', { a: num(v.slice(1)) })}</p><p dir="rtl">${esc(T.x[+v.slice(1) - 1])}</p>` : `<p dir="rtl">${esc(v)}</p>`; }
@@ -549,6 +571,7 @@
         ${n > 1 ? `<div class="achips" role="tablist">${Array.from({ length: n }, (_, z) => a + z).map(y => `<button data-y="${y}" class="${y === i && !linking ? 'on' : ''} ${linking && y <= i ? 'lk' : ''} ${S.stars[`${s}:${y}`] ? 'got' : ''}" aria-label="${x('ayah')} ${num(y)}">${num(y)}</button>`).join('')}</div>` : ''}
         <div class="seg"><button data-m="ayah" class="${P.memMode !== 'word' ? 'on' : ''}">${x('byAyah')}</button><button data-m="word" class="${P.memMode === 'word' ? 'on' : ''}">${x('byWord')}</button></div>
         <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
+        ${P.lang !== 'ar' && P.en !== false && !linking && q.v[i - 1] ? `<p class="mmean" dir="auto">${esc(q.v[i - 1][4] || q.v[i - 1][1] || '')}</p>` : ''}
         <p class="mpos note center">${linking ? x('range', { a: num(a), b: num(i) }) : `${x('ayah')} ${num(i)} <small>(${x('ayahOf', { i: num(k), n: num(n) })})</small>`}</p>
         <div class="prog"><i style="width:${100 * (done ? k : k - 1 + wi / Math.max(1, ws.length)) / n}%"></i></div>
         ${word && !done ? `<p class="note center">${x('hidden')}</p>` : word ? `<p class="note center">👆 ${x('wTap')}</p>` : ''}
@@ -560,7 +583,7 @@
           <button id="rc">🎙️ ${linking ? x('recRange', { a: num(a), b: num(i) }) : x('recite')}</button>
           ${!word && b > a ? `<button id="ln" class="${linking ? 'on' : ''}">🔗 ${x('link')}</button>` : ''}
         </div>
-        ${!word ? `<div class="lvl"><span class="note">${x('hideLvl')}:</span>${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${(X[P.lang] || X.ar).levels[l]}</button>`).join('')}</div>` : ''}
+        ${!word ? `<div class="lvl"><span class="note">${x('hideLvl')}:</span>${[0, 1, 2, 3].map(l => `<button data-l="${l}" class="${l === lvl ? 'on' : ''}">${xs('levels')[l]}</button>`).join('')}</div>` : ''}
         <div class="bar mfoot">
           <button id="pv" ${i === a && !linking ? 'disabled' : ''}>${x('prevA')}</button>
           ${done && !linking ? `<button class="pri big2" id="ok">${i < b ? x('gotIt') : x('finish') + ' ⭐'}</button>` : ''}
@@ -699,7 +722,7 @@
     const tg = (k, label, sub) => `<label class="tgl"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-p="${k}" ${P[k] ? 'checked' : ''}></label>`;
     view.innerHTML = `<h1>⚙️ ${x('settings')}</h1>
       <div class="set">
-        <label class="tgl"><span>${x('lang')}</span><select id="slang"><option value="ar" ${P.lang === 'ar' ? 'selected' : ''}>العربية</option><option value="en" ${P.lang === 'en' ? 'selected' : ''}>English</option></select></label>
+        <label class="tgl"><span>🌐 ${x('lang')}</span><select id="slang">${(C.LG ? C.LG.list : [['ar', 'العربية'], ['en', 'English']]).map(l => `<option value="${l[0]}" ${l[0] === (P.ui || P.lang) ? 'selected' : ''}>${l[1]}</option>`).join('')}</select></label>
         <label class="tgl"><span>${x('reciter')}</span><select id="srec">${C.RECITERS.map(r => `<option value="${r[0]}" ${r[0] === P.reciter ? 'selected' : ''}>${P.lang === 'ar' ? r[1] : r[2]}</option>`).join('')}</select></label>
         ${tg('kid', '🧒 ' + x('kid'), x('kidSub'))}
         ${tg('colors', '🎨 ' + x('colors'))}
@@ -717,7 +740,7 @@
       <div class="bar"><a class="btn" href="#recs">🎧 ${x('recs')}</a><a class="btn" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>
       <p class="note">${x('sources')}: Tanzil.net (النص وحدود الصفحات) · cpfair/quran-tajweed CC BY 4.0 (تلوين الأحكام) · quranenc.com (السراج في بيان غريب القرآن، والمختصر في التفسير، والترجمة الإنجليزية لمركز روّاد الإصدار 1.0.22) ${C.KM ? '· tanzil.net (النطق اللاتيني) · mp3quran.net (التلاوات)' : '· alquran.cloud (التفسير الميسر) · tanzil.net (النطق اللاتيني، لغير التجاري) · everyayah.com و mp3quran.net (التلاوات)'} · Voltaro Studio CC BY 4.0 (توقيت الكلمات)</p>`;
     view.querySelectorAll('[data-p]').forEach(i => i.onchange = () => { P[i.dataset.p] = i.checked; save(); applyKid(); });
-    $('#slang').onchange = e => { P.lang = e.target.value; save(); location.reload(); };
+    $('#slang').onchange = e => { P.ui = e.target.value; P.lang = P.ui === 'ar' ? 'ar' : 'en'; P.en = P.ui !== 'ar'; save(); location.replace(location.pathname + '#settings'); location.reload(); };
     $('#srec').onchange = e => { P.reciter = e.target.value; save(); };
     $('#sgoal').onchange = e => { P.goal = +e.target.value; save(); };
     $('#stime').onchange = e => { P.remindAt = e.target.value || '17:00'; save(); scheduleNotify(); };
@@ -763,6 +786,7 @@
     if (v === 'journey') { journey(); return true; }
     if (v === 'parent') { parent(); return true; }
     if (v === 'settings') { settings(); return true; }
+    if (v === 'lang') { langScreen(false); return true; }
     if (v === 'search') { searchScreen(decodeURIComponent(location.hash.split('/')[1] || '')); return true; }
     if (v === 'learn' || v === 'lesson' || v === 'makharij' || v === 'matn' || v === 'poem' || v === 'sifat' || v === 'letter') setTab(4);
     else setTab(-1);
@@ -773,7 +797,7 @@
   window.RafiqUI = { route: (v, a, n) => { view.onclick = null; wa.pause(); document.querySelectorAll('dialog.sheet').forEach(d => { d.close(); d.remove(); }); return origRoute(v, a, n); }, ayahSheet, playWord };
 
   // tabs text + kid mode + reminders
-  document.querySelectorAll('nav.tabs a span').forEach((sp, i) => { sp.textContent = (X[P.lang] || X.ar).tabs[i]; });
+  document.querySelectorAll('nav.tabs a span').forEach((sp, i) => { sp.textContent = xs('tabs')[i]; });
   applyKid(); scheduleNotify();
   meta().catch(() => {});
 })();
