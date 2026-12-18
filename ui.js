@@ -291,6 +291,7 @@
         <div class="u-goal"><span>${x('goal')}: ${dToday >= g ? x('goalDone') : x('goalTxt', { d: num(dToday), g: num(g) })}</span><div class="prog"><i style="width:${Math.min(100, 100 * dToday / g)}%"></i></div></div>
       </section>
       ${wirdCard()}
+      ${window.RafiqMJ ? window.RafiqMJ.card() : ''}
       <div class="u-acts">
       <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
       <a class="big" href="#mem"><span>🧠</span><div>${x('mem')}<small>${x('memSub')}</small></div></a>
@@ -517,6 +518,7 @@
     setTab(2);
     surahPicker(s => rangeDialog(s, 1, (a, b) => C.go(`mem-${s}-${a}-${b}`)), x('mem'));
     if (S.memLast) view.insertAdjacentHTML('afterbegin', `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>`);
+    if (window.RafiqMJ) view.insertAdjacentHTML('afterbegin', window.RafiqMJ.card());
     view.insertAdjacentHTML('afterbegin', wirdCard()); wirdBind(view);
   }
   async function memorize(s, a, b, at) {

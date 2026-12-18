@@ -266,3 +266,36 @@ html[lang=en] .steps li::before{content:counter(st)}
 html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, label, summary) { unicode-bidi: plaintext; }
 /* longer words in other languages: buttons wrap instead of running off the screen */
 .btn, button { max-width: 100%; }
+
+/* revision of what you know (murajaa.js) */
+.mjchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.mjchips span,.mjchips button{min-width:40px;min-height:34px;padding:4px 8px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.mjchips .wk{border-color:#d9534f}
+.mjchips .on{outline:3px solid var(--deep2);outline-offset:1px}
+.mjchips .d2{background:#2e9d5b;border-color:#2e9d5b;color:#fff}.mjchips .d1{background:#f0b429;border-color:#f0b429;color:#222}.mjchips .d0{background:#d9534f;border-color:#d9534f;color:#fff}
+.mjchips.nav{flex-wrap:nowrap;overflow-x:auto}
+.mjweak{color:#d9534f}
+.mjpage{font-size:clamp(20px,5.2vw,28px);line-height:2.1;text-align:justify;text-align-last:center}
+.mjpage .mw2{padding:0 1px}
+.mjsura{display:block;text-align:center;font-family:"Amiri Quran",serif;margin:6px auto;padding:2px 16px;border:1.5px solid var(--line);border-radius:12px;width:fit-content;font-size:.85em}
+.mjgrade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mjgrade button.on{outline:3px solid var(--deep2)}
+.mjback{display:inline-flex;margin-bottom:8px}
+.lnkbtn{background:none;border:0;color:var(--deep2);text-decoration:underline;padding:6px 0;min-height:0}
+.mjpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:10px 0}
+.mjpick.surah{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.mjpick button{min-height:46px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:700;padding:4px 6px}
+.mjpick.surah button{justify-content:flex-start;font-weight:600;font-size:15px}
+.mjpick button small{color:var(--mute);font-size:12px;margin-inline-end:4px}
+.mjpick button.on{background:var(--deep);border-color:var(--deep);color:#fff}.mjpick button.on small{color:#fffc}
+.mjpick button.part{border-color:var(--deep2);background:color-mix(in srgb,var(--deep2) 18%,var(--card))}
+.mjmap{display:grid;gap:4px;margin-bottom:20px}
+.mjrow{display:flex;align-items:center;gap:6px}
+.mjrow>b{width:24px;flex:none;text-align:center;font-size:12px;color:var(--mute)}
+.mjrow>div{display:flex;flex-wrap:wrap;gap:2px}
+.mjrow a,.mjlegend i{width:11px;height:14px;border-radius:2px;display:inline-block;background:light-dark(#e9ecea,#2a302d)}
+.mjrow a.new,.mjlegend i.new{background:light-dark(#bfe3cd,#28513a)}
+.mjrow a.g2,.mjlegend i.g2{background:#2e9d5b}.mjrow a.g1,.mjlegend i.g1{background:#f0b429}.mjrow a.g0,.mjlegend i.g0{background:#d9534f}
+.mjlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.mjlegend span{display:inline-flex;align-items:center;gap:5px}
+.mjbas{text-align:center;font-family:"Amiri Quran",serif;margin:2px 0 6px}
