@@ -2,7 +2,7 @@
 // cached the first time they are used, so installing the app stays light.
 self.window = self; importScripts('config.js'); // AUDIO_CACHE_MB comes from config.js
 const CFG = self.RAFIQ_CONFIG || {};
-const C = 'rafiq-v35', CORE = ['./', 'index.html', 'style.css', 'config.js', 'i18n.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'murajaa.js', 'quiz.js', 'mutashabih.js', 'khatma.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
+const C = 'rafiq-v36', CORE = ['./', 'index.html', 'style.css', 'config.js', 'i18n.js', 'lessons.js', 'lessons2.js', 'matn.js', 'compare.js', 'klassi.js', 'app.js', 'ui.js', 'murajaa.js', 'quiz.js', 'mutashabih.js', 'khatma.js', 'ui.css', 'search.js', 'rules.js', 'sync.js', 'data/meta.json',
   'asr-worker.js', 'hifz.js', 'tajweed.js', 'recite.js', 'recite.css', 'embed.js', 'proctor.js', 'class.js', 'class.css', 'reciters.js', 'reciters.json',
   'simple.json', 'uthmani.json', 'fonts/fonts.css', 'fonts/amiri-quran-arabic-400-normal.woff2', 'fonts/amiri-quran-latin-400-normal.woff2', 'fonts/amiri-arabic-400-normal.woff2', 'fonts/amiri-arabic-700-normal.woff2', 'fonts/cairo-arabic-wght-normal.woff2', 'fonts/cairo-latin-wght-normal.woff2', 'quran.json', 'manifest.webmanifest', 'icon.svg'];
 // one missing file (for example data/ when the site is published without it) must not stop the install;
@@ -72,9 +72,11 @@ async function audio(e, url, again) {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
-  // app files: network first so updates arrive, cache when offline
+  // app files: network first so updates arrive, cache when offline. cache: 'no-cache' asks the server every time
+  // (a cheap 304 when nothing changed): the site's host may tell browsers to keep files for hours, and a new
+  // ui.js with an old quiz.js from the browser's cache would break the app
   if (u.origin === location.origin) {
-    e.respondWith(fetch(e.request).then(n => { keep(C, e.request, n.clone()); return n; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+    e.respondWith(fetch(e.request.mode === 'navigate' ? u.href : e.request, { cache: 'no-cache' }).then(n => { keep(C, e.request, n.clone()); return n; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
     return;
   }
   if (AUDIO_HOSTS.includes(u.hostname)) { const again = u.search; u.search = ''; e.respondWith(audio(e, u.href, !!again)); return; }
