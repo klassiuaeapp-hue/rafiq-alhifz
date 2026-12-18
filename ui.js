@@ -292,13 +292,14 @@
       </section>
       ${wirdCard()}
       ${window.RafiqMJ ? window.RafiqMJ.card() : ''}
+      ${window.RafiqKH ? window.RafiqKH.card() || window.RafiqKH.setup() : ''}
       <div class="u-acts">
       <a class="big main" href="#page-${last}"><span>📖</span><div>${x('read')}<small>${x('readSub')}</small></div></a>
       <a class="big" href="#mem"><span>🧠</span><div>${x('mem')}<small>${x('memSub')}</small></div></a>
       <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a></div>
       ${S.memLast ? `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>` : ''}
       ${due.length ? `<a class="u-cont" href="#rev">${x('due')}<b>${x('dueN', { n: num(due.length) })}</b></a>` : ''}
-      <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a>${window.RafiqQuiz ? window.RafiqQuiz.mini() : ''}${window.RafiqMT ? window.RafiqMT.mini() : ''}</div>`;
+      <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a>${window.RafiqQuiz ? window.RafiqQuiz.mini() : ''}${window.RafiqMT ? window.RafiqMT.mini() : ''}${window.RafiqKH ? window.RafiqKH.mini() : ''}</div>`;
     wirdBind(view);
     if (window.RafiqKlassi) window.RafiqKlassi.home($('#klassiHome'));
   }
@@ -385,7 +386,7 @@
       return `<div class="ml">${l.words.map(w => w[3] ? `<span class="mw" data-k="${w[1]}:${w[2]}:${w[3]}">${w[4]}</span>`
         : `<span class="ae" data-a="${w[1]}:${w[2]}">${num(w[2])}</span>`).join('')}</div>`;
     }).join('');
-    view.innerHTML = `<div class="mtop"><b>${esc(sname(s0))}</b><span>${x('juz')} ${num(m.pj[p])} · ${x('page')} ${num(p)}</span></div>
+    view.innerHTML = `<div class="mtop"><b>${esc(sname(s0))}</b><span>${x('juz')} ${num(m.pj[p])} · ${x('page')} ${num(p)}${window.RafiqKH ? ' ' + window.RafiqKH.pageBtn(p) : ''}</span></div>
       <div class="mpage ${P.colors ? '' : 'nocolor'} ${p <= 2 ? 'opening' : ''}" id="mp">${html}</div>
       <div id="tip" class="wtip" hidden></div>
       ${P.colors ? `<details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>` : ''}
@@ -485,8 +486,10 @@
       <div class="bar"><button class="deep" id="shp">▶ ${x('listen')}</button><select id="shr">${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === P.rep ? 'selected' : ''}>${num(n)} ${x('times')}</option>`).join('')}</select>
         <button id="shm">🧠 ${x('memHere')}</button><button id="shc">🎙️ ${x('checkHere')}</button></div>
       ${tabs.length ? `<div class="seg" id="sht">${tabs.map((t, i) => `<button data-t="${t[0]}" class="${i ? '' : 'on'}">${t[1]}</button>`).join('')}</div><div id="shb" class="sh-body"></div>` : ''}
+      ${window.RafiqKH ? window.RafiqKH.ayahTools(s, a) : ''}
       <p class="note">${x('optional')}</p>`;
     document.body.append(d);
+    if (window.RafiqKH) window.RafiqKH.bindAyah(d, s, a);
     const close = () => { d.close(); d.remove(); };
     d.querySelector('.x').onclick = close; d.addEventListener('click', e => { if (e.target === d) close(); });
     d.querySelector('#shp').onclick = () => { const n = +d.querySelector('#shr').value; P.rep = n; save(); C.playList(C.repeated(s, a, a, n), null); };

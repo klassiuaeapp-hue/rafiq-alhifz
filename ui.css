@@ -329,3 +329,19 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .mtch button small{display:block;font-family:Cairo,system-ui,sans-serif;font-size:13px;color:var(--mute)}
 .mtbtn{grid-column:1/-1;background:color-mix(in srgb,#f0b429 22%,var(--card))}
 .sheet hr{border:0;border-top:1.5px solid var(--line);margin:10px 0}
+/* khatma, bookmarks, notes (khatma.js) */
+.khp{font-family:inherit;font-size:17px}
+.bmb{background:none;border:0;min-height:0;padding:2px 6px;font-size:18px;filter:grayscale(1);opacity:.55;cursor:pointer}
+.bmb.on{filter:none;opacity:1}
+.khtools{display:grid;gap:8px;margin:10px 0}
+.khtools .bma.on{background:color-mix(in srgb,#f0b429 30%,var(--card));font-weight:700}
+.khtools textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0}
+.khtools summary{cursor:pointer;font-weight:700;padding:6px 0}
+.khbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.khbar.last{border:2px solid var(--ok)}
+.khrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 12px;margin:6px 0}
+.khrow a{text-decoration:none;color:var(--ink);flex:1;min-width:0}
+.khrow small{color:var(--mute)}
+.khrow.note a{display:grid;gap:2px}.khrow.note span{white-space:pre-wrap}
+.khq{font-family:"Amiri Quran",serif;font-size:19px}
+.khrow button{min-height:36px;padding:4px 10px}
