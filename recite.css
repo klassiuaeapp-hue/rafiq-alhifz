@@ -10,7 +10,7 @@ body.embed main { padding: 12px }
 .rc-graded small { font-weight: 400; color: var(--mute) }
 .rc-text { background: var(--card); border-radius: 16px; padding: 12px 16px; margin: 8px 0 }
 .rc-v { padding: 4px 0 }
-.rc-q { font-family: "Amiri Quran", serif; font-size: clamp(24px, 6.5vw, 32px); line-height: 2.1; direction: rtl; margin: 0 }
+.rc-q { font-family: "Scheherazade New","Amiri Quran", serif; font-size: clamp(24px, 6.5vw, 32px); line-height: 2.1; direction: rtl; margin: 0 }
 .rc-mask { color: var(--mute); letter-spacing: 4px }
 .rc-tr { direction: ltr; text-align: left; color: var(--mute); font-style: italic; margin: 2px 0 }
 .rc-en { direction: ltr; text-align: left; margin: 2px 0 8px }
@@ -58,7 +58,7 @@ body.embed main { padding: 12px }
 .rs-score p { margin: 6px 0 2px; font-size: 19px; font-weight: 700 } .rs-score small { opacity: .9 }
 .rs-play { width: 100%; margin-top: 12px; min-height: 60px; font-size: 20px }
 .rs-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; font-size: 14px }
-.rs-text { font-family: "Amiri Quran", serif; font-size: clamp(24px, 6.5vw, 32px); line-height: 2.3; direction: rtl; text-align: center; background: var(--bg); border-radius: 14px; padding: 8px 10px }
+.rs-text { font-family: "Scheherazade New","Amiri Quran", serif; font-size: clamp(24px, 6.5vw, 32px); line-height: 2.3; direction: rtl; text-align: center; background: var(--bg); border-radius: 14px; padding: 8px 10px }
 .rs-text .mark { font-size: .8em; color: var(--deep2) }
 button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin: 0; min-height: 0; cursor: pointer; color: inherit; border-radius: 8px }
 .rs-w { border-radius: 8px; padding: 0 6px }
@@ -74,7 +74,7 @@ button.rs-w { font: inherit; background: none; border: 0; padding: 0 3px; margin
 .rs-err { background: var(--bg); border-radius: 14px; padding: 10px 12px; border-inline-start: 6px solid #b3261e }
 .rs-err.order { border-color: #f3c969 } .rs-err.word_added { border-color: #7a4fd0 }
 .rs-eh { display: flex; justify-content: space-between; align-items: center; font-weight: 600 }
-.rs-ex { margin: 6px 0 0; font-size: 15px } .rs-ex b { font-family: "Amiri Quran", serif; font-size: 24px; font-weight: 400 } .rs-ex b.h { color: #b3261e }
+.rs-ex { margin: 6px 0 0; font-size: 15px } .rs-ex b { font-family: "Scheherazade New","Amiri Quran", serif; font-size: 24px; font-weight: 400 } .rs-ex b.h { color: #b3261e }
 .rs-note { margin: 4px 0; color: var(--mute); font-size: 14px }
 .rs-err .rc-btn { min-height: 48px; font-size: 16px; padding: 8px 12px }
 /* live correction while reciting */

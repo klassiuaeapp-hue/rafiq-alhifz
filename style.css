@@ -24,11 +24,11 @@ h2{font-size:21px;margin:24px 0 10px}
 .hero .big{font-size:56px;font-weight:700;line-height:1}
 .hero .row{display:flex;gap:24px;flex-wrap:wrap}
 .hero small{display:block;opacity:.8;font-size:14px}
-.hero .ayah{font-family:"Amiri Quran",serif;font-size:26px;line-height:2;direction:rtl}
+.hero .ayah{font-family:"Scheherazade New","Amiri Quran",serif;font-size:26px;line-height:2;direction:rtl}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;display:block}
 .card b{display:block;font-size:17px}
-.card .ar{font-family:"Amiri Quran",serif;font-size:22px;float:inline-end;line-height:1.2}
+.card .ar{font-family:"Scheherazade New","Amiri Quran",serif;font-size:22px;float:inline-end;line-height:1.2}
 .card small{color:var(--mute)}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:14px;margin-inline-end:8px;vertical-align:middle;font-weight:600}
 input[type=search],select{font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
@@ -37,15 +37,15 @@ input[type=search],select{font:inherit;font-size:16px;padding:10px 14px;border-r
 .bar label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px}
 .bar select{width:auto}
 .verse{border-bottom:1px solid var(--line);padding:14px 0}
-.verse .q{font-family:"Amiri Quran",serif;font-size:clamp(24px,5.5vw,32px);line-height:2.1;direction:rtl;text-align:right}
+.verse .q{font-family:"Scheherazade New","Amiri Quran",serif;font-size:clamp(24px,5.5vw,32px);line-height:2.1;direction:rtl;text-align:right}
 .verse .tr{color:var(--mute);font-style:italic;direction:ltr;text-align:left;font-size:15px}
 .verse .en{direction:ltr;text-align:left;font-size:15px}
 .verse .acts{display:flex;gap:6px;margin-top:6px}
 .verse .acts button{min-height:36px;padding:6px 12px;font-size:14px}
 .verse.playing{background:linear-gradient(to left,color-mix(in srgb,var(--acc) 12%,transparent),transparent)}
-.mark{font-family:"Amiri Quran",serif;color:var(--deep2);font-size:.8em}
+.mark{font-family:"Scheherazade New","Amiri Quran",serif;color:var(--deep2);font-size:.8em}
 .stage{background:var(--card);border-radius:18px;padding:20px;margin:12px 0;text-align:center}
-.stage .q{font-family:"Amiri Quran",serif;font-size:clamp(28px,7vw,40px);line-height:2.2;direction:rtl}
+.stage .q{font-family:"Scheherazade New","Amiri Quran",serif;font-size:clamp(28px,7vw,40px);line-height:2.2;direction:rtl}
 .w{cursor:pointer;border-radius:6px;padding:0 2px}
 .w.h{color:transparent;border-bottom:2px dashed var(--mute);text-shadow:none;user-select:none}
 .w.f{color:var(--mute)}
@@ -73,7 +73,7 @@ h3{font-size:17px;margin:18px 0 8px;color:var(--deep2)}
 .feature{background:var(--deep);color:#fff;margin:8px 0 4px}.feature small{color:#fff;opacity:.85}
 .expl{text-align:start;font-size:18px}.expl p{margin:0 0 12px}
 .ex{background:var(--card);border-radius:14px;padding:12px 16px}
-.ex .q{font-family:"Amiri Quran",serif;font-size:30px;line-height:1.9}
+.ex .q{font-family:"Scheherazade New","Amiri Quran",serif;font-size:30px;line-height:1.9}
 .ex p{margin:4px 0}
 .tfbox{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:16px}
 .tfbox p{margin:6px 0}
@@ -101,7 +101,7 @@ nav a{padding:6px 10px;font-size:15px}
 @media(max-width:520px){.bayt{grid-template-columns:24px minmax(0,1fr)}.bayt span:last-child{grid-column:2}}
 .cbox{flex-basis:100%}
 .cmp{background:var(--bg);border-radius:12px;padding:12px;margin-top:6px}
-.cmp .q{font-family:"Amiri Quran",serif;font-size:26px;line-height:2.1;direction:rtl}
+.cmp .q{font-family:"Scheherazade New","Amiri Quran",serif;font-size:26px;line-height:2.1;direction:rtl}
 .cmp ul{margin:6px 0;padding-inline-start:20px}
 .score{display:flex;align-items:baseline;gap:8px}.score b{font-size:32px;color:var(--deep2)}
 .cw{border-radius:6px;padding:0 3px}
@@ -109,12 +109,12 @@ nav a{padding:6px 10px;font-size:15px}
 .cw.missing{text-decoration:line-through;color:var(--mute);border:1px dashed var(--mute)}.cw.extra{background:#7a4fd0;color:#fff}
 .legend{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
-.lt{display:grid;place-items:center;height:52px;border-radius:10px;background:var(--card);font:28px "Amiri Quran",serif;text-decoration:none}
+.lt{display:grid;place-items:center;height:52px;border-radius:10px;background:var(--card);font:28px "Scheherazade New","Amiri Quran",serif;text-decoration:none}
 .lt:hover{background:var(--deep);color:#fff}
 .lhead{display:grid;grid-template-columns:auto minmax(0,220px);gap:16px;align-items:center;justify-content:space-between}
-.lhead .big{font:120px/1.2 "Amiri Quran",serif;color:var(--deep2);padding-inline:12px}
+.lhead .big{font:120px/1.2 "Scheherazade New","Amiri Quran",serif;color:var(--deep2);padding-inline:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--deep);color:#fff;border-radius:20px;padding:6px 12px;text-decoration:none;font-size:15px}
-.q.small{font-family:"Amiri Quran",serif;font-size:24px;color:var(--deep2)}
+.q.small{font-family:"Scheherazade New","Amiri Quran",serif;font-size:24px;color:var(--deep2)}
 /* Klassi link and assignments on the home page (klassi.js) */
 .k-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.k-head h2{margin:0;flex:1}
 .k-linked{color:var(--ok);font-weight:700;font-size:14px}.k-unlink{min-height:36px;padding:6px 12px;font-size:14px}

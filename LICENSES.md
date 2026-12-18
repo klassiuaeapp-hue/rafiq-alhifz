@@ -25,7 +25,7 @@
 | توقيت الكلمات (voltarostudio/quran-word-timings-mp3quran) | `data/timing/` | CC BY 4.0. https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran | نعم، مع ذكر المصدر | ✅ | ✅ |
 | صوت الكلمة بكلمة audio.qurancdn.com | **مقفول** (`WORD_AUDIO: false`) | شروط Quran Foundation | لا من غير إذن | ❌ (مقفول) | ❌ (مقفول دايماً جوه كلاسي) |
 | نص تحفة الأطفال والجزرية (ويكي مصدر عبر ghunna) | `matn.js` | ويكي مصدر CC BY-SA، والكود MIT. https://github.com/mwiederrecht/ghunna | نعم، مع ذكر المصدر ونفس الترخيص | ✅ | ✅ |
-| خطوط Amiri Quran وAmiri وCairo | `fonts/` | SIL OFL 1.1 (`fonts/OFL-*.txt`) | نعم | ✅ | ✅ |
+| خطوط Scheherazade New (نص القرآن، SIL Global) وAmiri Quran وAmiri وCairo | `fonts/` | SIL OFL 1.1 (`fonts/OFL-*.txt`) | نعم | ✅ | ✅ |
 | موديل التصحيح tarteel-ai/whisper-base-ar-quran ونسخة الويب nael239/tasme3-whisper-base-ar-quran-web (`MODEL_ID` في `config.js` بس) | يتحمّل من Hugging Face | Apache-2.0 (الأصل Whisper base من OpenAI: MIT) | نعم، مع الاحتفاظ بملف الترخيص وذكر الأصل | ✅ | ✅ |
 | Transformers.js وONNX Runtime Web | `vendor/` | Apache-2.0 / MIT | نعم | ✅ | ✅ |
 | MediaPipe Face Landmarker | `vendor/mediapipe/` | Apache-2.0 | نعم | ✅ | ✅ |
