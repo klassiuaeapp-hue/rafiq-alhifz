@@ -311,11 +311,11 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .qzch button.no{border-color:#d9534f;background:color-mix(in srgb,#d9534f 16%,var(--card))}
 .qzmsg{font-weight:800;text-align:center;margin:12px 0 6px}.qzmsg.ok{color:#2e9d5b}.qzmsg.no{color:#d9534f}
 .qzfull{font-size:clamp(20px,5.4vw,28px);min-height:0;line-height:2}
-.qzfull small,.qzt small{display:block;font-family:Cairo,system-ui,sans-serif;font-size:14px;color:var(--mute)}
+.qzfull small,.qzt2 small{display:block;font-family:Cairo,system-ui,sans-serif;font-size:14px;color:var(--mute)}
 .qzscore{text-align:center;background:var(--card);border-radius:18px;padding:18px;margin:10px 0}
 .qzscore b{display:block;font-size:44px;color:var(--deep2)}
 .qzw{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 12px}
-.qzt{font-family:"Amiri Quran",serif;font-size:20px;line-height:1.9;direction:rtl}
+.qzt2{font-family:"Amiri Quran",serif;font-size:20px;line-height:1.9;direction:rtl}
 /* similar ayahs (mutashabih.js) */
 .mtc{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}
 .mtt{font-family:"Amiri Quran",serif;font-size:clamp(19px,5vw,25px);line-height:2;direction:rtl}
@@ -345,3 +345,20 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .khrow.note a{display:grid;gap:2px}.khrow.note span{white-space:pre-wrap}
 .khq{font-family:"Amiri Quran",serif;font-size:19px}
 .khrow button{min-height:36px;padding:4px 10px}
+.qzmode{display:grid;gap:8px;margin:6px 0 10px}
+.qzmode button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:start;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:60px}
+.qzmode button span{grid-row:1/3;font-size:26px}.qzmode button small{color:var(--mute);font-weight:400}
+.qzmode button.on{border-color:var(--deep2);background:color-mix(in srgb,var(--deep2) 12%,var(--card))}
+.qzgo{position:sticky;bottom:72px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);padding:8px 0;z-index:2}
+@media(min-width:760px){.qzgo{bottom:0}}
+.qzhear{display:flex;align-items:center;gap:12px;text-align:start}
+.qzhear>div{flex:1}
+.qzaud{display:grid;gap:10px;margin-top:12px}
+.qza{display:flex;align-items:stretch;gap:8px;border:2px solid var(--line);border-radius:16px;padding:6px;background:var(--card)}
+.qza.ok{border-color:#2e9d5b;background:color-mix(in srgb,#2e9d5b 18%,var(--card))}.qza.no{border-color:#d9534f;background:color-mix(in srgb,#d9534f 16%,var(--card))}
+.qzp{flex:none;width:58px;min-height:58px;border-radius:14px;font-size:22px;background:var(--deep);color:#fff;border:0}
+.qzp.big{width:70px;min-height:70px;font-size:30px}
+.qzp.on{background:#f0b429;color:#222;animation:pulse 1.2s infinite}
+.qza .qzt{flex:1;font-family:"Amiri Quran",serif;font-size:clamp(19px,5vw,24px);line-height:1.9;direction:rtl;background:none;border:0;text-align:center;padding:4px 8px}
+.qzrec{margin-top:10px}
+.qzwb{display:flex;gap:6px;flex:none}

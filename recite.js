@@ -121,7 +121,8 @@
     const present = rubric.rules.filter(k => where[k].length), notPresent = rubric.rules.filter(k => !where[k].length);
     const proctorOn = !!(rubric.proctor && rubric.proctor.on);
     const task = !!o.onSubmit;
-    let showText = !proctorOn || task, help = false, attempts = 0, practiceCount = 0, finalRec = false, last = null, mr = null, stream = null, timer = null, proctor = null, sending = false;
+    // o.hideText: a test asks for this passage from memory (quiz.js), so the text starts hidden
+    let showText = !o.hideText && (!proctorOn || task), help = false, attempts = 0, practiceCount = 0, finalRec = false, last = null, mr = null, stream = null, timer = null, proctor = null, sending = false;
 
     el.innerHTML = `<div class="rc"><div class="rc-colA">
       <h1>${R.esc(R.sname(s))} <span>${R.num(a)}${b > a ? '–' + R.num(b) : ''}</span></h1>

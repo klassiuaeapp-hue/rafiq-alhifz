@@ -185,5 +185,5 @@
   };
   // load the text while the student is busy elsewhere, so the button shows on the memorize screen
   (window.requestIdleCallback || setTimeout)(() => ready());
-  window.RafiqMT = { mini: () => `<a class="u-mini" href="#mt">🔀 ${x('title')}</a>`, similar: (s, a) => ready().then(() => similar(s, a)) };
+  window.RafiqMT = { ready, sim: (s, a) => (N ? similar(s, a) : []), text: (s, a) => (UTH ? UTH[s - 1][a - 1] : ''), diffHTML: (s, a, t, y) => diffHTML(s, a, t, y), mini: () => `<a class="u-mini" href="#mt">🔀 ${x('title')}</a>`, similar: (s, a) => ready().then(() => similar(s, a)) };
 })();
