@@ -298,7 +298,7 @@
       <a class="big" href="#check"><span>🎙️</span><div>${x('check')}<small>${x('checkSub')}</small></div></a></div>
       ${S.memLast ? `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>` : ''}
       ${due.length ? `<a class="u-cont" href="#rev">${x('due')}<b>${x('dueN', { n: num(due.length) })}</b></a>` : ''}
-      <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a></div>`;
+      <div class="u-row"><a class="u-mini" href="#journey">🗺️ ${x('journey')}</a><a class="u-mini" href="#parent">👨‍👩‍👧 ${x('parent')}</a>${window.RafiqQuiz ? window.RafiqQuiz.mini() : ''}</div>`;
     wirdBind(view);
     if (window.RafiqKlassi) window.RafiqKlassi.home($('#klassiHome'));
   }
@@ -518,6 +518,7 @@
     setTab(2);
     surahPicker(s => rangeDialog(s, 1, (a, b) => C.go(`mem-${s}-${a}-${b}`)), x('mem'));
     if (S.memLast) view.insertAdjacentHTML('afterbegin', `<a class="u-cont" href="#mem-${S.memLast.join('-')}">${x('cont')}<b>${esc(sname(S.memLast[0]))} ${num(S.memLast[1])}–${num(S.memLast[2])}</b></a>`);
+    if (window.RafiqQuiz) view.insertAdjacentHTML('afterbegin', window.RafiqQuiz.card());
     if (window.RafiqMJ) view.insertAdjacentHTML('afterbegin', window.RafiqMJ.card());
     view.insertAdjacentHTML('afterbegin', wirdCard()); wirdBind(view);
   }

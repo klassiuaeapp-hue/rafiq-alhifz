@@ -299,3 +299,20 @@ html[dir=rtl]:not([lang=ar]) #view :is(p, small, b, h2, h3, h4, li, dd, dt, labe
 .mjlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
 .mjlegend span{display:inline-flex;align-items:center;gap:5px}
 .mjbas{text-align:center;font-family:"Amiri Quran",serif;margin:2px 0 6px}
+/* test your memorization (quiz.js) */
+.qzfrom{display:grid;gap:8px;margin:8px 0 14px}
+.qzfrom .tgl select{flex:1;min-width:0}
+.qzask{font-size:clamp(22px,6vw,32px);min-height:0;line-height:2}
+.qzch{display:grid;gap:8px;margin-top:12px}
+.qzch.sn{grid-template-columns:1fr 1fr}
+.qzch button{font-family:"Amiri Quran",serif;font-size:clamp(19px,5vw,24px);line-height:1.9;min-height:56px;border-radius:14px;background:var(--card);border:2px solid var(--line);direction:rtl;text-align:center;padding:6px 12px}
+.qzch.sn button{font-family:inherit;font-weight:700;font-size:18px}
+.qzch button.ok{border-color:#2e9d5b;background:color-mix(in srgb,#2e9d5b 18%,var(--card))}
+.qzch button.no{border-color:#d9534f;background:color-mix(in srgb,#d9534f 16%,var(--card))}
+.qzmsg{font-weight:800;text-align:center;margin:12px 0 6px}.qzmsg.ok{color:#2e9d5b}.qzmsg.no{color:#d9534f}
+.qzfull{font-size:clamp(20px,5.4vw,28px);min-height:0;line-height:2}
+.qzfull small,.qzt small{display:block;font-family:Cairo,system-ui,sans-serif;font-size:14px;color:var(--mute)}
+.qzscore{text-align:center;background:var(--card);border-radius:18px;padding:18px;margin:10px 0}
+.qzscore b{display:block;font-size:44px;color:var(--deep2)}
+.qzw{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 12px}
+.qzt{font-family:"Amiri Quran",serif;font-size:20px;line-height:1.9;direction:rtl}

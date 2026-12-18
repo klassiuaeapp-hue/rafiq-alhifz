@@ -243,5 +243,5 @@
     } else if (v !== 'check') S.mjBack = null;
     return r;
   };
-  window.RafiqMJ = { card };
+  window.RafiqMJ = { card, meta, pageParts, juzPages, surahPages };
 })();
