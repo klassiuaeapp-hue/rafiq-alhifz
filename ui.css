@@ -199,7 +199,7 @@ body.practice .hbtn.hs{visibility:visible}
 .sr-tf{color:var(--mute);font-size:15px;line-height:1.8;margin:0}.sr-tf:empty{display:none}
 .sr-n{font-weight:700}.sr-more{width:100%;margin:8px 0}
 /* words lit with the reciter (real timing), "repeat after the reciter", rules */
-.mw.pon,.mw2.pon{background:light-dark(#fff1c2,#3d3410);border-radius:6px;box-shadow:inset 0 -3px 0 light-dark(#e0a800,#c9a227)}
+.mw.pon,.mw2.pon{background:light-dark(#ffe9a8,#4a3f12);border-radius:6px}
 .mw.won,.mw2.won{background:light-dark(#ffd76a,#6b5a16);border-radius:6px}
 .pgp{display:flex;align-items:center;gap:6px}.pgp select{max-width:150px;font-size:.8em}
 .echo{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;background:var(--deep,#0f4c45);color:#fff;border-radius:14px;padding:10px 22px;min-width:200px;text-align:center;box-shadow:0 6px 20px #0004}
