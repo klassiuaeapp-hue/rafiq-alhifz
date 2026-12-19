@@ -21,7 +21,7 @@ window.RafiqSync = (() => {
   const sleep = (g, ms) => new Promise(r => { tmo = setTimeout(r, ms); });
   function stop() {
     gen++; cancelAnimationFrame(raf); clearTimeout(tmo); au.pause(); au.onended = null;
-    const h = H; H = null; if (h) { h.onEcho && h.onEcho(0); h.onAyah && h.onAyah(null); }
+    const h = H; H = null; if (h) { h.onEcho && h.onEcho(0); h.onPart && h.onPart(0, 0, 0, 0); h.onAyah && h.onAyah(null); }
   }
   const ready = () => au.readyState >= 1 ? Promise.resolve() : new Promise((res, rej) => { au.onloadedmetadata = () => { au.onloadedmetadata = null; res(); }; au.onerror = () => rej(new Error('audio')); au.load(); });
   // plays [t0, t1] of the recording; onMs(ms) on every frame. Resolves with the seconds it took
@@ -39,23 +39,58 @@ window.RafiqSync = (() => {
     await new Promise(res => { au.onended = res; const chk = () => { if (g !== gen) return res(); tmo = setTimeout(chk, 200); }; chk(); });
     au.onended = null; return (performance.now() - start) / 1000;
   }
-  // list: [[s, a], …]. Resolves true when the whole list was played, false when it was stopped. h: { onAyah([s,a] | null), onWord(s, a, j) with j counted from 0 or -1, echo: 0 | x (pause = x × the ayah's time), onEcho(ms | 0) }
+  // Parts of an ayah that end at the pause marks of the mushaf: ۖ (صلى) ۗ (قلى) ۚ (ج) ۘ (م), and the first of the
+  // two ۛ (∴, stop at one of the pair). Never at ۙ (لا: no stop there). words: the ayah's words with their marks,
+  // in order (word j + 1 is words[j]). t: [t0, t1, [word, ms, …]] real timing. null when the ayah has one part.
+  const CUT = /[\u06D6\u06D7\u06DA\u06D8]/, PAIR = /\u06DB/;
+  function spans(t, words) {
+    if (!words || !t[2].length) return null;
+    const at = w => { const wt = t[2]; for (let q = 0; q < wt.length; q += 2) if (wt[q] === w) return wt[q + 1]; return null; };
+    const starts = []; let pair = false;
+    words.forEach((w, j) => {
+      if (j >= words.length - 1) return;
+      if (CUT.test(w) || (PAIR.test(w) && !pair)) starts.push(j + 2);
+      if (PAIR.test(w)) pair = true;
+    });
+    if (!starts.length) return null;
+    const out = []; let t0 = t[0], w0 = 1;
+    for (const w of starts) { const x = at(w); if (x == null || x <= t0) return null; out.push([t0, x, w0, w - 1]); t0 = x; w0 = w; }
+    if (t[1] <= t0) return null;
+    out.push([t0, t[1], w0, words.length]); return out; // [ms from, ms to, first word, last word]
+  }
+  // list: [[s, a], …]. Resolves true when the whole list was played, false when it was stopped. h: { onAyah([s,a] | null), onWord(s, a, j) with j counted from 0 or -1, echo: 0 | x (pause = x × the ayah's time), onEcho(ms | 0),
+  // waqf: async (s, a) => the ayah's words (html with the marks): echo after each part at the pause marks, then the whole ayah, onPart(s, a, first word, last word) marks the part (0, 0 when done) }
   async function play(list, h = {}) {
     C.stopAudio(); stop(); const g = ++gen; H = h;
+    // by the pause marks: a reciter without word timing is replaced by al-Husary's murattal, which has real timing
+    const fb = h.waqf && !(await synced()) ? WORD_FALLBACK : undefined;
+    if (g !== gen) return false;
     try {
       for (const [s, a] of list) {
         if (g !== gen) return false;
         h.onAyah && h.onAyah([s, a]);
-        const T = await timing(s), t = T && T.a[a];
+        const T = await timing(s, fb), t = T && T.a[a];
+        const lit = (t0, t1) => { const wt = t[2]; let cur = -2; return seg(g, T.src, t0, t1, ms => { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== cur) { cur = j; h.onWord && h.onWord(s, a, j); } }); };
+        const echo = async secs => { if (!(h.echo && secs > 0)) return true; const ms = Math.max(700, secs * 1000 * h.echo); h.onEcho && h.onEcho(ms); await sleep(g, ms); if (g !== gen) return false; h.onEcho && h.onEcho(0); return true; };
+        // repeat after the reciter at the pause marks: each part alone with a pause after it, then the whole ayah
+        const parts = h.echo && h.waqf && t ? spans(t, await h.waqf(s, a)) : null;
+        if (parts) {
+          for (const [t0, t1, w0, w1] of parts) {
+            h.onPart && h.onPart(s, a, w0, w1);
+            const secs = await lit(t0, t1); if (g !== gen) return false;
+            h.onWord && h.onWord(s, a, -1);
+            if (!(await echo(secs))) return false;
+          }
+          h.onPart && h.onPart(s, a, 0, 0);
+        }
+        if (g !== gen) return false;
         let secs;
-        if (t) {
-          const wt = t[2]; let cur = -2;
-          secs = await seg(g, T.src, t[0], t[1], ms => { let j = -1; for (let q = 0; q < wt.length; q += 2) { if (wt[q + 1] <= ms + 40) j = wt[q] - 1; else break; } if (j !== cur) { cur = j; h.onWord && h.onWord(s, a, j); } });
-        } else if (C.KM) secs = 0; // inside Klassi: never the everyayah file (one ayah of one reciter has no timing)
+        if (t) secs = await lit(t[0], t[1]);
+        else if (C.KM) secs = 0; // inside Klassi: never the everyayah file (one ayah of one reciter has no timing)
         else secs = await file(g, C.url(s, a));
         if (g !== gen) return false;
         h.onWord && h.onWord(s, a, -1);
-        if (h.echo && secs > 0) { const ms = secs * 1000 * h.echo; h.onEcho && h.onEcho(ms); await sleep(g, ms); if (g !== gen) return false; h.onEcho && h.onEcho(0); }
+        if (!(await echo(secs))) return false;
       }
     } catch (e) { if (g === gen && (!e || e.name !== 'AbortError')) C.toast(C.t(e && e.name === 'NotAllowedError' ? 'audioTap' : 'audioErr')); if (g === gen) { H = null; h.onAyah && h.onAyah(null); } return false; }
     if (g === gen) { H = null; h.onAyah && h.onAyah(null); return true; } // true: played to the end (not stopped)
@@ -78,5 +113,5 @@ window.RafiqSync = (() => {
     el && el.classList.remove('wplay');
     return true;
   }
-  return { play, stop, word, synced, timing };
+  return { play, stop, word, synced, timing, spans };
 })();

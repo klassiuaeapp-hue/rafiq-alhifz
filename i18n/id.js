@@ -98,7 +98,7 @@ window.RAFIQ_I18N = {
     pTitle: 'Halaman orang tua', pMem: 'ayat dihafal', pSurahs: 'surah lengkap', pStreak: 'hari berturut-turut', pDays: '14 hari terakhir', pProgress: 'Kemajuan tiap surah',
     pSlips: 'Kata yang sering keliru', pLapses: 'Bagian yang terlupa saat murajaah', pChecks: 'Bacaan terbaru', pNone: 'Belum ada data. Akan muncul di sini setelah mulai menghafal dan membaca.',
     times2: 'kali', score: 'Nilai', recs: 'Rekamanku', sources: 'Sumber', mukhtasar: 'Al-Mukhtashar (Arab)',
-    hl: 'Sorotan', hlWord: 'Kata per kata', hlAyah: 'Seluruh ayat', hlOff: 'Tanpa sorotan', echo: 'Ulangi setelah qari', echoS: 'Gema', echoNow: '🔁 Giliranmu',
+    hl: 'Sorotan', hlWord: 'Kata per kata', hlAyah: 'Seluruh ayat', hlOff: 'Tanpa sorotan', echo: 'Ulangi setelah qari', echoS: 'Gema', echoNow: '🔁 Giliranmu', echoU: 'Di mana qari berhenti', echoWaqf: 'Di tanda waqaf (ۖ ۗ ۚ ۘ)', echoAyah: 'Akhir ayat', echoFb: 'Qari ini tidak punya waktu per kata, jadi bagian di tanda waqaf dibaca oleh al-Husary (murattal).',
     rules: 'Hukum di ayat ini', rulesNone: 'Tidak ada hukum berwarna di ayat ini.', fromMatn: 'Dari nazam',
     rulesNote: 'Bait dikutip apa adanya dari nazam. Penjelasan akan ditambahkan setelah ditinjau seorang syekh.', ruleVerses: 'Bait hukum ini',
     syncNote: 'Kata menyala mengikuti qari (waktu sebenarnya)',

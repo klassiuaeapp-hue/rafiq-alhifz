@@ -98,7 +98,7 @@ window.RAFIQ_I18N = {
     pTitle: 'Veli sayfası', pMem: 'ezberlenen ayet', pSurahs: 'tam sure', pStreak: 'gün üst üste', pDays: 'Son 14 gün', pProgress: 'Her suredeki ilerleme',
     pSlips: 'Takıldığı kelimeler', pLapses: 'Tekrarda unutulan bölümler', pChecks: 'Son okuyuşlar', pNone: 'Henüz veri yok. Ezberlemeye ve okumaya başladığında burada görünür.',
     times2: 'kez', score: 'Puan', recs: 'Kayıtlarım', sources: 'Kaynaklar', mukhtasar: 'el-Muhtasar (Arapça)',
-    hl: 'Vurgulama', hlWord: 'Kelime kelime', hlAyah: 'Bütün ayet', hlOff: 'Vurgulama yok', echo: 'Kârinin ardından tekrar et', echoS: 'Yankı', echoNow: '🔁 Sıra sizde',
+    hl: 'Vurgulama', hlWord: 'Kelime kelime', hlAyah: 'Bütün ayet', hlOff: 'Vurgulama yok', echo: 'Kârinin ardından tekrar et', echoS: 'Yankı', echoNow: '🔁 Sıra sizde', echoU: 'Kâri nerede dursun', echoWaqf: 'Vakıf işaretlerinde (ۖ ۗ ۚ ۘ)', echoAyah: 'Ayetin sonunda', echoFb: 'Bu kârinin kelime zamanlaması yok; vakıf işaretlerindeki bölümleri el-Husarî (mürettel) okur.',
     rules: 'Bu ayetteki kurallar', rulesNone: 'Bu ayette renkli kural yok.', fromMatn: 'Manzumeden',
     rulesNote: 'Beyitler manzumelerden olduğu gibi alınmıştır. Açıklamalar bir hoca incelendikten sonra eklenecek.', ruleVerses: 'Bu kuralın beyitleri',
     syncNote: 'Kelimeler kâriyle birlikte yanar (gerçek zamanlama)',

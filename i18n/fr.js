@@ -98,7 +98,7 @@ window.RAFIQ_I18N = {
     pTitle: 'Page des parents', pMem: 'versets mémorisés', pSurahs: 'sourates complètes', pStreak: 'jours d’affilée', pDays: '14 derniers jours', pProgress: 'Progrès dans chaque sourate',
     pSlips: 'Mots sur lesquels il a trébuché', pLapses: 'Passages oubliés en révision', pChecks: 'Récitations récentes', pNone: 'Pas encore de données. Elles apparaîtront ici dès qu’il commencera à mémoriser et réciter.',
     times2: 'fois', score: 'Note', recs: 'Mes enregistrements', sources: 'Sources', mukhtasar: 'Al-Mukhtasar (arabe)',
-    hl: 'Surlignage', hlWord: 'Mot par mot', hlAyah: 'Verset entier', hlOff: 'Sans surlignage', echo: 'Répéter après le récitateur', echoS: 'Écho', echoNow: '🔁 À vous',
+    hl: 'Surlignage', hlWord: 'Mot par mot', hlAyah: 'Verset entier', hlOff: 'Sans surlignage', echo: 'Répéter après le récitateur', echoS: 'Écho', echoNow: '🔁 À vous', echoU: 'Où le récitateur s\'arrête', echoWaqf: 'Aux signes de pause (ۖ ۗ ۚ ۘ)', echoAyah: 'Fin du verset', echoFb: 'Ce récitateur n\'a pas le minutage des mots : les parties aux signes de pause sont lues par al-Husary (murattal).',
     rules: 'Règles dans ce verset', rulesNone: 'Aucune règle colorée dans ce verset.', fromMatn: 'Extrait du poème',
     rulesNote: 'Vers cités tels quels depuis les poèmes. Les explications seront ajoutées après relecture par un cheikh.', ruleVerses: 'Vers de cette règle',
     syncNote: 'Les mots s’allument avec le récitateur (minutage réel)',

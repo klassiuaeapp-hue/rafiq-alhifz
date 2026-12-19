@@ -98,7 +98,7 @@ window.RAFIQ_I18N = {
     pTitle: 'Halaman ibu bapa', pMem: 'ayat dihafaz', pSurahs: 'surah penuh', pStreak: 'hari berturut-turut', pDays: '14 hari lepas', pProgress: 'Kemajuan setiap surah',
     pSlips: 'Perkataan yang tersilap', pLapses: 'Bahagian yang terlupa semasa ulang kaji', pChecks: 'Bacaan terkini', pNone: 'Belum ada data. Ia akan muncul di sini apabila mula menghafaz dan membaca.',
     times2: 'kali', score: 'Markah', recs: 'Rakaman saya', sources: 'Sumber', mukhtasar: 'Al-Mukhtasar (Arab)',
-    hl: 'Serlahan', hlWord: 'Perkataan demi perkataan', hlAyah: 'Seluruh ayat', hlOff: 'Tiada serlahan', echo: 'Ulang selepas qari', echoS: 'Gema', echoNow: '🔁 Giliran anda',
+    hl: 'Serlahan', hlWord: 'Perkataan demi perkataan', hlAyah: 'Seluruh ayat', hlOff: 'Tiada serlahan', echo: 'Ulang selepas qari', echoS: 'Gema', echoNow: '🔁 Giliran anda', echoU: 'Di mana qari berhenti', echoWaqf: 'Di tanda waqaf (ۖ ۗ ۚ ۘ)', echoAyah: 'Hujung ayat', echoFb: 'Qari ini tiada masa per perkataan, jadi bahagian di tanda waqaf dibaca oleh al-Husary (murattal).',
     rules: 'Hukum dalam ayat ini', rulesNone: 'Tiada hukum berwarna dalam ayat ini.', fromMatn: 'Daripada syair',
     rulesNote: 'Bait dipetik seperti asal daripada syair. Penerangan akan ditambah selepas disemak oleh seorang syeikh.', ruleVerses: 'Bait hukum ini',
     syncNote: 'Perkataan menyala bersama qari (masa sebenar)',

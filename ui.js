@@ -54,7 +54,7 @@
       pNone: 'لسه مفيش بيانات. هتظهر هنا لما يبدأ يحفظ ويسمّع.', times2: 'مرة', score: 'الدرجة', recs: 'تسجيلاتي',
       sources: 'المصادر',
       howT: 'هتحفظ إزاي؟', howRec: 'الشيخ', howTimed: '✨ الكلمة بتنوّر وهو بيقرا', howNoTimed: 'مع الشيخ ده الآية كلها بتنوّر، مش كلمة كلمة. لو عاوز الكلمة تنوّر اختار شيخ عليه ✨.', mEcho: 'ردّد ورا الشيخ', mEchoS: 'الشيخ يقرا الآية والكلمات بتنوّر، وبعدين يسكت عشان تعيدها وراه', mWord: 'كلمة بكلمة', mWordS: 'الشيخ يقول كل كلمة لوحدها وتعيدها وراه', mSelf: 'احفظ بنفسك', mSelfS: 'تقرا وتحفظ لوحدك من غير صوت الشيخ. ولو مش عارف كلمة دوس عليها تسمعها لوحدها', howGo: 'يلا نبدأ', howBtn: 'طريقة الحفظ', tapAny: '👆 دوس على أي كلمة تسمعها لوحدها', howStart: '▶ ابدأ',
-      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)',
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'المختصر في التفسير', mukhtasarSrc: 'المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية، عبر QuranEnc.com', hl: 'التلوين', hlWord: 'كلمة كلمة', hlAyah: 'الآية كلها', hlOff: 'من غير تلوين', echo: 'ردّد خلف الشيخ', echoS: 'ردّد', echoNow: '🔁 ردّد الآن', echoU: 'الشيخ يقف فين', echoWaqf: 'عند علامات الوقف', echoAyah: 'آخر الآية', echoFb: 'الشيخ ده مفيش له توقيت كلمات، فالتقسيم عند الوقف بيكون بصوت الحصري (مرتّل).', rules: 'أحكام الآية', rulesNone: 'مفيش أحكام ملوّنة في الآية دي.', fromMatn: 'من المتن', rulesNote: 'الأبيات من المتن كما هي. الشرح هيتضاف بعد مراجعة شيخ.', ruleVerses: 'أبيات الحكم', syncNote: 'الكلمة بتنوّر مع الشيخ (توقيت حقيقي)',
       welcome: 'أهلاً بيك في رفيق الحفظ', welcomeSub: 'تطبيق مجاني لحفظ القرآن: اقرأ، احفظ، وسمّع والتطبيق يصحّحلك. اختار لغتك:', go: 'ابدأ', trNote: 'المعنى بلغتك ترجمة وليس القرآن نفسه.', uiNote: 'الأزرار مترجمة، ودروس التجويد بالعربي والإنجليزي.',
     },
     en: {
@@ -93,7 +93,7 @@
       pNone: 'No data yet. It shows up here once they start memorizing and reciting.', times2: 'times', score: 'Score', recs: 'My recordings',
       sources: 'Sources',
       howT: 'How will you memorize?', howRec: 'Reciter', howTimed: '✨ each word lights up as he reads', howNoTimed: 'With this reciter the whole ayah lights up, not word by word. For word by word choose a reciter marked ✨.', mEcho: 'Repeat after the reciter', mEchoS: 'The reciter reads the ayah with each word lit, then pauses for you to repeat it', mWord: 'Word by word', mWordS: 'The reciter says each word alone and you repeat it', mSelf: 'By myself', mSelfS: 'No sound. If you do not know a word, tap it to hear it alone', howGo: "Let's start", howBtn: 'How to memorize', tapAny: '👆 Tap any word to hear it alone', howStart: '▶ Start',
-      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)', welcome: 'Welcome to Rafiq al-Hifz', welcomeSub: 'Free Quran memorization: read, memorize, and get your recitation checked. Choose your language:', go: 'Start', trNote: 'The meaning in your language is a translation, not the Quran itself.', uiNote: 'Buttons are translated. Tajweed lessons are in Arabic and English.'
+      enNotes: 'English: translation and notes (Rowwad Translation Center, QuranEnc.com v1.0.22)', mukhtasar: 'Al-Mukhtasar (Arabic)', mukhtasarSrc: 'Al-Mukhtasar fi Tafsir al-Quran: Markaz Tafsir, via QuranEnc.com', hl: 'Highlight', hlWord: 'Word by word', hlAyah: 'Whole ayah', hlOff: 'No highlight', echo: 'Repeat after the reciter', echoS: 'Echo', echoNow: '🔁 Your turn', echoU: 'Where the reciter pauses', echoWaqf: 'At the pause marks (ۖ ۗ ۚ ۘ)', echoAyah: 'End of the ayah', echoFb: 'This reciter has no word timing, so the parts at the pause marks are read by al-Husary (murattal).', rules: 'Rules in this ayah', rulesNone: 'No colored rules in this ayah.', fromMatn: 'From the poem', rulesNote: 'Verses quoted from the poems as they are. Explanations will be added after a sheikh reviews them.', ruleVerses: 'Verses of this rule', syncNote: 'Words light up with the reciter (real timing)', welcome: 'Welcome to Rafiq al-Hifz', welcomeSub: 'Free Quran memorization: read, memorize, and get your recitation checked. Choose your language:', go: 'Start', trNote: 'The meaning in your language is a translation, not the Quran itself.', uiNote: 'Buttons are translated. Tajweed lessons are in Arabic and English.'
     }
   };
   const PK = (C.PACK && C.PACK.ui) || {};
@@ -140,7 +140,7 @@
   }
   const stopAll = () => { C.stopAudio(); wa.pause(); };
   const SY = window.RafiqSync, RU = window.RafiqRules;
-  def('echo', 0); def('hl', 'word');
+  def('echo', 0); def('hl', 'word'); def('echoU', 'waqf');
   // highlight while playing: word by word (only reciters with real timing), the whole ayah, or none
   let SYNC = false; const syncNow = () => SY ? SY.synced().then(v => { SYNC = v; const o = $('#hlm [value=word]'); if (o) { o.disabled = o.hidden = !v; $('#hlm').value = hlMode(); } }) : 0;
   const hlMode = () => P.hl === 'word' && !SYNC ? 'ayah' : P.hl;
@@ -154,6 +154,11 @@
     e.innerHTML = `<b>${x('echoNow')}</b><i style="animation-duration:${ms}ms"></i>`;
   }
   const echoSel = () => `<select id="ech" aria-label="${x('echo')}" title="${x('echo')}"><option value="0">🔁 ${x('echoS')} ✕</option>${[1, 1.5, 2].map(v => `<option value="${v}" ${P.echo === v ? 'selected' : ''}>🔁 ${x('echoS')} ×${num(v)}</option>`).join('')}</select>`;
+  // repeat after each ayah, or after each part of it at the pause marks (صلى قلى ج م), then the whole ayah
+  const echoUSel = () => `<select id="echu" aria-label="${x('echoU')}" title="${x('echoU')}">${[['waqf', 'echoWaqf'], ['ayah', 'echoAyah']].map(([v, k]) => `<option value="${v}" ${(P.echoU || 'waqf') === v ? 'selected' : ''}>${x(k)}</option>`).join('')}</select>`;
+  // the part the reciter is reading now is underlined
+  const partOn = (box, sel, f) => { if (!box) return; box.querySelectorAll(sel).forEach(e => e.classList.toggle('pon', f(e))); };
+  const waqf = () => P.echoU === 'ayah' ? null : (s, a) => ayahWords(s, a).then(ws => ws.map(w => w[4]));
   // the rules of one ayah, each with the poem verses that state it (from matn.js, quoted as they are)
   function rulesHTML(html, only) {
     const used = RU.used(html), lang = P.lang;
@@ -532,7 +537,7 @@
       const g = ++RD.gen; RD.playing = true; setIcon();
       const rp = P.mrep, N = rp.m === 'off' ? 1 : rp.n || Infinity;
       const live = () => RD.playing && g === RD.gen;
-      const play = list => SY ? SY.play(list, { onAyah: mark, onWord: lightW, echo: P.echo, onEcho: echoBar }) : new Promise(r => C.playList(list, c => { mark(c); if (!c) r(false); }));
+      const play = list => SY ? SY.play(list, { onAyah: mark, onWord: lightW, echo: P.echo, waqf: waqf(), onPart: (y, z, w0, w1) => partOn(rdp, '.mw', e => { const k = (e.dataset.k || '').split(':'); return +k[0] === y && +k[1] === z && +k[2] >= w0 && +k[2] <= w1; }), onEcho: echoBar }) : new Promise(r => C.playList(list, c => { mark(c); if (!c) r(false); }));
       if (rp.m === 'range') {
         const list = C.repeated(rp.s, rp.a, rp.b, 1);
         for (let k = 0; k < N && live(); k++) if (!(await play(list))) break;
@@ -690,6 +695,7 @@
         <label class="tgl"><span>🎧 ${x('rdCont')}<small>${x('rdContS')}</small></span><input type="checkbox" id="rdK" ${P.mcont ? 'checked' : ''}></label>
         <label class="tgl"><span>${x('hl')}</span>${hlSel()}</label>
         <label class="tgl"><span>${x('echo')}</span>${echoSel()}</label>
+        <label class="tgl"><span>${x('echoU')}</span>${echoUSel()}</label>
       </div>
       <details class="legend"><summary>${x('legend')}</summary><div>${TJ.map(r => `<span><b class="t-${r[0]}">●</b> ${P.lang === 'ar' ? r[1] : r[2]}</span>`).join('')}</div></details>`;
     document.body.append(d);
@@ -703,7 +709,7 @@
     d.querySelector('.rd-themes').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; P.mtheme = b.dataset.t; save(); d.querySelectorAll('[data-t]').forEach(z => z.classList.toggle('on', z === b)); apply(); };
     d.querySelector('#rdC').onchange = e => { P.colors = e.target.checked; save(); apply(); };
     d.querySelector('#rdK').onchange = e => { P.mcont = e.target.checked; save(); };
-    d.querySelector('#ech').onchange = e => { P.echo = +e.target.value; save(); }; hlBind();
+    d.querySelector('#ech').onchange = e => { P.echo = +e.target.value; save(); }; d.querySelector('#echu').onchange = e => { P.echoU = e.target.value; save(); }; hlBind();
     d.showModal();
   }
 
@@ -851,7 +857,7 @@
         <div class="howbar">${[['word', '🗣️', 'mWord'], ['echo', '🔁', 'mEcho'], ['self', '📖', 'mSelf']].map(([k, ic, t]) => `<button data-how="${k}" class="${how === k ? 'on' : ''}"><span>${ic}</span>${x(t)}</button>`).join('')}</div>
         <div class="howopts">
           ${how !== 'self' ? `<label class="tgl"><span>🎧 ${x('howRec')}</span><select id="mrec">${recOpts()}</select></label><p class="note">${timed ? x('howTimed') : x('howNoTimed')}</p>` : `<p class="note">${x('mSelfS')}</p>`}
-          ${how === 'echo' ? `<div class="howrow">${echoSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>${hlSel()}</div>` : ''}
+          ${how === 'echo' ? `<label class="tgl"><span>✂️ ${x('echoU')}</span>${echoUSel()}</label><div class="howrow">${echoSel()}<select id="rn" aria-label="${x('repeat')}">${[1, 3, 5, 10].map(m => `<option value="${m}" ${m === P.rep ? 'selected' : ''}>${num(m)} ${x('times')}</option>`).join('')}</select>${hlSel()}</div>${P.echoU !== 'ayah' && !timed ? `<p class="note">${x('echoFb')}</p>` : ''}` : ''}
         </div>
         <div class="mcard ${P.colors ? '' : 'nocolor'}" id="mc">${text}${S.stars[`${s}:${i}`] && !linking ? '<span class="gotstar">⭐</span>' : ''}</div>
         ${P.lang !== 'ar' && P.en !== false && !linking && q.v[i - 1] ? `<p class="mmean" dir="auto">${esc(q.v[i - 1][4] || q.v[i - 1][1] || '')}</p>` : ''}
@@ -885,9 +891,10 @@
         playWord(s, +(el.dataset.a || i), +el.dataset.w, el); };
       $('#rn') && ($('#rn').onchange = e => { P.rep = +e.target.value; save(); draw(); });
       $('#ech') && ($('#ech').onchange = e => { P.echo = +e.target.value; save(); });
+      $('#echu') && ($('#echu').onchange = e => { stopAll(); P.echoU = e.target.value; save(); draw(); });
       $('#hlm') && hlBind();
       const lightM = (y, z, j) => { $('#mc').querySelectorAll('.won').forEach(e => e.classList.remove('won')); if (j >= 0 && hlMode() === 'word') { const e = $('#mc').querySelector(word ? `.mw2[data-w="${j + 1}"]` : `.mw2[data-a="${z}"][data-w="${j + 1}"]`); e && e.classList.add('won'); } };
-      $('#rp').onclick = () => { const l = linking || curHow() !== 'echo' ? C.repeated(s, linking ? a : i, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: curHow() === 'echo' ? P.echo : 0, onEcho: echoBar }) : C.playList(l, null); };
+      $('#rp').onclick = () => { const l = linking || curHow() !== 'echo' ? C.repeated(s, linking ? a : i, i, 1) : C.repeated(s, i, i, P.rep); SY ? SY.play(l, { onAyah: c => { const mc = $('#mc'); if (mc) mc.classList.toggle('aon', !!c && hlMode() === 'ayah'); }, onWord: lightM, echo: curHow() === 'echo' ? P.echo : 0, waqf: linking ? null : waqf(), onPart: (y, z, w0, w1) => partOn($('#mc'), '.mw2', e => +(e.dataset.a || i) === z && +e.dataset.w >= w0 && +e.dataset.w <= w1), onEcho: echoBar }) : C.playList(l, null); };
       $('#rc').onclick = () => { if (linking) { stopAll(); C.go(`check-${s}-${a}-${i}`); } else reciteChoice(); };
       $('#wq') && ($('#wq').onclick = () => { stopAll(); wseq++; quiz = !quiz; wi = 0; draw(); });
       // word by word: the reciter says each word (cut by real timing), then a pause as long as the word to say it after him
